@@ -24,7 +24,7 @@ Le dépôt suit la structure de projet Claude Code : chaque fichier joue le rôl
 | `CLAUDE.local.md` | notes personnelles du poste, non versionnées |
 | `.mcp.json` | intégrations MCP partagées (aucune pour l'instant) |
 | `.claude/settings.json` | permissions et hooks : ce que l'IA peut faire seule, ce qui demande confirmation, ce qui est interdit |
-| `.claude/rules/` | règlement intérieur par sujet : style de code, contrôles, conventions de données |
+| `.claude/rules/` | règlement intérieur par sujet : style de code, contrôles, conventions de données, suivi des issues GitHub |
 | `.claude/skills/publier-kaggle/` | procédure de publication, appelable par `/publier-kaggle` |
 | `.claude/agents/` | spécialistes : `relecteur-analyse` (chiffres et méthode), `auditeur-securite` (secrets et données sensibles) |
 | `.claude/hooks/validate-bash.sh` | contrôle automatique qui bloque la lecture du jeton Kaggle, la publication publique et `git push --force` |
