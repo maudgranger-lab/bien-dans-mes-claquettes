@@ -2,7 +2,11 @@
 
 Toutes les versions du projet, de la plus récente à la plus ancienne. Règles de numérotation : [`.claude/rules/versionnage.md`](.claude/rules/versionnage.md).
 
-## [Non publié]
+## [0.2.0] – 2026-10-27 – Base visible et affichage en fenêtre étroite
+
+La base utilisée est présentée dans le notebook, et les graphiques restent lisibles dans la colonne étroite de Kaggle. Aucun chiffre ne change par rapport à la v0.1.0.
+
+Versions Kaggle correspondantes (privées) : dataset `maudgranger/bien-dans-mes-claquettes` **version 4**, notebook `maudgranger/bien-dans-mes-claquettes-2022-2025-exploration` **version 9**.
 
 ### Ajouté
 
@@ -34,4 +38,5 @@ Versions Kaggle correspondantes (privées) : dataset `maudgranger/bien-dans-mes-
 
 - Graphiques Plotly invisibles dans la visionneuse Kaggle : plotly.js est maintenant embarqué dans le notebook (#1).
 
+[0.2.0]: https://github.com/maudgranger-lab/bien-dans-mes-claquettes/releases/tag/v0.2.0
 [0.1.0]: https://github.com/maudgranger-lab/bien-dans-mes-claquettes/releases/tag/v0.1.0
