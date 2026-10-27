@@ -22,11 +22,14 @@
 # 8. **Méthode et limites**
 # 9. **Pistes pour le rapport**
 #
-# Graphiques interactifs : survoler pour le détail, cliquer la légende pour masquer une série.
+# **Comment lire ce notebook.** Chaque graphique est précédé d'un encadré **Lecture du graphique** (ce qui
+# est mesuré, sur quels élèves, comment le lire) et suivi des constats. Les graphiques sont interactifs :
+# survoler pour le détail, cliquer la légende pour masquer une série. Le code Python et SQL est masqué ;
+# il reste consultable avec les boutons *Show hidden code* et *Show hidden cell* de Kaggle, et dans l'onglet *Input*.
 #
 # *Données : ASS-NC pour la province Sud, [Licence Ouverte v2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/).*
 
-# %%
+# %% [hide-all]
 import glob
 import os
 
@@ -50,7 +53,7 @@ def q(sql):
 
 q("FROM build_info")
 
-# %%
+# %% [hide-all]
 # Charte : encre et grilles discrètes, une couleur par édition et par genre, toujours les mêmes.
 INK, INK2, MUTED, GRID, AXIS, SURFACE = "#0b0b0b", "#52514e", "#898781", "#e1e0d9", "#c3c2b7", "#fcfcfb"
 EDITION = {2022: "#eb6834", 2025: "#2a78d6"}
@@ -96,7 +99,7 @@ def pct(x):
 #
 # Le script de construction est publié avec le dataset.
 
-# %%
+# %% [hide-input]
 q("""
     SELECT niveau, count(*) AS indicateurs, string_agg(libelle, ' · ' ORDER BY libelle) AS exemples
     FROM comparabilite GROUP BY niveau ORDER BY indicateurs DESC
@@ -115,7 +118,17 @@ q("""
 # composition (plus de jeunes de 15 ans, plus d'élèves vivant en tribu…) peut à elle seule faire
 # bouger un indicateur.
 
-# %%
+# %% [markdown]
+# **Lecture du graphique**
+#
+# - **Ce qui est mesuré** : la répartition des élèves selon six caractéristiques (genre, âge, zone du
+#   collège, lieu de vie, personnes avec qui ils vivent, aisance financière perçue des parents).
+# - **Sur qui** : tous les répondants de chaque édition ; les pourcentages sont calculés sur l'ensemble
+#   de l'édition, non-réponses comprises (elles ne sont pas affichées).
+# - **Comment lire** : une barre orange (2022) et une barre bleue (2025) par modalité. Deux barres de même
+#   longueur signifient une composition identique. Le survol donne le pourcentage et le nombre d'élèves.
+
+# %% [hide-input]
 PROFIL = [
     ("genre", "Genre", ["Fille", "Garçon", "Autre"]),
     ("age", "Âge", ["13 ans ou moins", "14 ans", "15 ans", "16 ans", "17 ans ou plus"]),
@@ -155,13 +168,13 @@ fig.show()
 # %% [markdown]
 # ## 3. Ce qui a changé entre 2022 et 2025
 #
-# Chaque ligne est la part des élèves concernés, en 2022 (point orange) et en 2025 (point bleu). Les indicateurs à
-# plusieurs modalités sont ramenés à une proportion (par exemple « victime au moins une fois »).
-# L'écart est accompagné d'un intervalle de confiance à 95 % : l'enquête est exhaustive, mais deux
-# promotions différentes varient d'une année sur l'autre ; un écart dont l'intervalle contient 0 ne
-# se distingue pas de cette variation naturelle.
+# Les 40 indicateurs comparables entre les deux éditions sont ramenés à une proportion d'élèves
+# concernés : par exemple « victime au moins une fois » pour une question à plusieurs fréquences.
+# L'enquête est exhaustive, mais deux promotions différentes varient naturellement d'une année sur
+# l'autre. Chaque écart est donc accompagné d'un intervalle de confiance à 95 % : un écart dont
+# l'intervalle contient 0 ne se distingue pas de cette variation.
 
-# %%
+# %% [hide-all]
 # (clé, thème, libellé, expression SQL vraie / fausse sur la table harmonise)
 INDICATEURS = [
     ("tabac_30j", "Consommations", "Tabac, 30 derniers jours", "tabac_30j"),
@@ -231,7 +244,20 @@ def evolution(by=None):
 
 evo = evolution()
 
-# %%
+# %% [markdown]
+# **Lecture du graphique**
+#
+# - **Ce qui est mesuré** : pour chacun des 40 indicateurs, la part des élèves concernés en 2022 et en
+#   2025. Les indicateurs sont regroupés en 8 thèmes et triés, dans chaque thème, par niveau 2025.
+# - **Sur qui** : tous les répondants de chaque édition ; les non-réponses à une question sont exclues du
+#   calcul de cet indicateur.
+# - **Comment lire** : sur chaque ligne, le point orange donne 2022 et le point bleu 2025, reliés par un
+#   trait gris. Plus le trait est long, plus l'indicateur a bougé ; le sens se lit à la position du point
+#   bleu. Le survol donne l'écart et son intervalle de confiance.
+# - **À garder en tête** : le graphique ne distingue pas les écarts significatifs ; ils sont listés dans
+#   le tableau qui suit.
+
+# %% [hide-input]
 counts = evo.theme.value_counts().reindex(THEMES)
 fig = make_subplots(rows=len(THEMES), cols=1, shared_xaxes=True, vertical_spacing=0.025,
                     row_heights=counts.tolist(), subplot_titles=THEMES)
@@ -254,7 +280,7 @@ fig.update_yaxes(showgrid=False)
 fig.update_layout(title="Part des élèves concernés, 2022 → 2025", height=24 * len(evo) + 60 * len(THEMES) + 120)
 fig.show()
 
-# %%
+# %% [hide-input]
 t = evo[evo.significatif].assign(abs=lambda d: d.ecart.abs()).sort_values("abs", ascending=False)
 display(Markdown(f"**{len(t)} indicateurs sur {len(evo)}** évoluent au-delà de la variation attendue entre deux promotions :"))
 t.assign(**{
@@ -290,7 +316,17 @@ t.assign(**{
 # Les quatre questions de consommation sont **posées dans les mêmes termes** en 2022 et en 2025 :
 # c'est le terrain le plus solide pour une comparaison.
 
-# %%
+# %% [markdown]
+# **Lecture du graphique**
+#
+# - **Ce qui est mesuré** : la part des élèves ayant consommé du tabac, de l'alcool ou du cannabis au
+#   cours des 30 derniers jours, et la part de ceux qui ont déjà vapoté au moins une fois dans leur vie.
+# - **Sur qui** : les filles et les garçons de chaque édition (la modalité « Autre », de très faible
+#   effectif, n'est pas représentée) ; non-réponses exclues.
+# - **Comment lire** : un panneau par produit ; dans chaque panneau, filles à gauche, garçons à droite,
+#   2022 en orange et 2025 en bleu. Le survol donne le nombre d'élèves répondants.
+
+# %% [hide-input]
 CONSO = ["tabac_30j", "alcool_30j", "cannabis_30j", "vapotage_vie"]
 d = evolution("genre")
 d = d[d.cle.isin(CONSO) & d.genre.isin(["Fille", "Garçon"])]
@@ -317,7 +353,7 @@ fig.show()
 # contre 6 %. Il s'agit d'une **association**, pas d'un lien de cause à effet : elle mêle l'exemple familial,
 # l'accès au produit et le contexte social.
 
-# %%
+# %% [hide-input]
 d = q("""
     WITH x AS (
         SELECT edition, 'Tabac (30 j)' AS produit, famille_tabac AS famille, tabac_30j AS conso FROM harmonise
@@ -339,7 +375,19 @@ piv.style.format({c: "{:.1%}" for c in piv.columns[:2]} | {"rapport": "× {:.1f}
 # les classes de 2022 ne s'emboîtent pas dans celles de 2025 ; seul « au moins une fois » est comparé
 # (section 3).
 
-# %%
+# %% [markdown]
+# **Lecture du graphique**
+#
+# - **Ce qui est mesuré** : à quelle fréquence les élèves disent avoir subi quatre types de violence, ou
+#   en avoir été témoins, au cours des 12 derniers mois.
+# - **Sur qui** : les répondants de chaque édition à chaque question ; non-réponses exclues.
+# - **Comment lire** : une barre par type de violence et par édition, la ligne 2022 au-dessus de la ligne
+#   2025. Chaque barre totalise 100 % et se décompose de gauche à droite en « jamais » (bleu clair),
+#   « 1 à 2 fois » et « 3 fois ou plus » (bleu foncé). Une partie foncée plus courte en 2025 signifie
+#   moins de violences répétées.
+# - **À garder en tête** : en 2022, les fréquences exactes ont été regroupées sur les classes de 2025.
+
+# %% [hide-input]
 VICTIME = [("victime_verbale", "Violence verbale"), ("victime_verbale_en_ligne", "Violence verbale en ligne"),
            ("victime_physique", "Violence physique"), ("victime_sexuelle", "Violence sexuelle"),
            ("temoin_violence", "Témoin de violences")]
@@ -370,7 +418,18 @@ fig.show()
 # Une réserve : en 2022, l'élève choisissait un nombre exact (« 3 fois », « 4 fois »…), en 2025 une classe
 # (« 3 fois ou plus »). Les deux présentations peuvent ne pas produire exactement les mêmes réponses.
 
-# %%
+# %% [markdown]
+# **Lecture du graphique**
+#
+# - **Ce qui est mesuré** : en 2025, la part des filles et des garçons concernés par 15 indicateurs de
+#   violence et de délinquance : violences subies ou vues au moins une fois, peur de la violence en ligne,
+#   violences commises, vol, vandalisme, agression pour voler, effraction.
+# - **Sur qui** : les filles et les garçons de 2025 ; non-réponses exclues.
+# - **Comment lire** : sur chaque ligne, le point violet donne les filles et le point vert les garçons. Plus
+#   le trait qui les relie est long, plus l'écart entre les genres est grand. Les lignes sont triées par
+#   niveau chez les filles.
+
+# %% [hide-input]
 d = evolution("genre")
 d = d[d.theme.isin(["Violences", "Délinquance"]) & d.genre.isin(["Fille", "Garçon"])]
 w = d.pivot_table(index="libelle", columns="genre", values="p2025").sort_values("Fille")
@@ -406,7 +465,20 @@ fig.show()
 # varient de 213 (Bourail / La Foa / Thio) à 1 076 élèves (Nouméa) : un écart de quelques points
 # dans une petite zone peut relever du hasard.
 
-# %%
+# %% [markdown]
+# **Lecture du graphique**
+#
+# - **Ce qui est mesuré** : 14 indicateurs clés (consommations, violences, absences, sorties, loisirs,
+#   sommeil) dans chacune des cinq zones de collège.
+# - **Sur qui** : les élèves de chaque zone ; non-réponses exclues.
+# - **Comment lire** : deux tableaux colorés côte à côte, une colonne par zone.
+#   - À gauche, **le niveau en 2025** : plus la case est foncée, plus la part d'élèves concernés est élevée.
+#   - À droite, **l'écart avec 2022** en points de pourcentage : bleu pour une baisse, rouge pour une
+#     hausse, gris pour une stabilité. Un astérisque `*` signale un écart dont l'intervalle de confiance à
+#     95 % exclut 0.
+# - **À garder en tête** : la zone est celle du collège, pas celle du domicile de l'élève.
+
+# %% [hide-input]
 ZONES = ["Nouméa", "Dumbéa", "Paita", "Mont-Dore / Yaté / Île des Pins", "Bourail / La Foa / Thio"]
 SELECTION = ["tabac_30j", "alcool_30j", "cannabis_30j", "vapotage_vie", "victime_verbale", "victime_physique",
              "auteur_fait_du_mal", "vol", "absences", "sorti_19h", "rentre_22h", "pratique_loisirs",
@@ -456,7 +528,19 @@ display(Markdown("\\* écart dont l'intervalle de confiance à 95 % exclut 0. Bl
 # réponse vaut de 1 (tout à fait en désaccord) à 4 (tout à fait en accord), en inversant les cinq
 # affirmations négatives (« je me sens vraiment inutile »…) : le score va de 10 à 40.
 
-# %%
+# %% [markdown]
+# **Lecture du graphique**
+#
+# - **Ce qui est mesuré** : la répartition du score d'estime de soi de Rosenberg en 2025.
+# - **Sur qui** : les filles et les garçons qui ont répondu aux dix affirmations ; un élève avec une
+#   réponse manquante n'a pas de score.
+# - **Comment lire** : en abscisse, le score de 10 (très faible) à 40 (très forte) ; en ordonnée, la part
+#   des filles (violet) ou des garçons (vert) qui obtiennent ce score. Une courbe décalée vers la gauche
+#   signale une estime de soi plus basse. La moyenne de chaque genre figure dans la légende, et le
+#   tableau sous le graphique donne moyenne, médiane et effectif, modalité « Autre » comprise.
+# - **À garder en tête** : l'échelle n'existe pas sous cette forme en 2022 ; pas de comparaison possible.
+
+# %% [hide-input]
 db.execute("""
 CREATE OR REPLACE TEMP TABLE estime AS
 WITH r AS (
@@ -498,7 +582,19 @@ moy
 # 16,5 % des filles ont un score de 20 ou moins, ce qui revient en moyenne à être « plutôt en désaccord »
 # avec les affirmations positives. C'est le cas de 6 % des garçons.
 
-# %%
+# %% [markdown]
+# **Lecture du graphique**
+#
+# - **Ce qui est mesuré** : la part des élèves « plutôt » ou « tout à fait » d'accord avec huit
+#   affirmations sur leur bien-être (question SM2 de 2025).
+# - **Sur qui** : les filles et les garçons de 2025 qui ont répondu à chaque affirmation.
+# - **Comment lire** : sur chaque ligne, le point violet donne les filles et le point vert les garçons,
+#   avec leur pourcentage. Les trois premières affirmations sont **positives** : plus le point est à
+#   droite, mieux c'est. Les cinq suivantes (angoisse, colère, disputes, envie de se faire du mal ou d'en
+#   faire aux autres) sont **négatives** : plus le point est à droite, plus la difficulté est répandue.
+# - **À garder en tête** : question nouvelle en 2025, sans équivalent comparable en 2022.
+
+# %% [hide-input]
 SM2 = {"SM2a": "Je me sens en bonne santé", "SM2b": "Satisfait(e) de mon physique",
        "SM2c": "Je me sens utile, satisfait(e) de ma vie", "SM2d": "Penser à mon avenir m'angoisse",
        "SM2e": "J'ai du mal à contrôler ma colère", "SM2f": "Je me dispute souvent avec mon entourage",
@@ -535,7 +631,20 @@ fig.show()
 #
 # ### 7.2 Écrans et réseaux sociaux
 
-# %%
+# %% [markdown]
+# **Lecture du graphique**
+#
+# - **Ce qui est mesuré** : le temps passé chaque jour devant un écran, les jours d'école et le week-end,
+#   et les réseaux sociaux utilisés.
+# - **Sur qui** : les élèves de 2025 qui ont répondu à chaque question.
+# - **Comment lire** : trois panneaux.
+#   - Les deux premiers répartissent les élèves par durée quotidienne : chaque panneau totalise 100 %.
+#   - Le troisième donne la part des élèves qui utilisent chaque réseau social. Plusieurs réponses étaient
+#     possibles, le total dépasse donc 100 %. La réponse « Autre » n'est pas affichée.
+# - **À garder en tête** : les classes de durée ne sont pas les mêmes en semaine et le week-end, et le temps
+#   d'écran n'est pas comparable à 2022.
+
+# %% [hide-input]
 ECRAN_SEM = ["Moins d'1h", "1h", "2h", "3h", "4h", "5h", "6h ou plus"]
 ECRAN_WE = ["Moins de 2h", "2h à 4h", "4h à 6h", "6h à 8h", "8h à 10h", "Plus de 10h"]
 sem = q("SELECT SD1 AS m, count(*) * 1.0 / sum(count(*)) OVER () AS p, count(*) AS n FROM reponse_2025 WHERE SD1 IS NOT NULL GROUP BY 1").set_index("m").reindex(ECRAN_SEM)
@@ -571,7 +680,20 @@ fig.show()
 # le fait d'avoir subi des violences ? Ce sont des **associations** observées dans une enquête
 # transversale : elles ne disent pas ce qui cause quoi.
 
-# %%
+# %% [markdown]
+# **Lecture du graphique**
+#
+# - **Ce qui est mesuré** : le score moyen d'estime de soi (de 10 à 40) des élèves de 2025.
+# - **Sur qui** : les élèves qui ont un score d'estime de soi et qui ont répondu à la question croisée.
+# - **Comment lire** : deux panneaux.
+#   - À gauche, le score moyen selon le temps d'écran les jours d'école.
+#   - À droite, le score moyen selon les violences subies au cours des 12 derniers mois : « Aucune » si
+#     l'élève n'a subi aucun des quatre types de violence, sinon sa fréquence la plus élevée parmi eux.
+#   - Chaque point est une moyenne ; la barre verticale donne son intervalle de confiance à 95 %. Deux
+#     barres qui ne se chevauchent pas indiquent une différence nette. Le survol donne l'effectif.
+# - **À garder en tête** : ce sont des associations, sans contrôle des autres facteurs (genre, âge…).
+
+# %% [hide-input]
 d = q("""
     SELECT r.SD1 AS ecran, avg(e.score) AS moyenne, stddev(e.score) / sqrt(count(*)) AS se, count(*) AS n
     FROM estime e JOIN reponse_2025 r ON e.id_eleve = '2025-' || r.IDENTIFIANT

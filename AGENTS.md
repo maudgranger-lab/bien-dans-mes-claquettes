@@ -22,7 +22,10 @@ python -I scripts/check_bdmc.py data/build/bdmc.duckdb          # contrôles qua
 python -I scripts/export_tables.py data/build/bdmc.duckdb       # parquet + csv à côté de la base
 python -I scripts/py_to_ipynb.py notebook/bdmc_exploration.py notebook/bdmc_exploration.ipynb
 BDMC_DB=data/build/bdmc.duckdb python -I scripts/run_notebook.py notebook/bdmc_exploration.ipynb data/build/executed.ipynb data/build/sorties.txt
+python -I scripts/check_notebook.py data/build/executed.ipynb   # code masqué, une « Lecture » avant chaque graphique
 ```
+
+Le notebook s'adresse à des analystes : chaque cellule de code porte `# %% [hide-input]` (sortie visible) ou `# %% [hide-all]` (préparation), et chaque graphique est précédé d'une cellule markdown « **Lecture du graphique** ».
 
 ## Organisation
 
