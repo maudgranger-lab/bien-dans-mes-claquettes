@@ -325,8 +325,13 @@ COMPARABILITE = [
 con.execute("CREATE TABLE comparabilite (indicateur VARCHAR, theme VARCHAR, libelle VARCHAR, niveau VARCHAR, note VARCHAR)")
 con.executemany("INSERT INTO comparabilite VALUES (?, ?, ?, ?, ?)", COMPARABILITE)
 
+# Version du projet (fichier VERSION à la racine du dépôt ; absent si le script est utilisé seul, ex. depuis Kaggle)
+version_file = Path(__file__).resolve().parent.parent / "VERSION"
+version = version_file.read_text(encoding="utf-8").strip() if version_file.exists() else "inconnue"
+
 con.execute("CREATE TABLE build_info (cle VARCHAR, valeur VARCHAR)")
 con.executemany("INSERT INTO build_info VALUES (?, ?)", [
+    ("version", version),
     ("source_2022", "https://data.gouv.nc/explore/dataset/bdmc22/ (BDMC22_Base de données.xlsx)"),
     ("source_2025", "https://data.gouv.nc/explore/dataset/bdmc25/ (BDMC_2025_Datagouv_V2.xlsx)"),
     ("producteur", "Agence Sanitaire et Sociale de la Nouvelle-Calédonie, pour la province Sud"),

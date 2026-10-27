@@ -11,9 +11,9 @@ Lire d'abord `kaggle-config.md` (identifiants et contraintes de l'environnement 
 2. Reconstruire et contrôler la base (voir `.claude/rules/testing.md`).
 3. Dataset, si la base a changé :
    - copier dans un dossier de publication `data/build/kaggle-dataset/` : `bdmc.duckdb`, `harmonise.parquet`, `comparabilite.csv`, `scripts/build_bdmc.py`, `kaggle/dataset/dataset-metadata.json` ;
-   - `kaggle datasets version -p data/build/kaggle-dataset -m "<ce qui change>"`.
+   - `kaggle datasets version -p data/build/kaggle-dataset -m "vX.Y.Z – <ce qui change>"` (numéro lu dans `VERSION`, voir `.claude/rules/versionnage.md`).
 4. Notebook :
    - `python -I scripts/py_to_ipynb.py notebook/bdmc_exploration.py notebook/bdmc_exploration.ipynb` ;
-   - `kaggle kernels push -p notebook`.
+   - `kaggle kernels push -p notebook` (pas d'option de message : noter le numéro de version Kaggle renvoyé dans `CHANGELOG.md`).
 5. Suivre l'exécution : `kaggle kernels status maudgranger/bien-dans-mes-claquettes-2022-2025-exploration` jusqu'à `COMPLETE`. En cas d'`ERROR`, récupérer le log avec `kaggle kernels output ... -p data/build/kaggle-output`.
 6. Donner les deux liens à l'utilisatrice et rappeler que tout est privé.

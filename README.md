@@ -13,6 +13,10 @@ python -I scripts/check_bdmc.py data/build/bdmc.duckdb
 
 Les autres commandes sont dans [AGENTS.md](AGENTS.md).
 
+## Versions
+
+Versionnage sémantique adapté aux données (voir [CHANGELOG.md](CHANGELOG.md)). Chaque [release](https://github.com/maudgranger-lab/bien-dans-mes-claquettes/releases) joint la base `bdmc.duckdb` et ses exports ; la table `build_info` indique la version d'une base.
+
 ## Travailler avec une équipe d'IA
 
 Le dépôt suit la structure de projet Claude Code : chaque fichier joue le rôle d'un document qu'on remettrait à un nouveau membre de l'équipe.
@@ -25,7 +29,7 @@ Le dépôt suit la structure de projet Claude Code : chaque fichier joue le rôl
 | `.mcp.json` | intégrations MCP partagées (aucune pour l'instant) |
 | `.claude/settings.json` | permissions et hooks : ce que l'IA peut faire seule, ce qui demande confirmation, ce qui est interdit |
 | `.claude/rules/` | règlement intérieur par sujet : style de code, contrôles, conventions de données, suivi des issues GitHub |
-| `.claude/skills/publier-kaggle/` | procédure de publication, appelable par `/publier-kaggle` |
+| `.claude/skills/` | procédures : `/publier-kaggle` (publication sur Kaggle) et `/publier-release` (release GitHub versionnée) |
 | `.claude/agents/` | spécialistes : `relecteur-analyse` (chiffres et méthode), `auditeur-securite` (secrets et données sensibles) |
 | `.claude/hooks/validate-bash.sh` | contrôle automatique qui bloque la lecture du jeton Kaggle, la publication publique et `git push --force` |
 

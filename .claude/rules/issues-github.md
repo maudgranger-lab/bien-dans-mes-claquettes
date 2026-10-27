@@ -10,10 +10,7 @@ S'applique dès qu'on traite une issue du dépôt `maudgranger-lab/bien-dans-mes
 ## Pendant le travail : cocher au fil de l'eau
 
 - **Cocher une case dès que la sous-tâche est faite et vérifiée**, sans attendre la fin de l'issue : l'utilisatrice suit l'avancement sur GitHub.
-- Procédure :
-  1. récupérer le corps **actuel** de l'issue (il a pu être modifié sur GitHub) dans un fichier temporaire de `data/build/` ;
-  2. remplacer `- [ ]` par `- [x]` sur la seule ligne concernée ;
-  3. publier avec `gh issue edit <n> --body-file <fichier>`.
+- Procédure : `python -I scripts/cocher_issue.py <n> "<début du texte de la case>" ["<précision>"]`. Le script repart du corps **actuel** de l'issue (il a pu être modifié sur GitHub), coche la seule ligne concernée et republie ; il refuse si le début de texte correspond à zéro ou plusieurs cases.
 - Ne cocher que ce qui a réellement été fait et vérifié (exécution, contrôle, capture). Si la sous-tâche a été faite autrement que prévu, ou seulement en partie, la cocher et ajouter à la fin de la ligne une précision en italique (`*Vérifié sur… / fait par…*`).
 - Une sous-tâche abandonnée ou bloquée reste décochée, avec un commentaire sur l'issue qui explique pourquoi.
 - Ne jamais modifier le texte des autres cases ni supprimer de case.
