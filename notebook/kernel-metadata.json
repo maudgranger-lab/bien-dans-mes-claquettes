@@ -1,0 +1,13 @@
+{
+  "id": "maudgranger/bien-dans-mes-claquettes-2022-2025-exploration",
+  "title": "Bien dans mes Claquettes 2022-2025 exploration",
+  "code_file": "bdmc_exploration.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["maudgranger/bien-dans-mes-claquettes"],
+  "competition_sources": [],
+  "kernel_sources": []
+}

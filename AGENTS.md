@@ -1,0 +1,43 @@
+# Bien dans mes Claquettes 2022-2025
+
+Analyse des enquêtes « Bien dans mes Claquettes » (BDMC) : élèves de 3ᵉ de la province Sud (Nouvelle-Calédonie), éditions 2022 (2 481 élèves) et 2025 (2 411 élèves). Données ouvertes ASS-NC / province Sud publiées sur data.gouv.nc (Licence Ouverte v2.0).
+
+Le projet produit :
+
+- `bdmc.duckdb` : les deux éditions dans une base DuckDB, avec une table `harmonise` (49 indicateurs comparables) ;
+- un notebook d'exploration en français, publié sur Kaggle avec la base en dataset.
+
+## Stack
+
+- Python 3.14, DuckDB 2.0 (extension `excel`), Plotly 7.1, nbclient, kaleido
+- Kaggle CLI 2.2.5 (jeton dans `~/.kaggle/access_token`)
+- Windows : PowerShell et Git Bash
+
+## Commandes
+
+```bash
+python -I scripts/telecharger.py data/raw                       # sources data.gouv.nc
+python -I scripts/build_bdmc.py data/raw data/build/bdmc.duckdb # construit la base
+python -I scripts/check_bdmc.py data/build/bdmc.duckdb          # contrôles qualité
+python -I scripts/export_tables.py data/build/bdmc.duckdb       # parquet + csv à côté de la base
+python -I scripts/py_to_ipynb.py notebook/bdmc_exploration.py notebook/bdmc_exploration.ipynb
+BDMC_DB=data/build/bdmc.duckdb python -I scripts/run_notebook.py notebook/bdmc_exploration.ipynb data/build/executed.ipynb data/build/sorties.txt
+```
+
+## Organisation
+
+| dossier | contenu |
+|---|---|
+| `scripts/` | construction, contrôles, conversion et exécution du notebook |
+| `notebook/` | source du notebook (format percent `# %%`) et métadonnées du kernel Kaggle |
+| `kaggle/dataset/` | métadonnées du dataset Kaggle |
+| `data/raw/` | fichiers sources téléchargés (non versionnés) |
+| `data/build/` | base, exports, notebook exécuté (non versionnés) |
+
+## Règles à ne jamais enfreindre
+
+- Ne jamais lire, afficher ni copier le jeton Kaggle. Tester l'accès avec `kaggle datasets list --mine`.
+- Ne rien publier en public sur Kaggle sans demande explicite : `is_private` reste `true`.
+- Ne jamais modifier les fichiers de `data/raw/`. Toute correction passe par `build_bdmc.py`.
+- Seuls les indicateurs de la table `comparabilite` se comparent entre 2022 et 2025. L'estime de soi, le bien-être, la communauté et le temps d'écran ne sont pas comparables.
+- Chaque chiffre cité dans un commentaire est vérifié par une requête, jamais estimé.

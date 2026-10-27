@@ -1,0 +1,25 @@
+# Fichiers personnels Claude Code
+CLAUDE.local.md
+.claude/settings.local.json
+.claude/worktrees/
+
+# Données sources et produits (régénérables)
+data/raw/*
+data/build/*
+!data/**/.gitkeep
+*.duckdb
+*.duckdb.wal
+*.parquet
+notebook/*.ipynb
+
+# Python
+__pycache__/
+.venv/
+venv*/
+.ipynb_checkpoints/
+
+# Secrets
+.kaggle/
+access_token
+kaggle.json
+.env
