@@ -98,6 +98,27 @@ def pct(x):
 # | `comparabilite` | pour chaque indicateur : thème, niveau de comparabilité et note de recodage |
 #
 # Le script de construction est publié avec le dataset.
+#
+# **Télécharger la base.** Kaggle ne peut pas afficher un fichier DuckDB (format binaire), mais on peut
+# le télécharger :
+#
+# - depuis l'onglet *Input* de ce notebook (`bdmc.duckdb`, bouton de téléchargement) ;
+# - depuis la [page du dataset Kaggle](https://www.kaggle.com/datasets/maudgranger/bien-dans-mes-claquettes) ;
+# - dans les pièces jointes de chaque [release GitHub](https://github.com/maudgranger-lab/bien-dans-mes-claquettes/releases),
+#   avec `harmonise.parquet` et `comparabilite.csv`.
+#
+# La cellule suivante présente la base ouverte par ce notebook.
+
+# %% [hide-input]
+info = dict(db.execute("SELECT cle, valeur FROM build_info").fetchall())
+taille = f"{os.path.getsize(DB) / 1e6:.1f}".replace(".", ",")
+display(Markdown(
+    f"**Base utilisée** : `{DB}` ({taille} Mo).<br>"
+    f"Version **{info.get('version', 'inconnue')}**, construite le {info['construit_le'][:10]} "
+    f"avec DuckDB {info['duckdb']}."
+))
+tables = q("SELECT table_name FROM duckdb_tables() WHERE schema_name = 'main' ORDER BY 1").table_name
+q(" UNION ALL ".join(f"SELECT '{t}' AS \"table\", count(*) AS lignes FROM {t}" for t in tables))
 
 # %% [hide-input]
 q("""

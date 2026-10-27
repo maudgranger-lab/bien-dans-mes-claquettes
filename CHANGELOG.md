@@ -2,6 +2,12 @@
 
 Toutes les versions du projet, de la plus récente à la plus ancienne. Règles de numérotation : [`.claude/rules/versionnage.md`](.claude/rules/versionnage.md).
 
+## [Non publié]
+
+### Ajouté
+
+- Notebook, section 1 : cellule « Base utilisée » (chemin, taille, version, date de construction, tables et nombre de lignes) et indications pour télécharger `bdmc.duckdb` (#4).
+
 ## [0.1.0] – 2026-10-27 – Phase exploratoire
 
 Première version publiée : les deux éditions de l'enquête réunies dans une base DuckDB et un notebook d'exploration destiné à des analystes.
