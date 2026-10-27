@@ -7,6 +7,11 @@ Toutes les versions du projet, de la plus récente à la plus ancienne. Règles 
 ### Ajouté
 
 - Notebook, section 1 : cellule « Base utilisée » (chemin, taille, version, date de construction, tables et nombre de lignes) et indications pour télécharger `bdmc.duckdb` (#4).
+- `export_figures.py` lit les figures dans le HTML du notebook et accepte une largeur d'export, pour tester l'affichage en fenêtre étroite (#5).
+
+### Corrigé
+
+- Libellés qui se chevauchaient ou étaient coupés en fenêtre étroite (#5) : noms des zones inclinés dans la carte de chaleur par zone, titres de panneaux raccourcis (consommations, écrans), heures inclinées (estime de soi selon le temps d'écran). Tous les graphiques vérifiés à 750 et 900 px.
 
 ## [0.1.0] – 2026-10-27 – Phase exploratoire
 

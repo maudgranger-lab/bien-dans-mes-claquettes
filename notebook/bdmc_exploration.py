@@ -351,8 +351,8 @@ t.assign(**{
 CONSO = ["tabac_30j", "alcool_30j", "cannabis_30j", "vapotage_vie"]
 d = evolution("genre")
 d = d[d.cle.isin(CONSO) & d.genre.isin(["Fille", "Garçon"])]
-fig = make_subplots(rows=1, cols=4, subplot_titles=[LIBELLE[c] for c in CONSO], shared_yaxes=True,
-                    horizontal_spacing=0.03)
+fig = make_subplots(rows=1, cols=4, subplot_titles=["Tabac (30 j)", "Alcool (30 j)", "Cannabis (30 j)", "Vapotage (déjà)"],
+                    shared_yaxes=True, horizontal_spacing=0.03)  # titres courts : pas de chevauchement en fenêtre étroite
 for j, c in enumerate(CONSO, 1):
     s = d[d.cle == c].set_index("genre").reindex(["Fille", "Garçon"])
     for ed in (2022, 2025):
@@ -509,8 +509,8 @@ z = z[z.cle.isin(SELECTION)]
 v25 = z.pivot_table(index="cle", columns="zone_college", values="p2025").reindex(index=SELECTION, columns=ZONES)
 dif = z.pivot_table(index="cle", columns="zone_college", values="ecart").reindex(index=SELECTION, columns=ZONES)
 sig = z.pivot_table(index="cle", columns="zone_college", values="significatif").reindex(index=SELECTION, columns=ZONES)
-ylab = [LIBELLE[c] for c in SELECTION]
-xlab = ["Nouméa", "Dumbéa", "Paita", "Mont-Dore /<br>Yaté / IDP", "Bourail /<br>La Foa / Thio"]
+ylab = [{"pratique_loisirs": "Activité sportive ou culturelle"}.get(c, LIBELLE[c]) for c in SELECTION]
+xlab = ZONES  # noms complets, inclinés : lisibles même quand le notebook est affiché dans une fenêtre étroite
 fig = make_subplots(rows=1, cols=2, shared_yaxes=True, horizontal_spacing=0.02,
                     subplot_titles=["Niveau en 2025", "Écart avec 2022 (points)"])
 fig.add_heatmap(z=v25.values, x=xlab, y=ylab, colorscale=SEQUENTIAL, zmin=0, zmax=0.8, showscale=False,
@@ -523,8 +523,8 @@ fig.add_heatmap(z=dif.values, x=xlab, y=ylab, colorscale=DIVERGING, zmin=-lim, z
                 texttemplate="%{text}", textfont=dict(size=11, color=INK), xgap=2, ygap=2,
                 hovertemplate="<b>%{y}</b><br>%{x} : %{z:+.1%} depuis 2022<extra></extra>", row=1, col=2)
 fig.update_yaxes(autorange="reversed", showgrid=False)
-fig.update_xaxes(tickangle=0, showgrid=False)
-fig.update_layout(title="Indicateurs clés par zone de collège", height=680)
+fig.update_xaxes(tickangle=-45, showgrid=False)
+fig.update_layout(title="Indicateurs clés par zone de collège", height=760)
 fig.show()
 display(Markdown("\\* écart dont l'intervalle de confiance à 95 % exclut 0. Bleu : baisse depuis 2022 ; rouge : hausse."))
 
@@ -673,8 +673,8 @@ we = q("SELECT SD2 AS m, count(*) * 1.0 / sum(count(*)) OVER () AS p, count(*) A
 rs = q("""SELECT libelle, count(DISTINCT id_eleve) * 1.0 / (SELECT count(*) FROM reponse_2025 WHERE SD3 IS NOT NULL) AS p,
                  count(DISTINCT id_eleve) AS n
           FROM choix_multiple_2025 WHERE question = 'SD3a' AND libelle <> 'Autre' GROUP BY 1 ORDER BY p""")
-fig = make_subplots(rows=1, cols=3, horizontal_spacing=0.08,
-                    subplot_titles=["Temps d'écran par jour d'école", "… par jour de week-end", "Réseaux sociaux utilisés"])
+fig = make_subplots(rows=1, cols=3, horizontal_spacing=0.1,
+                    subplot_titles=["Écran, jour d'école", "Écran, jour de week-end", "Réseaux sociaux utilisés"])
 for j, s in ((1, sem), (2, we)):
     fig.add_bar(x=s.index, y=s.p, marker_color=EDITION[2025], **BAR, showlegend=False, customdata=s.n,
                 text=s.p.map(lambda v: f"{v:.0%}"), textposition="outside", textfont=dict(size=11, color=INK2),
@@ -736,6 +736,7 @@ for j, s in ((1, d), (2, v)):
                     line=dict(color=EDITION[2025], width=2), marker=dict(size=9, color=EDITION[2025]),
                     customdata=s.n, hovertemplate="%{x} : %{y:.1f} (n = %{customdata})<extra></extra>", row=1, col=j)
 fig.update_yaxes(title="score moyen d'estime de soi", row=1, col=1)
+fig.update_xaxes(tickangle=-35, row=1, col=1)
 fig.update_layout(title="Estime de soi moyenne en 2025 (barres : IC 95 %)", height=420)
 fig.show()
 
