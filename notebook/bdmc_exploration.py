@@ -38,6 +38,8 @@ import plotly.io as pio
 from IPython.display import Markdown, display
 from plotly.subplots import make_subplots
 
+pio.renderers.default = "notebook"  # embarque plotly.js : graphiques visibles dans la visionneuse Kaggle, sans Internet
+
 DB = os.environ.get("BDMC_DB") or glob.glob("/kaggle/input/**/bdmc.duckdb", recursive=True)[0]
 db = duckdb.connect(DB, read_only=True)
 
