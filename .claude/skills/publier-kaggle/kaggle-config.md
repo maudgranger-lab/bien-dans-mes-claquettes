@@ -14,6 +14,9 @@
 - Le DuckDB de Kaggle ne lit que les versions de stockage 64 à 66 : la base doit être écrite en `STORAGE_VERSION 'v1.0.0'` (c'est ce que fait `build_bdmc.py`).
 - Le notebook trouve la base par `BDMC_DB` ou par `glob("/kaggle/input/**/bdmc.duckdb")`.
 
+- Ne pas utiliser `kaggle datasets metadata --update` sans `"isPrivate": true` dans le fichier : un champ absent rend le dataset public, et Kaggle refuse ensuite le retour en privé. Contrôler la visibilité après toute action (une requête anonyme doit recevoir un 403).
+- La CLI échoue si `-p` reçoit un chemin relatif avec des `/` à l'envoi d'un dataset : lancer la commande depuis `data/build` avec `-p kaggle-dataset`.
+
 ## Liens
 
 - https://www.kaggle.com/code/maudgranger/bien-dans-mes-claquettes-2022-2025-exploration

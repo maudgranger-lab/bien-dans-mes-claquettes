@@ -2,7 +2,11 @@
 
 Toutes les versions du projet, de la plus récente à la plus ancienne. Règles de numérotation : [`.claude/rules/versionnage.md`](.claude/rules/versionnage.md).
 
-## [Non publié]
+## [0.3.0] – 2026-11-02 – Limites et libellés explicités
+
+Les limites de l'enquête et les changements de libellé entre éditions sont explicités, et les données ouvertes comparables à BDMC sont inventoriées. Aucun chiffre de `harmonise` ne change par rapport à la v0.2.0.
+
+Versions Kaggle correspondantes (privées) : dataset `maudgranger/bien-dans-mes-claquettes` **version 1** (dataset recréé, voir Incident), notebook `maudgranger/bien-dans-mes-claquettes-2022-2025-exploration` **version 11**.
 
 ### Ajouté
 
@@ -12,6 +16,15 @@ Toutes les versions du projet, de la plus récente à la plus ancienne. Règles 
 
 - `comparabilite` : nouveau niveau « libellé modifié » pour `absences_30j`, `lieu_vie`, `cannabis_30j`, `vapotage_vie` et `participe_activites_quartier`, et notes complétées. Aucun chiffre ne change.
 - Notebook : absences présentées comme une rupture de série probable, poids de l'âge sur les baisses du tabac et du cannabis, participation non établie.
+- `dataset-metadata.json` : `isPrivate` explicite, texte encodé en ASCII pour que la CLI Kaggle ne l'abîme plus sous Windows, mot-clé « children » refusé par Kaggle retiré.
+
+### Corrigé
+
+- Notebook : « plus de jeunes de 15 ans » était faux (il y en a moins en 2025), « l'enquête est exhaustive » remplacé par « vise toute la promotion », baisse des absences par zone corrigée (−14 à −19 points).
+
+### Incident
+
+- Pendant cette publication, le 2026-11-02, Claude Code a lancé sans demande `kaggle datasets metadata --update` pour réparer l'encodage de la description. La commande a rendu le dataset public pendant quelques minutes, contre la règle du projet, et Kaggle a refusé le retour en privé. Le dataset a été supprimé puis recréé en privé à la demande de l'utilisatrice : l'historique de ses versions Kaggle repart de 1. Les versions Kaggle citées pour les v0.1.0 et v0.2.0 n'existent plus.
 
 ## [0.2.0] – 2026-10-27 – Base visible et affichage en fenêtre étroite
 
