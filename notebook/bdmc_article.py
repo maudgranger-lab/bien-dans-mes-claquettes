@@ -19,6 +19,11 @@
 #
 # Ces résultats sont des **associations, pas des causes** : l'enquête observe une seule fois chaque élève.
 #
+# **Lien avec les Objectifs de développement durable (ODD) de l'ONU.** Cet article éclaire trois axes : un cadre
+# scolaire sûr et non violent (cible 4.a), la réduction des violences (cible 16.1), et la santé et les
+# consommations (ODD 3). Il ne mesure pas les indicateurs officiels, qui visent souvent d'autres populations. La
+# section 5 précise ces rattachements.
+#
 # *Données : ASS-NC pour la province Sud, [2022](https://data.gouv.nc/explore/dataset/bdmc22/) et
 # [2025](https://data.gouv.nc/explore/dataset/bdmc25/), Licence Ouverte v2.0. Analyse réalisée avec une équipe
 # d'agents IA, dans le cadre d'un exercice de cours de MIAGE.*
@@ -177,6 +182,8 @@ display(b.nb_violences.value_counts().sort_index().to_frame("élèves"))
 # %% [markdown]
 # ## 2. Bien-être et violences
 #
+# *Repères ODD : cibles 4.a et 16.1 pour les violences, cible 3.4 pour le bien-être.*
+#
 # Le mal-être déclaré et les violences subies vont de pair, et ce lien résiste quand on compare des élèves de profil semblable.
 
 # %% [markdown]
@@ -276,6 +283,9 @@ display(v.groupby(["genre", "profil"]).agg(n=("score", "size"), estime=("score",
 
 # %% [markdown]
 # ## 3. Attente, trajet et consommations
+#
+# *Repères ODD : cibles 3.a pour le tabac et 3.5 pour le cannabis. L'attente et le trajet ne sont rattachés à aucune
+# cible, car ils ne mesurent pas l'accès à un transport.*
 #
 # Le temps d'attente est une piste à tester : un élève qui reste au collège ou autour sans activité encadrée pourrait
 # avoir plus d'occasions de consommer. L'enquête permet de le vérifier en partie seulement, car elle ne dit ni où ces
@@ -493,7 +503,53 @@ display((pr.set_index("edition") * 100).round(1))
 # Ces chiffres situent le contexte et ne se comparent pas directement à la 3ᵉ de la province Sud.
 
 # %% [markdown]
-# ## 5. Limites
+# ## 5. Ce que ces résultats disent des ODD
+#
+# La [liste mondiale de l'ONU, révisée en 2026](https://unstats.un.org/sdgs/indicators/indicators-list/), sert de
+# référence. La table `correspondance_odd` de la base relie chaque indicateur à une cible et qualifie ce lien :
+# **contenu proche** (même objet, autre population), **thématique** (même sujet, autre mesure) ou **contexte**.
+
+# %% [hide-input]
+q("SELECT cible, indicateur, indicateur_onu, lien, note FROM correspondance_odd ORDER BY cible, lien, indicateur")
+
+# %% [markdown]
+# Le tableau suivant donne, pour 2025, la part d'élèves concernés par les indicateurs rattachés, selon le genre, l'âge
+# et la zone du collège. Il s'inscrit dans l'esprit de la cible 17.18 sur les données ventilées, sans couvrir le revenu
+# ni le handicap, et ne se compare pas directement aux indicateurs de l'ONU.
+
+# %% [hide-input]
+IND = {"victime_verbale": "Violence verbale", "victime_verbale_en_ligne": "Violence verbale en ligne", "victime_physique": "Violence physique",
+       "victime_sexuelle": "Violence sexuelle", "tabac_30j": "Tabac, 30 j", "alcool_30j": "Alcool, 30 j", "cannabis_30j": "Cannabis, 30 j"}
+h = q("SELECT * FROM harmonise WHERE edition = 2025")
+for c in list(IND)[:4]:
+    h[c] = (h[c] != "Jamais").where(h[c].notna())
+GROUPES = [("Ensemble", h.index == h.index), ("Filles", h.genre == "Fille"), ("Garçons", h.genre == "Garçon"), ("14 ans", h.age == "14 ans"), ("15 ans", h.age == "15 ans")]
+GROUPES += [(z, h.zone_college == z) for z in ["Nouméa", "Dumbéa", "Paita", "Mont-Dore / Yaté / Île des Pins", "Bourail / La Foa / Thio"]]
+print("effectif le plus petit :", min(int(m.sum()) for _, m in GROUPES))
+pd.DataFrame({nom: {lib: pct(h.loc[m, c].dropna().astype(float).mean()) for c, lib in IND.items()} for nom, m in GROUPES})
+
+# %% [markdown]
+# **Cible 4.a, un cadre scolaire sûr et non violent.** Cette cible n'a pas d'indicateur mondial sur le harcèlement dans la
+# liste de 2026 ; seul 4.a.1 y figure, sur les services de base des écoles. L'UNESCO suit un indicateur thématique
+# [4.a.2 sur le harcèlement](https://uis.unesco.org/en/glossary-term/percentage-students-experiencing-bullying-last-12-months-primary-and-b-lower-secondary),
+# que BDMC ne reproduit pas : l'enquête ne limite pas les violences au cadre scolaire.
+#
+# **Cible 16.1, réduire les violences.** C'est le lien le plus proche : l'indicateur 16.1.3 mesure les violences
+# physiques, psychologiques et sexuelles sur 12 mois. Mais il vise la population générale, et BDMC les élèves de 3ᵉ.
+# Les violences verbales n'approchent qu'une partie de la violence psychologique, d'où un lien seulement thématique.
+#
+# **ODD 3, santé et consommations.** L'indicateur 3.a.1 vise le tabac chez les 15 ans ou plus, et 3.5.2 des litres d'alcool
+# pur. La [base ODD du Pacifique](https://pacificdata.org/data/dataset/sdg-country-package-for-new-caledonia-dv-sdg-nc)
+# donne 8,19 litres par habitant de 15 ans ou plus en Nouvelle-Calédonie en 2023 et en 2024, ce qui peut indiquer une
+# estimation reportée. Ce repère porte sur la population de 15 ans ou plus et ne se compare pas à une part d'élèves. Aucune
+# série sur le tabac ou sur les violences subies (16.1.3) n'y a été repérée pour ce territoire ; seuls y figurent les
+# homicides (16.1.1), de 2006 à 2009. Les réponses sur le bien-être relèvent de la cible 3.4, mais ne mesurent pas le suicide (3.4.2).
+#
+# **Ce qu'il faudrait pour aller plus loin.** Répéter les mêmes questions à chaque édition permettrait de suivre une
+# tendance. Seuls les indicateurs de `comparabilite` s'y prêtent aujourd'hui, et l'âge des répondants pèse sur leur lecture.
+
+# %% [markdown]
+# ## 6. Limites
 #
 # - **Une photographie.** Chaque élève est interrogé une fois : on observe des liens, pas des causes.
 # - **Des réponses déclarées.** Les violences et les consommations sont celles que les élèves acceptent de dire.

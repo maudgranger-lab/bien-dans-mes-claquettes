@@ -9,6 +9,7 @@ Tables produites :
   choix_multiple_2025 réponses à choix multiples 2025 éclatées (une ligne par élève × option cochée)
   harmonise           une ligne par élève et par édition, indicateurs mis sur une même échelle
   comparabilite       pour chaque indicateur de `harmonise` : thème, niveau de comparabilité, note
+  correspondance_odd  rattachement des indicateurs aux cibles ODD de l'ONU, avec le niveau de lien et ses limites
   build_info          sources, date de construction
 """
 import re
@@ -324,6 +325,31 @@ COMPARABILITE = [
 ]
 con.execute("CREATE TABLE comparabilite (indicateur VARCHAR, theme VARCHAR, libelle VARCHAR, niveau VARCHAR, note VARCHAR)")
 con.executemany("INSERT INTO comparabilite VALUES (?, ?, ?, ?, ?)", COMPARABILITE)
+
+# --- Correspondance avec les ODD ---------------------------------------------------------------
+# Liste mondiale « after 2026 refinement » de l'ONU. BDMC éclaire ces cibles, il ne mesure pas leurs indicateurs.
+CORRESPONDANCE_ODD = [
+    # (indicateur BDMC, source, cible, indicateur ONU, lien, note)
+    ("victime_verbale", "harmonise", "4.a", None, "thématique", "Cadre d'apprentissage sûr et non violent. Pas d'indicateur mondial sur la violence subie ; le lieu n'est pas limité au collège."),
+    ("victime_verbale_en_ligne", "harmonise", "4.a", None, "thématique", "Idem ; violence en ligne, dans ou hors du cadre scolaire."),
+    ("victime_physique", "harmonise", "4.a", None, "thématique", "Idem."),
+    ("groupe_harcelement", "harmonise", "4.a", None, "contexte", "Harcèlement commis, pas subi, sans indicateur mondial correspondant."),
+    ("VL1b", "reponse_2025", "4.a", None, "contexte", "Sentiment de sécurité dans le collège, 2025 seulement."),
+    ("victime_physique", "harmonise", "16.1", "16.1.3", "contenu proche", "Violence physique sur 12 mois ; élèves de 3e et non population générale."),
+    ("victime_verbale", "harmonise", "16.1", "16.1.3", "thématique", "Moquerie et insulte, une partie seulement de la violence psychologique de l'indicateur."),
+    ("victime_verbale_en_ligne", "harmonise", "16.1", "16.1.3", "thématique", "Idem, en ligne."),
+    ("victime_sexuelle", "harmonise", "16.1", "16.1.3", "contenu proche", "Violence sexuelle sur 12 mois ; élèves de 3e et non population générale."),
+    ("VL1d", "reponse_2025", "16.1", "16.1.4", "contexte", "Sécurité ressentie dans le quartier, sans la marche seul la nuit de l'indicateur ; 2025 seulement."),
+    ("victime_sexuelle", "harmonise", "5.2", "5.2.2", "contexte", "Lecture par genre ; l'indicateur vise les femmes et filles de 15 ans ou plus et exclut le partenaire intime."),
+    ("tabac_30j", "harmonise", "3.a", "3.a.1", "thématique", "Usage sur 30 jours en 3e ; l'indicateur vise les 15 ans ou plus, avec taux comparatifs par âge."),
+    ("vapotage_vie", "harmonise", "3.a", None, "contexte", "Cigarette électronique déjà essayée ; hors de l'indicateur 3.a.1."),
+    ("alcool_30j", "harmonise", "3.5", "3.5.2", "contexte", "Usage déclaré sur 30 jours ; l'indicateur mesure des litres d'alcool pur par habitant de 15 ans ou plus."),
+    ("cannabis_30j", "harmonise", "3.5", None, "contexte", "La cible porte sur la prévention et le traitement ; pas d'indicateur mondial de prévalence."),
+    ("SM1", "reponse_2025", "3.4", None, "contexte", "Estime de soi (score de Rosenberg), volet santé mentale et bien-être de la cible ; 2025 seulement."),
+    ("SM2g", "reponse_2025", "3.4", None, "contexte", "« J'ai parfois envie de me faire du mal », 2025 seulement ; ne mesure pas le suicide (indicateur 3.4.2)."),
+]
+con.execute("CREATE TABLE correspondance_odd (indicateur VARCHAR, source VARCHAR, cible VARCHAR, indicateur_onu VARCHAR, lien VARCHAR, note VARCHAR)")
+con.executemany("INSERT INTO correspondance_odd VALUES (?, ?, ?, ?, ?, ?)", CORRESPONDANCE_ODD)
 
 # Version du projet (fichier VERSION à la racine du dépôt ; absent si le script est utilisé seul, ex. depuis Kaggle)
 version_file = Path(__file__).resolve().parent.parent / "VERSION"

@@ -96,6 +96,7 @@ def pct(x):
 # | `choix_multiple_2025` | les réponses à choix multiples 2025 décodées, une ligne par case cochée |
 # | `harmonise` | **une ligne par élève et par édition**, 49 indicateurs mis sur une même échelle |
 # | `comparabilite` | pour chaque indicateur : thème, niveau de comparabilité et note de recodage |
+# | `correspondance_odd` | rattachement des indicateurs aux cibles ODD de l'ONU, avec le niveau de lien et ses limites |
 #
 # Le script de construction est publié avec le dataset.
 #

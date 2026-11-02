@@ -19,6 +19,7 @@ Ces tables sont lues par le notebook et par les utilisateurs du dataset Kaggle :
 | `choix_multiple_2025` | `id_eleve, question, code` | une ligne par option cochée |
 | `harmonise` | `edition, id_eleve` | indicateurs communs aux deux éditions |
 | `comparabilite` | `indicateur` | thème, niveau, note de recodage |
+| `correspondance_odd` | `indicateur, cible, indicateur_onu` | rattachement aux cibles ODD : lien (`contenu proche`, `thématique`, `contexte`), limites |
 
 ## Recodages
 

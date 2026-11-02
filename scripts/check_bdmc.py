@@ -26,3 +26,12 @@ for q, lib, n in con.execute("""
         SELECT question, libelle, count(*) FROM choix_multiple_2025 WHERE libelle LIKE '%non documenté%'
         GROUP BY ALL ORDER BY 1, 2""").fetchall():
     print(f"  {q}: {lib} → {n}")
+
+print("\n== Correspondance ODD")
+colonnes = {
+    "harmonise": {r[0] for r in con.execute("DESCRIBE harmonise").fetchall()},
+    "reponse_2025": {r[0] for r in con.execute("DESCRIBE reponse_2025").fetchall()},
+}
+lignes = con.execute("SELECT indicateur, source FROM correspondance_odd").fetchall()
+inconnus = [i for i, s in lignes if not any(c == i or (i == "SM1" and c.startswith("SM1")) for c in colonnes[s])]
+print(f"  {len(lignes)} rattachements, {len(inconnus)} indicateur(s) inconnu(s) : {inconnus}")

@@ -2,11 +2,17 @@
 
 Toutes les versions du projet, de la plus récente à la plus ancienne. Règles de numérotation : [`.claude/rules/versionnage.md`](.claude/rules/versionnage.md).
 
-## [Non publié]
+## [0.4.0] – 2026-11-02 – Article d'étude et rattachement aux ODD
+
+Un article croise violences, bien-être, attente et consommations, et la base relie ses indicateurs aux cibles ODD de l'ONU. Aucun chiffre de `harmonise` ne change par rapport à la v0.3.0.
+
+Versions Kaggle correspondantes (privées) : dataset `maudgranger/bien-dans-mes-claquettes` **version 2** (numéro déduit, le dataset ayant été recréé en v0.3.0), notebook d'exploration **version 12**, article `maudgranger/bdmc-violences-bien-etre-et-attente` **version 2**.
 
 ### Ajouté
 
-- Article `notebook/bdmc_article.py` : violences et bien-être, attente et consommations, comparatif avec d'autres territoires, 7 graphiques. Notebook Kaggle privé `maudgranger/bdmc-violences-bien-etre-et-attente` **version 1**.
+- Article `notebook/bdmc_article.py` : violences et bien-être, attente et consommations, comparatif avec d'autres territoires, rattachement aux ODD, 7 graphiques.
+- Table `correspondance_odd` : 17 rattachements d'indicateurs aux cibles ODD (liste mondiale de l'ONU révisée en 2026), avec le niveau de lien et ses limites. Le lien n'est jamais une mesure de l'indicateur officiel.
+- `check_bdmc.py` contrôle que les indicateurs rattachés existent dans la base.
 
 ### Corrigé
 
