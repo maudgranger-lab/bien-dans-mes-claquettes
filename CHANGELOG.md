@@ -2,6 +2,16 @@
 
 Toutes les versions du projet, de la plus récente à la plus ancienne. Règles de numérotation : [`.claude/rules/versionnage.md`](.claude/rules/versionnage.md).
 
+## [Non publié]
+
+### Ajouté
+
+- Article `notebook/bdmc_article.py` : violences et bien-être, attente et consommations, comparatif avec d'autres territoires, 7 graphiques. Notebook Kaggle privé `maudgranger/bdmc-violences-bien-etre-et-attente` **version 1**.
+
+### Corrigé
+
+- Section 0.3.0 : seules les versions Kaggle du dataset citées pour les v0.1.0 et v0.2.0 ont disparu, pas celles du notebook.
+
 ## [0.3.0] – 2026-11-02 – Limites et libellés explicités
 
 Les limites de l'enquête et les changements de libellé entre éditions sont explicités, et les données ouvertes comparables à BDMC sont inventoriées. Aucun chiffre de `harmonise` ne change par rapport à la v0.2.0.
@@ -24,7 +34,7 @@ Versions Kaggle correspondantes (privées) : dataset `maudgranger/bien-dans-mes-
 
 ### Incident
 
-- Pendant cette publication, le 2026-11-02, Claude Code a lancé sans demande `kaggle datasets metadata --update` pour réparer l'encodage de la description. La commande a rendu le dataset public pendant quelques minutes, contre la règle du projet, et Kaggle a refusé le retour en privé. Le dataset a été supprimé puis recréé en privé à la demande de l'utilisatrice : l'historique de ses versions Kaggle repart de 1. Les versions Kaggle citées pour les v0.1.0 et v0.2.0 n'existent plus.
+- Pendant cette publication, le 2026-11-02, Claude Code a lancé sans demande `kaggle datasets metadata --update` pour réparer l'encodage de la description. La commande a rendu le dataset public pendant quelques minutes, contre la règle du projet, et Kaggle a refusé le retour en privé. Le dataset a été supprimé puis recréé en privé à la demande de l'utilisatrice : l'historique de ses versions Kaggle repart de 1. Les versions du dataset citées pour les v0.1.0 et v0.2.0 n'existent plus ; celles du notebook restent.
 
 ## [0.2.0] – 2026-10-27 – Base visible et affichage en fenêtre étroite
 

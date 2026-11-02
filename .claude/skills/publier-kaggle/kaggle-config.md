@@ -5,6 +5,7 @@
 | compte | `maudgranger` |
 | dataset | `maudgranger/bien-dans-mes-claquettes` |
 | notebook | `maudgranger/bien-dans-mes-claquettes-2022-2025-exploration` |
+| article | `maudgranger/bdmc-violences-bien-etre-et-attente` (métadonnées dans `kaggle/article/`, à copier avec le `.ipynb` dans `data/build/kaggle-article/`, puis pousser depuis `data/build`) |
 | jeton | `~/.kaggle/access_token` (ne jamais lire ni afficher) |
 | visibilité | privée (`is_private: true`) tant que l'utilisatrice ne demande pas autre chose |
 
@@ -21,3 +22,4 @@
 
 - https://www.kaggle.com/code/maudgranger/bien-dans-mes-claquettes-2022-2025-exploration
 - https://www.kaggle.com/datasets/maudgranger/bien-dans-mes-claquettes
+- https://www.kaggle.com/code/maudgranger/bdmc-violences-bien-etre-et-attente
