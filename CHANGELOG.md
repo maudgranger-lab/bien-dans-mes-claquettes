@@ -2,6 +2,17 @@
 
 Toutes les versions du projet, de la plus récente à la plus ancienne. Règles de numérotation : [`.claude/rules/versionnage.md`](.claude/rules/versionnage.md).
 
+## [Non publié]
+
+### Ajouté
+
+- Rapport `reports/Comparaisons BDMC outre mer et régions.md` et ses notes de recherche (`research_notes/`) : données ouvertes comparables à BDMC, limites de l'enquête, rôle de chaque agent.
+
+### Modifié
+
+- `comparabilite` : nouveau niveau « libellé modifié » pour `absences_30j`, `lieu_vie`, `cannabis_30j`, `vapotage_vie` et `participe_activites_quartier`, et notes complétées. Aucun chiffre ne change.
+- Notebook : absences présentées comme une rupture de série probable, poids de l'âge sur les baisses du tabac et du cannabis, participation non établie.
+
 ## [0.2.0] – 2026-10-27 – Base visible et affichage en fenêtre étroite
 
 La base utilisée est présentée dans le notebook, et les graphiques restent lisibles dans la colonne étroite de Kaggle. Aucun chiffre ne change par rapport à la v0.1.0.

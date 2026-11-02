@@ -128,7 +128,8 @@ q("""
 
 # %% [markdown]
 # **Identique** : même question, mêmes modalités. **Recodé** : même question, mais les modalités de
-# 2022 (souvent plus fines) ont été regroupées sur celles de 2025. Tout le reste (estime de soi,
+# 2022 (souvent plus fines) ont été regroupées sur celles de 2025. **Libellé modifié** : la question ou sa
+# définition a changé ; l'écart entre éditions se discute (voir la colonne `note` et la section 8). Tout le reste (estime de soi,
 # temps d'écran, communauté d'appartenance…) a changé de formulation ou d'échelle : il reste
 # consultable dans les tables brutes mais n'est pas comparé ici.
 
@@ -136,7 +137,7 @@ q("""
 # ## 2. Qui a répondu ?
 #
 # Avant de comparer deux promotions, il faut vérifier qu'elles se ressemblent. Une différence de
-# composition (plus de jeunes de 15 ans, plus d'élèves vivant en tribu…) peut à elle seule faire
+# composition (une autre structure d'âge, plus d'élèves vivant en tribu…) peut à elle seule faire
 # bouger un indicateur.
 
 # %% [markdown]
@@ -184,14 +185,15 @@ fig.show()
 # - **la promotion 2025 est plus jeune** : 20 % d'élèves de 15 ans contre 29 % en 2022, et 8 % de 13 ans ou
 #   moins contre 2,5 %. Comme les consommations augmentent avec l'âge, une partie de leur baisse pourrait
 #   venir de là ; la section 3 vérifie ce point ;
-# - **plus d'élèves déclarent vivre en tribu** : 11 % contre 7 %.
+# - **plus d'élèves déclarent vivre en tribu** : 11 % contre 7 %. La question a toutefois changé : 2022 précisait
+#   « en semaine, quand il y a cours », ce qui peut modifier la réponse d'un élève interne.
 
 # %% [markdown]
 # ## 3. Ce qui a changé entre 2022 et 2025
 #
 # Les 40 indicateurs comparables entre les deux éditions sont ramenés à une proportion d'élèves
 # concernés : par exemple « victime au moins une fois » pour une question à plusieurs fréquences.
-# L'enquête est exhaustive, mais deux promotions différentes varient naturellement d'une année sur
+# L'enquête vise toute la promotion, mais deux promotions différentes varient naturellement d'une année sur
 # l'autre. Chaque écart est donc accompagné d'un intervalle de confiance à 95 % : un écart dont
 # l'intervalle contient 0 ne se distingue pas de cette variation.
 
@@ -312,12 +314,18 @@ t.assign(**{
     columns={"theme": "thème", "libelle": "indicateur"}).reset_index(drop=True)
 
 # %% [markdown]
-# Le mouvement d'ensemble est une **baisse** : 18 des 24 écarts nets vont dans ce sens.
+# Le mouvement d'ensemble est une **baisse** : 18 des 24 écarts nets vont dans ce sens, dont
+# quatre à lire avec réserve : absences, cannabis, vapotage et heure de coucher, dont la question a changé.
 #
-# - **Les absences sans permission** reculent le plus : 22 % des élèves en 2025 contre 37 % en 2022.
+# - **Les absences sans permission** : 22 % des élèves en 2025 contre 37 % en 2022. La question a changé
+#   (« jours » au lieu de « demi-journées », et « sans que tes parents ou tuteur ne soient au courant » ajouté
+#   en 2025) : c'est une rupture de série probable, à ne pas lire comme une baisse équivalente de l'absentéisme.
 # - **Les quatre consommations baissent** : vapotage (60 % → 50 %), alcool (32 % → 24 %), tabac (26 % → 21 %),
-#   cannabis (14 % → 10 %). La baisse ne s'explique pas par le rajeunissement de la promotion : chez les
+#   cannabis (14 % → 10 %). Le rajeunissement de la promotion n'explique pas tout, mais il pèse. Chez les
 #   élèves de 14 ans (70 % des répondants), l'alcool passe de 31 % à 23 % et le vapotage de 60 % à 50 %.
+#   À structure d'âge de 2022, l'écart se réduit toutefois de −5,2 à −3,0 points pour le tabac et de −4,3 à
+#   −2,9 points pour le cannabis (écarts non testés). Chez les 15 ans, ces deux produits ne montrent pas de
+#   baisse (tabac 28 % → 32 %, cannabis 16 % → 17 %) : ces écarts, non testés, sont compatibles avec une stabilité.
 #   Dans le même temps, **le vapotage progresse dans les familles** (70 % → 80 % des élèves ont un vapoteur
 #   dans leur entourage proche).
 # - **Moins de violences** subies, vues et commises, sauf deux indicateurs rares qui augmentent : avoir
@@ -334,8 +342,9 @@ t.assign(**{
 # %% [markdown]
 # ## 4. Consommations
 #
-# Les quatre questions de consommation sont **posées dans les mêmes termes** en 2022 et en 2025 :
-# c'est le terrain le plus solide pour une comparaison.
+# Les questions sur le tabac et l'alcool sont **posées dans les mêmes termes** en 2022 et en 2025. Pour le
+# cannabis, les synonymes proposés changent ; pour le vapotage, « fumé » devient « vapoté (fumé) ». Cela reste
+# le terrain le plus solide pour une comparaison, sous cette réserve et celle de l'âge (section 3).
 
 # %% [markdown]
 # **Lecture du graphique**
@@ -497,7 +506,8 @@ fig.show()
 #   - À droite, **l'écart avec 2022** en points de pourcentage : bleu pour une baisse, rouge pour une
 #     hausse, gris pour une stabilité. Un astérisque `*` signale un écart dont l'intervalle de confiance à
 #     95 % exclut 0.
-# - **À garder en tête** : la zone est celle du collège, pas celle du domicile de l'élève.
+# - **À garder en tête** : la zone est celle du collège, pas celle du domicile de l'élève. Pour les absences,
+#   la question a changé entre les éditions : le bleu ne mesure pas une baisse réelle de cette ampleur.
 
 # %% [hide-input]
 ZONES = ["Nouméa", "Dumbéa", "Paita", "Mont-Dore / Yaté / Île des Pins", "Bourail / La Foa / Thio"]
@@ -535,7 +545,8 @@ display(Markdown("\\* écart dont l'intervalle de confiance à 95 % exclut 0. Bl
 #   d'activités sur le temps libre (73 % contre 62 % à 67 % ailleurs).
 # - **Paita** : un élève sur trois (34 %) se lève à 5h ou avant les jours de cours. C'est une piste à croiser
 #   avec les nouvelles questions 2025 sur le transport (VSC6 à VSC12).
-# - **La baisse des absences est générale** : de −13 à −19 points selon la zone.
+# - **La baisse des absences se retrouve dans toutes les zones** : de −14 à −19 points. La question ayant changé
+#   entre les éditions, ce n'est pas la mesure d'une baisse réelle de cette ampleur.
 
 # %% [markdown]
 # ## 7. Ce que 2025 permet de voir en plus
@@ -748,14 +759,25 @@ fig.show()
 #
 # ## 8. Méthode et limites
 #
-# - **Une photographie de toute une promotion, pas un sondage.** Toutes les classes de 3ᵉ de la province
-#   Sud sont interrogées. Les intervalles de confiance mesurent la variation qu'on attendrait d'une
-#   promotion à l'autre, pas une erreur d'échantillonnage.
+# - **Une enquête auprès de toute une promotion, pas un sondage, mais pas un recensement complet.** Toutes les
+#   classes de 3ᵉ de la province Sud (hors établissements hors contrat) sont visées. Les intervalles de
+#   confiance mesurent la variation qu'on attendrait d'une promotion à l'autre, pas une erreur
+#   d'échantillonnage, et ne couvrent pas la non-réponse.
+# - **Une participation non établie.** Pour 2025, le protocole prévoit 2 898 inscrits, la presse annonce
+#   2 745 élèves sollicités et 2 323 répondants, et la base compte 2 411 lignes. Rapportées aux deux premiers
+#   chiffres, ces lignes donnent 83 % et 88 %. Aucun dénominateur n'a été trouvé pour 2022, et les absents le jour de la passation
+#   manquent dans les deux éditions.
+# - **Une promotion plus jeune en 2025.** 20 % d'élèves de 15 ans contre 29 % en 2022, alors que le protocole
+#   2025 dit cibler les 15-16 ans. La date de collecte 2022 n'a pas été trouvée : on ne peut pas dire si
+#   l'écart vient de la population ou du moment de l'enquête.
 # - **Des réponses déclaratives.** Les consommations, les violences et la délinquance sont celles que les
 #   élèves acceptent de déclarer ; un changement du climat de passation peut déplacer les réponses.
 # - **Un questionnaire qui a changé.** Seuls les indicateurs listés dans la table `comparabilite` sont
 #   comparés. Les violences subies et les sorties le soir de 2022 sont regroupées sur les classes de 2025
 #   (plus grossières) ; pour les violences commises et la délinquance, seul « au moins une fois » est comparable.
+#   Le niveau « libellé modifié » signale cinq indicateurs dont le texte a changé : absences, lieu de vie,
+#   cannabis, vapotage et activités du quartier. Le changement le plus sensible porte sur les absences. Ces
+#   libellés viennent des questionnaires déposés ; le texte affiché sur les tablettes en 2025 n'a pas été relu.
 # - **Heures de lever et de coucher.** En 2025 l'élève saisit une heure exacte, ramenée aux classes de 2022.
 #   Une heure pile (6h00, 22h00) est rattachée à la classe qui se termine à cette heure ; 5 % des heures
 #   de coucher, saisies entre 5h et midi (« 9h30 » pour 21h30 ?), sont écartées.
@@ -772,7 +794,7 @@ fig.show()
 # 1. **Le mal-être des filles.** C'est le signal le plus fort de 2025 : estime de soi plus basse, 40 % disent
 #    avoir parfois envie de se faire du mal, plus de violences subies. On peut le croiser avec les écrans,
 #    l'entourage et la zone. L'échelle a changé depuis 2022 : la comparaison avec 2022 ne peut être que qualitative.
-# 2. **La baisse des consommations et des absences.** Il faut la confirmer à âge, genre et zone égaux, par une
+# 2. **La baisse des consommations** (libellés du cannabis et du vapotage modifiés). Il faut la confirmer à âge, genre et zone égaux, par une
 #    régression logistique, puis la confronter au protocole des deux éditions. Le vapotage reste à 50 % et
 #    progresse chez les adultes de l'entourage.
 # 3. **Violences et genre.** Les filles sont plus souvent victimes, les garçons plus souvent auteurs. La violence
