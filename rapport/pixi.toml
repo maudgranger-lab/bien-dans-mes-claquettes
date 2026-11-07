@@ -1,0 +1,20 @@
+[workspace]
+name = "bdmc-rapport"
+description = "Rapport PDF BDMC : R, ggplot2 et Quarto (sortie Typst, sans LaTeX)"
+channels = ["conda-forge"]
+platforms = ["win-64"]
+
+[dependencies]
+r-base = "4.4.*"
+r-ggplot2 = "*"
+r-dplyr = "*"
+r-tidyr = "*"
+r-readr = "*"
+r-scales = "*"
+r-forcats = "*"
+r-knitr = "*"
+r-rmarkdown = "*"
+r-ragg = "*"
+r-systemfonts = "*"
+r-patchwork = "*"
+quarto = "*"

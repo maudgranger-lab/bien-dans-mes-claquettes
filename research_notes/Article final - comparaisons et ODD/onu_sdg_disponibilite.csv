@@ -1,0 +1,222 @@
+zone,objectif,observations
+Australia,1,516
+Australia,2,907
+Australia,3,1443
+Australia,4,1427
+Australia,5,333
+Australia,6,705
+Australia,7,393
+Australia,8,1252
+Australia,9,368
+Australia,10,853
+Australia,11,532
+Australia,12,1298
+Australia,13,153
+Australia,14,391
+Australia,15,1028
+Australia,16,1750
+Australia,17,1606
+Fiji,1,440
+Fiji,2,1222
+Fiji,3,1207
+Fiji,4,512
+Fiji,5,273
+Fiji,6,862
+Fiji,7,595
+Fiji,8,838
+Fiji,9,193
+Fiji,10,552
+Fiji,11,297
+Fiji,12,1114
+Fiji,13,128
+Fiji,14,294
+Fiji,15,1012
+Fiji,16,1012
+Fiji,17,1288
+France,1,784
+France,2,850
+France,3,1413
+France,4,3833
+France,5,288
+France,6,790
+France,7,393
+France,8,2332
+France,9,409
+France,10,985
+France,11,530
+France,12,1544
+France,13,108
+France,14,944
+France,15,1049
+France,16,1747
+France,17,1453
+French Guiana,1,72
+French Guiana,2,119
+French Guiana,3,101
+French Guiana,4,0
+French Guiana,5,0
+French Guiana,6,362
+French Guiana,7,245
+French Guiana,8,387
+French Guiana,9,28
+French Guiana,10,47
+French Guiana,11,72
+French Guiana,12,1021
+French Guiana,13,0
+French Guiana,14,177
+French Guiana,15,929
+French Guiana,16,36
+French Guiana,17,234
+French Polynesia,1,50
+French Polynesia,2,85
+French Polynesia,3,89
+French Polynesia,4,0
+French Polynesia,5,0
+French Polynesia,6,302
+French Polynesia,7,520
+French Polynesia,8,564
+French Polynesia,9,144
+French Polynesia,10,94
+French Polynesia,11,88
+French Polynesia,12,777
+French Polynesia,13,0
+French Polynesia,14,78
+French Polynesia,15,911
+French Polynesia,16,17
+French Polynesia,17,829
+Guadeloupe,1,86
+Guadeloupe,2,113
+Guadeloupe,3,70
+Guadeloupe,4,0
+Guadeloupe,5,0
+Guadeloupe,6,288
+Guadeloupe,7,245
+Guadeloupe,8,375
+Guadeloupe,9,20
+Guadeloupe,10,33
+Guadeloupe,11,71
+Guadeloupe,12,1015
+Guadeloupe,13,0
+Guadeloupe,14,166
+Guadeloupe,15,935
+Guadeloupe,16,44
+Guadeloupe,17,258
+Martinique,1,75
+Martinique,2,93
+Martinique,3,76
+Martinique,4,0
+Martinique,5,0
+Martinique,6,312
+Martinique,7,245
+Martinique,8,406
+Martinique,9,25
+Martinique,10,33
+Martinique,11,85
+Martinique,12,1003
+Martinique,13,0
+Martinique,14,180
+Martinique,15,955
+Martinique,16,28
+Martinique,17,272
+Mayotte,1,37
+Mayotte,2,10
+Mayotte,3,66
+Mayotte,4,0
+Mayotte,5,0
+Mayotte,6,285
+Mayotte,7,245
+Mayotte,8,332
+Mayotte,9,33
+Mayotte,10,48
+Mayotte,11,74
+Mayotte,12,505
+Mayotte,13,0
+Mayotte,14,64
+Mayotte,15,941
+Mayotte,16,6
+Mayotte,17,261
+New Caledonia,1,68
+New Caledonia,2,157
+New Caledonia,3,95
+New Caledonia,4,56
+New Caledonia,5,2
+New Caledonia,6,382
+New Caledonia,7,520
+New Caledonia,8,728
+New Caledonia,9,136
+New Caledonia,10,103
+New Caledonia,11,88
+New Caledonia,12,710
+New Caledonia,13,0
+New Caledonia,14,75
+New Caledonia,15,903
+New Caledonia,16,23
+New Caledonia,17,628
+New Zealand,1,562
+New Zealand,2,590
+New Zealand,3,1428
+New Zealand,4,642
+New Zealand,5,116
+New Zealand,6,755
+New Zealand,7,393
+New Zealand,8,943
+New Zealand,9,357
+New Zealand,10,631
+New Zealand,11,420
+New Zealand,12,685
+New Zealand,13,175
+New Zealand,14,346
+New Zealand,15,1048
+New Zealand,16,1432
+New Zealand,17,1579
+Réunion,1,49
+Réunion,2,113
+Réunion,3,76
+Réunion,4,0
+Réunion,5,7
+Réunion,6,311
+Réunion,7,245
+Réunion,8,413
+Réunion,9,23
+Réunion,10,33
+Réunion,11,85
+Réunion,12,1052
+Réunion,13,0
+Réunion,14,158
+Réunion,15,923
+Réunion,16,36
+Réunion,17,276
+Vanuatu,1,301
+Vanuatu,2,903
+Vanuatu,3,1236
+Vanuatu,4,573
+Vanuatu,5,89
+Vanuatu,6,588
+Vanuatu,7,595
+Vanuatu,8,802
+Vanuatu,9,172
+Vanuatu,10,395
+Vanuatu,11,175
+Vanuatu,12,770
+Vanuatu,13,66
+Vanuatu,14,284
+Vanuatu,15,976
+Vanuatu,16,400
+Vanuatu,17,1146
+Wallis and Futuna,1,100
+Wallis and Futuna,2,24
+Wallis and Futuna,3,109
+Wallis and Futuna,4,56
+Wallis and Futuna,5,3
+Wallis and Futuna,6,267
+Wallis and Futuna,7,270
+Wallis and Futuna,8,462
+Wallis and Futuna,9,43
+Wallis and Futuna,10,90
+Wallis and Futuna,11,30
+Wallis and Futuna,12,330
+Wallis and Futuna,13,0
+Wallis and Futuna,14,71
+Wallis and Futuna,15,917
+Wallis and Futuna,16,6
+Wallis and Futuna,17,402

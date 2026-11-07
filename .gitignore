@@ -23,3 +23,10 @@ venv*/
 access_token
 kaggle.json
 .env
+
+# Rapport PDF (R + Quarto) : environnement pixi et sorties régénérables
+rapport/.pixi/
+rapport/.quarto/
+rapport/*.pdf
+rapport/*.typ
+rapport/bdmc_rapport_files/

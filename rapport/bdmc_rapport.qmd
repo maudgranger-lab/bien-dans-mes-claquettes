@@ -1,0 +1,278 @@
+---
+title: "Bien dans mes Claquettes"
+subtitle: "Santé, consommations et écrans des élèves de 3ᵉ de la province Sud, situés en France, dans le Pacifique et dans les ODD"
+author: "Maud Granger"
+date: today
+date-format: "D MMMM YYYY"
+lang: fr
+format:
+  typst:
+    papersize: a4
+    margin:
+      x: 2cm
+      y: 2cm
+    mainfont: "Segoe UI"
+    fontsize: 10pt
+    toc: true
+    toc-depth: 1
+    section-numbering: "1."
+    fig-format: png
+    fig-dpi: 300
+params:
+  donnees: "../data/build/rapport"
+  notes: "../research_notes/Article final - comparaisons et ODD"
+execute:
+  echo: false
+  warning: false
+  message: false
+knitr:
+  opts_chunk:
+    dev: "ragg_png"
+    fig.width: 6.7
+    fig.height: 3.8
+---
+
+```{r}
+#| label: preparation
+library(dplyr)
+library(tidyr)
+library(readr)
+library(forcats)
+library(patchwork)
+source("R/charte.R")
+
+D <- function(f) read_csv(file.path(params$donnees, f), show_col_types = FALSE)
+N <- function(f) read_csv(file.path(params$notes, f), show_col_types = FALSE)
+info <- D("build_info.csv")
+version <- info$valeur[info$cle == "version"]
+```
+
+::: {.callout-note}
+**Prototype de mise en forme.** Ce document teste la chaîne R, ggplot2 et Quarto sur cinq graphiques déjà vérifiés.
+Le choix des axes et le texte définitif restent à arrêter. Chiffres BDMC calculés sur `bdmc.duckdb`
+v`r version` par `scripts/export_rapport.py`, avec les mêmes requêtes que l'article Kaggle.
+:::
+
+# Consommations
+
+## Face à la métropole, la province Sud est plus haute sur le tabac, le cannabis et la cigarette électronique, proche sur l'alcool
+
+```{r}
+#| label: fig-substances
+#| fig-cap: "Quatre consommations des élèves de 3ᵉ, province Sud et territoires publiés par l'OFDT"
+#| fig-height: 3.6
+lib <- c(tabac = "Tabac, 30 jours", alcool = "Alcool, 30 jours", cannabis = "Cannabis, 30 jours",
+         vapotage = "Cigarette électronique,\ndéjà essayée")
+ps <- D("substances_bdmc.csv") |> filter(edition == 2022) |>
+  transmute(territoire = "Province Sud 2022", indicateur, n, p = k / n)
+# Tableau 3 de la note OFDT sur les élèves de 3e en 2021 (valeurs imprimées).
+ofdt <- tribble(
+  ~territoire, ~n, ~tabac, ~alcool, ~cannabis, ~vapotage,
+  "Métropole 2021", 1972, 10.2, 31.8, 3.9, 34.2,
+  "La Réunion 2021", 214, 7.8, 21.7, 5.8, 46.5,
+  "Guyane 2021", 190, 5.7, 41.2, 3.1, 36.9) |>
+  pivot_longer(tabac:vapotage, names_to = "indicateur", values_to = "v") |>
+  mutate(p = v / 100) |> select(-v)
+terr <- c("Province Sud 2022", "Métropole 2021", "La Réunion 2021", "Guyane 2021")
+d <- bind_rows(ps, ofdt) |>
+  mutate(wilson(p * n, n),
+         territoire = factor(territoire, terr), indicateur = factor(lib[indicateur], rev(lib)))
+couleurs <- c(EDITION[["2022"]], INK2, MUTED, "#a8a69d")
+ggplot(d, aes(p, indicateur, colour = territoire, shape = territoire)) +
+  geom_linerange(aes(xmin = bas, xmax = haut), linewidth = 0.5,
+                 position = position_dodge(width = 0.65, reverse = TRUE)) +
+  geom_point(size = 2.6, stroke = 0.6, fill = SURFACE,
+             position = position_dodge(width = 0.65, reverse = TRUE)) +
+  scale_colour_manual(values = couleurs) +
+  scale_shape_manual(values = c(16, 18, 15, 17)) +
+  scale_x_continuous(labels = \(x) pct_fr(x, 1), limits = c(0, NA), expand = expansion(c(0, 0.04))) +
+  labs(x = "part des élèves de 3ᵉ", y = NULL,
+       caption = src("Sources : ASS-NC, enquête BDMC 2022 (n = 2 481), data.gouv.nc, Licence Ouverte v2.0 ; ",
+                        "OFDT, EnCLASS 2021, note sur les élèves de 3ᵉ (n = 1 972, 214, 190).\n",
+                        "Traits : intervalle de confiance à 95 % (Wilson), sans doute trop étroit pour les échantillons ",
+                        "en grappes de l'OFDT.")) +
+  guides(colour = guide_legend(nrow = 1), shape = guide_legend(nrow = 1)) +
+  theme_bdmc() + theme(panel.grid.major.y = element_blank())
+```
+
+**Lecture.** Les points d'une même ligne se comparent. Seuls les grands écarts se lisent, et surtout face à la
+métropole : La Réunion et la Guyane reposent sur environ 200 élèves chacune. Plusieurs différences d'enquête pèsent :
+
+- un an sépare les deux enquêtes, et 2021 suit les restrictions sanitaires ;
+- le tabac de BDMC inclut le tabac roulé et le cigare ;
+- BDMC interroge les élèves plus tôt dans leur année de 3ᵉ, ce qui tend plutôt à sous-estimer ses niveaux ;
+- la formulation exacte des questions diffère d'une enquête à l'autre.
+
+## Repère ONU : l'alcool consommé par les adultes (cible 3.5)
+
+```{r}
+#| label: fig-alcool-onu
+#| fig-cap: "Alcool pur consommé par habitant de 15 ans ou plus, 2010-2024 (indicateur ODD 3.5.2)"
+#| fig-height: 3.4
+noms <- c("New Caledonia" = "Nouvelle-Calédonie", "France" = "France", "Réunion" = "La Réunion",
+          "Martinique" = "Martinique", "French Polynesia" = "Polynésie française",
+          "New Zealand" = "Nouvelle-Zélande", "World" = "Monde")
+a <- N("onu_sdg_extrait.csv") |>
+  filter(serie == "SH_ALC_CONSPT", sexe == "BOTHSEX", annee >= 2010, zone %in% names(noms)) |>
+  mutate(zone = noms[zone], nc = zone == "Nouvelle-Calédonie")
+fin <- a |> filter(annee == max(annee)) |> mutate(y_etiq = etaler(valeur, 0.62))
+ggplot(a, aes(annee, valeur, group = zone)) +
+  geom_line(data = filter(a, !nc), colour = AXIS, linewidth = 0.6) +
+  geom_line(data = filter(a, nc), colour = EDITION[["2025"]], linewidth = 1.1) +
+  geom_point(data = filter(fin, nc), colour = EDITION[["2025"]], size = 2.2) +
+  geom_segment(data = fin, aes(x = annee + 0.1, xend = annee + 0.45, y = valeur, yend = y_etiq),
+               colour = AXIS, linewidth = 0.3) +
+  geom_text(data = fin, aes(x = annee + 0.55, y = y_etiq,
+                            label = paste0(zone, "  ", format(round(valeur, 1), decimal.mark = ","))),
+            hjust = 0, size = 2.9, family = POLICE,
+            colour = ifelse(fin$nc, EDITION[["2025"]], INK2), fontface = ifelse(fin$nc, "bold", "plain")) +
+  scale_x_continuous(breaks = seq(2010, 2024, 2), expand = expansion(c(0.01, 0.32))) +
+  scale_y_continuous(limits = c(0, NA), expand = expansion(c(0, 0.05))) +
+  labs(x = NULL, y = "litres d'alcool pur par habitant de 15 ans ou plus",
+       caption = src("Source : ONU, base mondiale des indicateurs ODD, indicateur 3.5.2, série SH_ALC_CONSPT ",
+                        "(estimations modélisées par l'OMS, GISAH), extraite le 8 novembre 2026.\n",
+                        "Valeurs 2024 identiques à 2023 pour tous ces territoires : estimation reportée probable. ",
+                        "Adultes, pas élèves : repère de contexte, pas comparaison.")) +
+  theme_bdmc() + theme(panel.grid.major.x = element_blank())
+```
+
+**Lecture.** Selon ces estimations de l'OMS, les adultes de Nouvelle-Calédonie consomment moins d'alcool pur que
+ceux de France et des DROM représentés. Cela va dans le sens du constat en 3ᵉ, mais ne dit rien des élèves :
+populations, mesures et années diffèrent.
+
+# Écrans
+
+## Près d'un quart des élèves déclarent 6 heures ou plus d'écran un jour de cours
+
+```{r}
+#| label: fig-ecrans
+#| fig-cap: "Temps d'écran déclaré par les élèves de 3ᵉ en 2025, selon le genre"
+#| fig-height: 4.2
+classes <- list(
+  # Réponses ponctuelles du questionnaire (« Moins d'1h », « 1h », « 2h »…) : les classes reprennent ces réponses.
+  SD1 = c("Moins d'1h" = "Moins d'1 h ou 1 h", "1h" = "Moins d'1 h ou 1 h", "2h" = "2 h ou 3 h", "3h" = "2 h ou 3 h",
+          "4h" = "4 h ou 5 h", "5h" = "4 h ou 5 h", "6h ou plus" = "6 h ou plus"),
+  SD2 = c("Moins de 2h" = "Moins de 4 h", "2h à 4h" = "Moins de 4 h", "4h à 6h" = "4 à 8 h",
+          "6h à 8h" = "4 à 8 h", "8h à 10h" = "8 à 10 h", "Plus de 10h" = "Plus de 10 h"))
+e <- D("ecrans_2025.csv") |>
+  mutate(classe = unname(ifelse(question == "SD1", classes$SD1[modalite], classes$SD2[modalite]))) |>
+  group_by(question, genre, classe) |> summarise(n = sum(n), .groups = "drop") |>
+  group_by(question, genre) |> mutate(p = n / sum(n), tot = sum(n)) |> ungroup() |>
+  mutate(genre = paste0(genre, "s (", nb_fr(tot), ")"))
+barres <- function(q, titre) {
+  d <- filter(e, question == q) |> mutate(classe = factor(classe, unique(classes[[q]])))
+  ggplot(d, aes(p, genre, fill = classe)) +
+    geom_col(width = 0.66, colour = SURFACE, linewidth = 0.6, position = position_stack(reverse = TRUE)) +
+    geom_text(aes(label = ifelse(p >= 0.06, pct_fr(p, 1), ""), colour = as.integer(classe) >= 3),
+              position = position_stack(vjust = 0.5, reverse = TRUE), size = 2.8, family = POLICE) +
+    scale_fill_manual(values = SEQ4) +
+    scale_colour_manual(values = c(`FALSE` = INK, `TRUE` = "white"), guide = "none") +
+    scale_x_continuous(labels = NULL, expand = c(0, 0)) +
+    labs(subtitle = titre, x = NULL, y = NULL) +
+    guides(fill = guide_legend(nrow = 1)) +
+    theme_bdmc() + theme(panel.grid = element_blank(), plot.subtitle = element_text(colour = INK, face = "bold"),
+                         legend.position = "top", legend.justification = "left", legend.key.size = unit(9, "pt"))
+}
+barres("SD1", "Jours de cours : temps d'écran par jour") /
+  barres("SD2", "Week-end et vacances : temps d'écran par jour") +
+  plot_annotation(caption = src("Source : ASS-NC, enquête BDMC 2025, questions SD1 et SD2, élèves ayant répondu ",
+                                "« fille » ou « garçon » (effectifs entre parenthèses ; 13 « autre » et 13 non-réponses ",
+                                "écartés). Temps déclaré par l'élève, non mesuré. Question non posée en 2022 : aucune ",
+                                "évolution n'est mesurable."),
+                  theme = theme_bdmc())
+```
+
+**Lecture.** Chaque barre totalise 100 %. Plus la couleur est foncée, plus le temps d'écran déclaré est long. Les
+classes n'ont pas la même largeur dans les deux panneaux : les teintes ne se comparent pas d'un panneau à l'autre.
+Sur l'ensemble des répondants, 24,2 % déclarent 6 heures ou plus un jour de cours. L'écart entre filles et garçons
+sur cette classe (25 % contre 23 %) n'est pas significatif.
+
+# Bien-être et violences
+
+## Le bien-être est plus bas quand les violences se cumulent
+
+```{r}
+#| label: fig-bienetre
+#| fig-cap: "Estime de soi et envie de se faire du mal selon le nombre de types de violences subies, 2025"
+#| fig-height: 3.4
+nbl <- c("Aucune", "1 type", "2 types", "3 ou 4")
+b <- D("bienetre_violences_2025.csv") |>
+  mutate(x = factor(nbl[nb_violences + 1], nbl), genre = paste0(genre, "s"),
+         se = 1.96 * score_et / sqrt(n_score), p = k_mal_soi / n_mal_soi,
+         wilson(k_mal_soi, n_mal_soi))
+cg <- setNames(unname(GENRE), c("Filles", "Garçons"))
+etiq <- function(d, y) geom_text(data = filter(d, x == "3 ou 4"), aes(x = x, y = {{ y }}, label = genre),
+                                 hjust = 0, nudge_x = 0.12, size = 2.9, family = POLICE, fontface = "bold")
+p1 <- ggplot(b, aes(x, score_moyen, colour = genre, group = genre)) +
+  geom_line(linewidth = 0.7) +
+  geom_linerange(aes(ymin = score_moyen - se, ymax = score_moyen + se), linewidth = 0.5) +
+  geom_point(size = 2.2) + etiq(b, score_moyen) +
+  scale_y_continuous(limits = c(20, 32)) +
+  labs(subtitle = "Score moyen d'estime de soi\n(Rosenberg, de 10 à 40)", x = NULL, y = NULL)
+p2 <- ggplot(b, aes(x, p, colour = genre, group = genre)) +
+  geom_line(linewidth = 0.7) +
+  geom_linerange(aes(ymin = bas, ymax = haut), linewidth = 0.5) +
+  geom_point(size = 2.2) + etiq(b, p) +
+  scale_y_continuous(labels = \(x) pct_fr(x, 1), limits = c(0, NA)) +
+  labs(subtitle = "« J'ai parfois envie de me faire du mal »\n(plutôt ou tout à fait d'accord)", x = NULL, y = NULL)
+(p1 + p2) & scale_colour_manual(values = cg, guide = "none") &
+  scale_x_discrete(expand = expansion(add = c(0.3, 1))) &
+  theme_bdmc() & theme(plot.subtitle = element_text(colour = INK, face = "bold")) &
+  plot_annotation(caption = src("Types de violences subies en 12 mois : verbale, verbale en ligne, physique, sexuelle. ",
+                                   "Traits : intervalle de confiance à 95 %.\nSource : ASS-NC, enquête BDMC 2025, ",
+                                   "2 394 filles et garçons. Association observée une seule fois : pas un lien de cause."),
+                  theme = theme_bdmc())
+```
+
+**Lecture.** Chaque point est une moyenne ou une part, avec son intervalle de confiance à 95 %. L'axe du score est
+resserré entre 20 et 32 : le score possible va de 10 à 40. Chez les filles, le bien-être baisse à chaque palier.
+Chez les garçons, il ne change presque pas entre 1 et 2 types de violences, et seul le palier « 3 ou 4 » se
+détache. La phrase « envie de me faire du mal » ne mesure pas les idées suicidaires : elle ne se compare pas aux
+chiffres d'autres enquêtes sur le suicide.
+
+# La Nouvelle-Calédonie dans les données des Nations unies
+
+## Ce que la base ODD de l'ONU contient sur chaque territoire
+
+```{r}
+#| label: fig-disponibilite
+#| fig-cap: "Observations disponibles dans la base ODD de l'ONU, par objectif et par territoire"
+#| fig-height: 4.2
+odd <- c("1 Pauvreté", "2 Faim", "3 Santé", "4 Éducation", "5 Égalité des genres", "6 Eau", "7 Énergie",
+         "8 Travail", "9 Industrie", "10 Inégalités", "11 Villes", "12 Consommation", "13 Climat",
+         "14 Océans", "15 Terre", "16 Paix, justice", "17 Partenariats")
+tz <- c("New Caledonia" = "Nouvelle-Calédonie", "French Polynesia" = "Polynésie fr.", "Wallis and Futuna" = "Wallis-et-Futuna",
+        "Réunion" = "La Réunion", "Guadeloupe" = "Guadeloupe", "Martinique" = "Martinique", "French Guiana" = "Guyane",
+        "Mayotte" = "Mayotte", "France" = "France", "Fiji" = "Fidji", "Vanuatu" = "Vanuatu",
+        "Australia" = "Australie", "New Zealand" = "Nouvelle-Zélande")
+dd <- N("onu_sdg_disponibilite.csv") |>
+  mutate(zone = factor(tz[zone], rev(tz)), objectif = factor(odd[objectif], odd))
+ggplot(dd, aes(objectif, zone, fill = observations)) +
+  geom_tile(colour = SURFACE, linewidth = 0.8) +
+  geom_text(aes(label = nb_fr(observations), colour = observations > 400), size = 2.3, family = POLICE) +
+  scale_fill_gradientn(colours = c("#f3f2ee", SEQ4), values = scales::rescale(log1p(c(0, 30, 150, 500, 1500, 4000))),
+                       trans = "log1p", guide = "none") +
+  scale_colour_manual(values = c(`FALSE` = INK2, `TRUE` = "white"), guide = "none") +
+  scale_x_discrete(position = "top") +
+  labs(x = NULL, y = NULL,
+       caption = src("Nombre d'observations de la base mondiale des indicateurs ODD, par objectif ",
+                        "(API SDG de l'ONU, Goal/Data, 8 novembre 2026).\nUn compte d'observations, pas d'indicateurs : ",
+                        "une série longue pèse plus qu'une série courte. Égalité NC / Wallis sur l'objectif 4 à vérifier.")) +
+  theme_bdmc(8.5) +
+  theme(panel.grid = element_blank(), plot.margin = margin(6, 34, 6, 6), axis.text.x.top = element_text(angle = 40, hjust = 0, vjust = 0),
+        axis.text.y = element_text(colour = INK, face = ifelse(levels(dd$zone) == "Nouvelle-Calédonie", "bold", "plain")))
+```
+
+**Lecture.** Plus la case est foncée, plus la base contient de valeurs. Les objectifs proches des thèmes de ce
+rapport sont la santé (3), l'éducation (4), l'égalité des genres (5) et la paix et la justice (16). La
+Nouvelle-Calédonie y compte 95, 56, 2 et 23 observations, contre 1 413, 3 833, 288 et 1 747 pour la France. Les
+autres outre-mer présentés ont des comptes du même ordre, ou plus faibles, et Fidji et Vanuatu des comptes
+bien plus élevés. Ce sont des comptes d'observations, pas d'indicateurs.
+
+# Sources
+
+- ASS-NC pour la province Sud, enquêtes « Bien dans mes Claquettes » [2022](https://data.gouv.nc/explore/dataset/bdmc22/) et
+  [2025](https://data.gouv.nc/explore/dataset/bdmc25/), Licence Ouverte v2.0.
+- OFDT, [EnCLASS 2021, note sur les élèves de 3ᵉ](https://en.ofdt.fr/sites/ofdt/files/2023-08/field_media_document-3360-doc_num--explnum_id-32926-.pdf).
+- Nations unies, [API de la base mondiale des indicateurs ODD](https://unstats.un.org/SDGAPI/swagger/), extraction du 8 novembre 2026.
+- Détail des comparaisons et de leurs limites : `reports/Propositions article final - comparaisons et ODD.md`.

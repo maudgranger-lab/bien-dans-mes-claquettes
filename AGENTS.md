@@ -5,12 +5,14 @@ Analyse des enquêtes « Bien dans mes Claquettes » (BDMC) : élèves de 3ᵉ d
 Le projet produit :
 
 - `bdmc.duckdb` : les deux éditions dans une base DuckDB, avec une table `harmonise` (49 indicateurs comparables) ;
-- un notebook d'exploration en français, publié sur Kaggle avec la base en dataset.
+- un notebook d'exploration en français, publié sur Kaggle avec la base en dataset ;
+- un article Kaggle (Python, Plotly) et un rapport PDF (R, ggplot2, Quarto) qui partagent les mêmes chiffres.
 
 ## Stack
 
 - Python 3.14, DuckDB 2.0 (extension `excel`), Plotly 7.1, nbclient, kaleido
 - Kaggle CLI 2.2.5 (jeton dans `~/.kaggle/access_token`)
+- Rapport PDF : R 4.4, ggplot2, Quarto (sortie Typst, sans LaTeX), dans un environnement pixi (`rapport/pixi.toml`). R ne lit pas la base : le paquet R `duckdb` de conda-forge ne se charge pas sous Windows, les tables passent par CSV.
 - Windows : PowerShell et Git Bash
 
 ## Commandes
@@ -23,6 +25,8 @@ python -I scripts/export_tables.py data/build/bdmc.duckdb       # parquet + csv 
 python -I scripts/py_to_ipynb.py notebook/bdmc_exploration.py notebook/bdmc_exploration.ipynb
 BDMC_DB=data/build/bdmc.duckdb python -I scripts/run_notebook.py notebook/bdmc_exploration.ipynb data/build/executed.ipynb data/build/sorties.txt
 python -I scripts/check_notebook.py data/build/executed.ipynb   # code masqué, une « Lecture » avant chaque graphique
+python -I scripts/export_rapport.py data/build/bdmc.duckdb data/build/rapport  # tables du rapport PDF
+cd rapport && pixi run quarto render bdmc_rapport.qmd           # rapport/bdmc_rapport.pdf
 ```
 
 Le notebook s'adresse à des analystes : chaque cellule de code porte `# %% [hide-input]` (sortie visible) ou `# %% [hide-all]` (préparation), et chaque graphique est précédé d'une cellule markdown « **Lecture du graphique** ».
@@ -33,6 +37,7 @@ Le notebook s'adresse à des analystes : chaque cellule de code porte `# %% [hid
 |---|---|
 | `scripts/` | construction, contrôles, conversion et exécution du notebook |
 | `notebook/` | source du notebook (format percent `# %%`) et métadonnées du kernel Kaggle |
+| `rapport/` | rapport PDF : source Quarto, charte ggplot2 (`R/charte.R`), environnement pixi |
 | `kaggle/dataset/` | métadonnées du dataset Kaggle |
 | `data/raw/` | fichiers sources téléchargés (non versionnés) |
 | `data/build/` | base, exports, notebook exécuté (non versionnés) |
