@@ -25,6 +25,8 @@ python -I scripts/export_tables.py data/build/bdmc.duckdb       # parquet + csv 
 python -I scripts/py_to_ipynb.py notebook/bdmc_exploration.py notebook/bdmc_exploration.ipynb
 BDMC_DB=data/build/bdmc.duckdb python -I scripts/run_notebook.py notebook/bdmc_exploration.ipynb data/build/executed.ipynb data/build/sorties.txt
 python -I scripts/check_notebook.py data/build/executed.ipynb   # code masqué, une « Lecture » avant chaque graphique
+python -I scripts/py_to_ipynb.py notebook/bdmc_article_final.py notebook/bdmc_article_final.ipynb
+BDMC_DB=data/build/bdmc.duckdb BDMC_EXT="research_notes/Article final - comparaisons et ODD" python -I scripts/run_notebook.py notebook/bdmc_article_final.ipynb data/build/final_exec.ipynb data/build/final_sorties.txt
 python -I scripts/export_rapport.py data/build/bdmc.duckdb data/build/rapport  # tables du rapport PDF
 cd rapport && pixi run quarto render bdmc_rapport.qmd           # rapport/bdmc_rapport.pdf
 ```

@@ -187,6 +187,66 @@ classes n'ont pas la même largeur dans les deux panneaux : les teintes ne se co
 Sur l'ensemble des répondants, 24,2 % déclarent 6 heures ou plus un jour de cours. L'écart entre filles et garçons
 sur cette classe (25 % contre 23 %) n'est pas significatif.
 
+## Usage problématique des réseaux sociaux : proche de la moyenne des pays HBSC
+
+```{r}
+#| label: fig-smds
+#| fig-cap: "Part des jeunes en usage problématique des réseaux sociaux (au moins 6 symptômes sur 9, échelle SMDS)"
+#| fig-height: 4.8
+s <- N("smds_comparaison.csv") |>
+  mutate(panneau = factor(paste0(territoire, "\n", source),
+                          c("Nouvelle-Calédonie\nBSJ 2025 (ASS-NC)", "France\nHBSC 2022 (OMS Europe)",
+                            "Moyenne HBSC\nHBSC 2022 (OMS Europe)")),
+         sexe = factor(c(Fille = "Filles", "Garçon" = "Garçons", Ensemble = "Ensemble")[sexe],
+                       c("Filles", "Garçons", "Ensemble")),
+         age = factor(age, rev(c("10-12 ans", "13-15 ans", "16-18 ans", "10-18 ans", "11 ans", "13 ans", "15 ans"))),
+         p = valeur_pct / 100, lab = sub(".", ",", as.character(valeur_pct), fixed = TRUE)) |>
+  group_by(panneau, age) |> mutate(par_sexe = n() > 1, droite = max(p)) |> ungroup()
+cs <- c(Filles = GENRE[["Fille"]], "Garçons" = GENRE[["Garçon"]], Ensemble = INK2)
+# Étiquettes : filles au-dessus, garçons en dessous, ensemble à droite de la ligne quand le sexe est détaillé.
+ggplot(s, aes(p, age, colour = sexe, shape = sexe)) +
+  geom_line(aes(group = age), colour = AXIS, linewidth = 0.5) +
+  geom_point(size = 2.6) +
+  geom_text(data = filter(s, sexe == "Filles" | (sexe == "Ensemble" & !par_sexe)), aes(label = lab),
+            size = 2.6, family = POLICE, nudge_y = 0.34, show.legend = FALSE) +
+  geom_text(data = filter(s, sexe == "Garçons"), aes(label = lab),
+            size = 2.6, family = POLICE, nudge_y = -0.34, show.legend = FALSE) +
+  geom_text(data = filter(s, sexe == "Ensemble" & par_sexe), aes(x = droite + 0.006, label = paste("ensemble", lab)),
+            size = 2.6, family = POLICE, hjust = 0, show.legend = FALSE) +
+  facet_grid(rows = vars(panneau), scales = "free_y", space = "free_y", switch = "y") +
+  scale_colour_manual(values = cs) +
+  scale_shape_manual(values = c(16, 16, 18)) +
+  scale_x_continuous(labels = \(x) pct_fr(x, 1), limits = c(0, 0.2), expand = expansion(c(0, 0.02))) +
+  labs(x = "part des jeunes interrogés", y = NULL,
+       caption = src("Sources : ASS-NC, Baromètre Santé Jeune 2025, rapport (10-18 ans, toute la Nouvelle-Calédonie) ; ",
+                     "OMS Europe, HBSC 2021/2022, vol. 6, annexe p. 26-27 (élèves de 11, 13 et 15 ans ; moyenne de ",
+                     "44 pays et régions). Valeurs publiées, sans intervalle de confiance.")) +
+  theme_bdmc() +
+  theme(strip.placement = "outside", strip.text.y.left = element_text(angle = 0, hjust = 1, face = "bold", colour = INK),
+        panel.grid.major.y = element_blank(), panel.spacing.y = unit(10, "pt"))
+```
+
+**Lecture.** Chaque ligne est un groupe d'âge ; les points violets sont les filles, les verts les garçons, les
+losanges l'ensemble. Un usage est dit problématique à partir de 6 « oui » sur les 9 questions de l'échelle SMDS.
+Les trois blocs utilisent la même échelle, mais ni les mêmes âges ni la même année (2025 contre 2022) : ce sont
+des valeurs publiées, sans intervalle de confiance, à lire comme un ordre de grandeur et non comme un
+classement.
+
+Chez les 13-15 ans calédoniens, 14 % sont en usage problématique, un peu au-dessus de la moyenne HBSC à 13 ans
+(12 %) et à 15 ans (11 %) : un écart de 2 à 3 points, non testable sans intervalles. À 13 ans, la France compte
+14 % des filles et 8 % des garçons. Pour les 10-18 ans calédoniens, les valeurs des filles et des garçons sont
+proches (13 % et 12 % ; 12,5 % pour l'ensemble d'après une figure du rapport, 12 % dans son texte), alors que
+HBSC publie un écart net à 13 et 15 ans (16 % contre 9 %, 14 % contre 8 % en moyenne). Les tranches d'âge
+n'étant pas les mêmes, on ne peut pas dire que l'écart entre filles et garçons est plus faible en Nouvelle-
+Calédonie.
+
+Les deux enquêtes interrogent des élèves en classe, en 2025 pour le BSJ et en 2022 pour HBSC. Aucun des deux
+rapports ne précise si le pourcentage porte sur tous les élèves ou sur les seuls utilisateurs de réseaux
+sociaux. Les 16-18 ans calédoniens n'ont pas d'équivalent HBSC. Les élèves de 3ᵉ de la province Sud (14-15 ans)
+tombent dans la tranche 13-15 ans du BSJ, mais celle-ci couvre toute la Nouvelle-Calédonie et d'autres classes :
+le rattachement reste indicatif, et BDMC ne pose pas ces questions. Le CSV ouvert du BSJ ne reproduit pas
+exactement les chiffres publiés : seuls ceux-ci sont repris.
+
 # Bien-être et violences
 
 ## Le bien-être est plus bas quand les violences se cumulent

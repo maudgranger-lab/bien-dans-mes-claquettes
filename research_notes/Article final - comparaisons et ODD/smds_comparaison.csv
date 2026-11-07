@@ -1,0 +1,22 @@
+source,territoire,annee,age,sexe,valeur_pct,url,precision
+BSJ 2025 (ASS-NC),Nouvelle-Calédonie,2025,10-12 ans,Ensemble,9,https://data.gouv.nc/api/explore/v2.1/catalog/datasets/bsj-2025/attachments/barometresantejeune25_1pdf,rapport : texte de la section usage problématique des réseaux sociaux
+BSJ 2025 (ASS-NC),Nouvelle-Calédonie,2025,13-15 ans,Ensemble,14,https://data.gouv.nc/api/explore/v2.1/catalog/datasets/bsj-2025/attachments/barometresantejeune25_1pdf,idem
+BSJ 2025 (ASS-NC),Nouvelle-Calédonie,2025,16-18 ans,Ensemble,14,https://data.gouv.nc/api/explore/v2.1/catalog/datasets/bsj-2025/attachments/barometresantejeune25_1pdf,idem
+BSJ 2025 (ASS-NC),Nouvelle-Calédonie,2025,10-18 ans,Fille,13,https://data.gouv.nc/api/explore/v2.1/catalog/datasets/bsj-2025/attachments/barometresantejeune25_1pdf,idem
+BSJ 2025 (ASS-NC),Nouvelle-Calédonie,2025,10-18 ans,Garçon,12,https://data.gouv.nc/api/explore/v2.1/catalog/datasets/bsj-2025/attachments/barometresantejeune25_1pdf,idem
+BSJ 2025 (ASS-NC),Nouvelle-Calédonie,2025,10-18 ans,Ensemble,12.5,https://data.gouv.nc/api/explore/v2.1/catalog/datasets/bsj-2025/attachments/barometresantejeune25_1pdf,figure 122 du rapport
+HBSC 2022 (OMS Europe),France,2022,11 ans,Fille,10,https://iris.who.int/server/api/core/bitstreams/f787fae6-e564-477c-a0e6-d54f24b38f0b/content,annexe p. 26 (graphique-tableau)
+HBSC 2022 (OMS Europe),France,2022,11 ans,Garçon,6,https://iris.who.int/server/api/core/bitstreams/f787fae6-e564-477c-a0e6-d54f24b38f0b/content,annexe p. 26
+HBSC 2022 (OMS Europe),France,2022,13 ans,Fille,14,https://iris.who.int/server/api/core/bitstreams/f787fae6-e564-477c-a0e6-d54f24b38f0b/content,annexe p. 26
+HBSC 2022 (OMS Europe),France,2022,13 ans,Garçon,8,https://iris.who.int/server/api/core/bitstreams/f787fae6-e564-477c-a0e6-d54f24b38f0b/content,annexe p. 26
+HBSC 2022 (OMS Europe),France,2022,15 ans,Fille,10,https://iris.who.int/server/api/core/bitstreams/f787fae6-e564-477c-a0e6-d54f24b38f0b/content,annexe p. 27
+HBSC 2022 (OMS Europe),France,2022,15 ans,Garçon,4,https://iris.who.int/server/api/core/bitstreams/f787fae6-e564-477c-a0e6-d54f24b38f0b/content,annexe p. 27
+HBSC 2022 (OMS Europe),Moyenne HBSC,2022,11 ans,Fille,9,https://iris.who.int/server/api/core/bitstreams/f787fae6-e564-477c-a0e6-d54f24b38f0b/content,annexe p. 26 ; 44 pays et régions
+HBSC 2022 (OMS Europe),Moyenne HBSC,2022,11 ans,Garçon,9,https://iris.who.int/server/api/core/bitstreams/f787fae6-e564-477c-a0e6-d54f24b38f0b/content,annexe p. 26
+HBSC 2022 (OMS Europe),Moyenne HBSC,2022,11 ans,Ensemble,9,https://iris.who.int/server/api/core/bitstreams/f787fae6-e564-477c-a0e6-d54f24b38f0b/content,annexe p. 26
+HBSC 2022 (OMS Europe),Moyenne HBSC,2022,13 ans,Fille,16,https://iris.who.int/server/api/core/bitstreams/f787fae6-e564-477c-a0e6-d54f24b38f0b/content,annexe p. 26
+HBSC 2022 (OMS Europe),Moyenne HBSC,2022,13 ans,Garçon,9,https://iris.who.int/server/api/core/bitstreams/f787fae6-e564-477c-a0e6-d54f24b38f0b/content,annexe p. 26
+HBSC 2022 (OMS Europe),Moyenne HBSC,2022,13 ans,Ensemble,12,https://iris.who.int/server/api/core/bitstreams/f787fae6-e564-477c-a0e6-d54f24b38f0b/content,annexe p. 26
+HBSC 2022 (OMS Europe),Moyenne HBSC,2022,15 ans,Fille,14,https://iris.who.int/server/api/core/bitstreams/f787fae6-e564-477c-a0e6-d54f24b38f0b/content,annexe p. 27
+HBSC 2022 (OMS Europe),Moyenne HBSC,2022,15 ans,Garçon,8,https://iris.who.int/server/api/core/bitstreams/f787fae6-e564-477c-a0e6-d54f24b38f0b/content,annexe p. 27
+HBSC 2022 (OMS Europe),Moyenne HBSC,2022,15 ans,Ensemble,11,https://iris.who.int/server/api/core/bitstreams/f787fae6-e564-477c-a0e6-d54f24b38f0b/content,annexe p. 27
