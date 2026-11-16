@@ -161,6 +161,15 @@ fig.update_yaxes(autorange="reversed", tickmode="array", tickvals=list(range(len
 fig.update_layout(title="Face à la métropole, la province Sud se détache, sauf sur l'alcool", height=480,
                   margin=dict(t=130), legend=dict(y=1.03))
 fig.show()
+
+# %% [markdown]
+# *Figure 1. – Quatre consommations des élèves de 3ᵉ, province Sud et territoires publiés par l'OFDT.*
+#
+# *Sources : ASS-NC, enquête BDMC 2022 (n = 2 481), [data.gouv.nc](https://data.gouv.nc/explore/dataset/bdmc22/),
+# Licence Ouverte v2.0 ; OFDT, [EnCLASS 2021, note sur les élèves de 3ᵉ](https://en.ofdt.fr/sites/ofdt/files/2023-08/field_media_document-3360-doc_num--explnum_id-32926-.pdf) (n = 1 972, 214, 190). Traits :
+# intervalle de confiance à 95 % (Wilson), sans doute trop étroit pour les échantillons en grappes de l'OFDT.*
+
+# %% [hide-input]
 sub.assign(p=lambda d: (100 * d.p).round(1))
 
 # %% [markdown]
@@ -233,6 +242,15 @@ fig.update_xaxes(tickvals=list(range(2010, 2025, 2)), range=[2009.5, 2028.5], sh
 fig.update_yaxes(title="litres d'alcool pur par habitant de 15 ans ou plus", rangemode="tozero")
 fig.update_layout(title="Selon l'OMS, les adultes calédoniens boivent moins d'alcool que ceux de France", height=450)
 fig.show()
+
+# %% [markdown]
+# *Figure 2. – Alcool pur consommé par habitant de 15 ans ou plus, 2010-2024 (indicateur ODD 3.5.2).*
+#
+# *Source : ONU, [base mondiale des indicateurs ODD](https://unstats.un.org/SDGAPI/swagger/), indicateur 3.5.2, série `SH_ALC_CONSPT`
+# (estimations modélisées par l'OMS, GISAH), extraite le 8 novembre 2026. Valeurs 2024 identiques à 2023 pour tous
+# ces territoires : estimation reportée probable. Adultes, pas élèves : repère de contexte, pas comparaison.*
+
+# %% [hide-input]
 display(alc[alc.zone == "Nouvelle-Calédonie"][["annee", "valeur"]].T)
 fin[["zone", "annee", "valeur"]].sort_values("valeur", ascending=False)
 
@@ -241,9 +259,7 @@ fin[["zone", "annee", "valeur"]].sort_values("valeur", ascending=False)
 # France et 10,55 à La Réunion ; elle était de 10,32 litres en 2010. Cela va dans le sens du constat en 3ᵉ, où l'alcool n'est pas plus
 # élevé qu'en métropole, mais ne dit rien des élèves : populations, mesures et années diffèrent. C'est le seul
 # indicateur ODD de la base de l'ONU qui touche aux consommations pour la Nouvelle-Calédonie (voir la section 4).
-#
-# *Source : ONU, base mondiale des indicateurs ODD, série `SH_ALC_CONSPT` (estimations de l'OMS), extraite le
-# 8 novembre 2026.*
+
 
 # %% [markdown]
 # ## 2. Écrans
@@ -299,6 +315,15 @@ fig.update_layout(barmode="stack", height=520, legend=dict(orientation="h", y=-0
 fig.update_xaxes(tickformat=".0%", range=[0, 1], showgrid=False)
 fig.update_annotations(font=dict(size=13, color=INK), x=0, xanchor="left")
 fig.show()
+
+# %% [markdown]
+# *Figure 3. – Temps d'écran déclaré par les élèves de 3ᵉ en 2025, selon le genre.*
+#
+# *Source : ASS-NC, enquête BDMC 2025, questions SD1 et SD2, élèves ayant répondu « fille » ou « garçon »
+# (effectifs entre parenthèses ; 13 « autre » et 13 non-réponses écartés). Temps déclaré par l'élève, non mesuré.
+# Question non posée en 2022 : aucune évolution n'est mesurable.*
+
+# %% [hide-input]
 tous = q("SELECT count(SD1) AS n, avg((SD1 = '6h ou plus')::INT) AS six_h_ou_plus, avg((SD1 NOT IN ('Moins d''1h', '1h'))::INT) AS deux_h_ou_plus FROM reponse_2025")
 display(tous)
 six = e[(e.question == "SD1") & (e.classe == "6 h ou plus")].set_index("genre")
@@ -372,6 +397,16 @@ fig.update_annotations(font=dict(size=13, color=INK), x=0, xanchor="left")
 fig.update_layout(title="Usage problématique des réseaux sociaux : proche de la moyenne des pays HBSC",
                   height=620)
 fig.show()
+
+# %% [markdown]
+# *Figure 4. – Part des jeunes en usage problématique des réseaux sociaux (au moins 6 symptômes sur 9, échelle
+# SMDS).*
+#
+# *Sources : ASS-NC, [Baromètre Santé Jeune 2025, rapport](https://data.gouv.nc/api/explore/v2.1/catalog/datasets/bsj-2025/attachments/barometresantejeune25_1pdf) (10-18 ans, toute la Nouvelle-Calédonie) ;
+# [OMS Europe, HBSC 2021/2022, vol. 6](https://iris.who.int/server/api/core/bitstreams/f787fae6-e564-477c-a0e6-d54f24b38f0b/content), annexe p. 26-27 (élèves de 11, 13 et 15 ans ; moyenne de 44 pays
+# et régions). Valeurs publiées, sans intervalle de confiance.*
+
+# %% [hide-input]
 s[["territoire", "source", "age", "sexe", "valeur_pct", "precision"]]
 
 # %% [markdown]
@@ -389,10 +424,7 @@ s[["territoire", "source", "age", "sexe", "valeur_pct", "precision"]]
 # tombent dans la tranche 13-15 ans du BSJ, mais celle-ci couvre toute la Nouvelle-Calédonie et d'autres classes :
 # le rattachement reste indicatif, et BDMC ne pose pas ces questions. Le CSV ouvert du BSJ ne reproduit pas
 # exactement les chiffres publiés : seuls ceux-ci sont repris.
-#
-# *Sources : [rapport du Baromètre Santé Jeune 2025](https://data.gouv.nc/api/explore/v2.1/catalog/datasets/bsj-2025/attachments/barometresantejeune25_1pdf)
-# (ASS-NC) ; [OMS Europe, HBSC 2021/2022, vol. 6](https://iris.who.int/server/api/core/bitstreams/f787fae6-e564-477c-a0e6-d54f24b38f0b/content),
-# annexe p. 26-27.*
+
 
 # %% [markdown]
 # ## 3. Bien-être et violences
@@ -457,6 +489,15 @@ fig.update_yaxes(tickformat=".0%", rangemode="tozero", col=2)
 fig.update_annotations(font=dict(size=13, color=INK))
 fig.update_layout(title="Le bien-être est plus bas quand les violences se cumulent", height=470)
 fig.show()
+
+# %% [markdown]
+# *Figure 5. – Estime de soi et envie de se faire du mal selon le nombre de types de violences subies, 2025.*
+#
+# *Types de violences subies en 12 mois : verbale, verbale en ligne, physique, sexuelle. Traits : intervalle de
+# confiance à 95 %. Source : ASS-NC, enquête BDMC 2025, 2 394 filles et garçons. Association observée une seule
+# fois : pas un lien de cause.*
+
+# %% [hide-input]
 bv[["genre", "x", "n_score", "score_moyen", "n_mal_soi", "p", "bas", "haut"]].round(3)
 
 # %% [markdown]
@@ -532,6 +573,15 @@ fig.update_yaxes(autorange="reversed", showgrid=False, ticktext=[f"<b>{z}</b>" i
 fig.update_layout(title="Santé, éducation, violences : la Nouvelle-Calédonie presque absente de la base ODD",
                   height=600, margin=dict(t=190))
 fig.show()
+
+# %% [markdown]
+# *Figure 6. – Observations disponibles dans la base ODD de l'ONU, par objectif et par territoire.*
+#
+# *Source : nombre d'observations de la base mondiale des indicateurs ODD, par objectif ([API SDG de l'ONU](https://unstats.un.org/SDGAPI/swagger/),
+# `Goal/Data`, 8 novembre 2026). Un compte d'observations, pas d'indicateurs : une série longue pèse plus qu'une
+# série courte. Échelle des couleurs logarithmique.*
+
+# %% [hide-input]
 m.loc[["New Caledonia", "France", "French Polynesia", "Wallis and Futuna", "Réunion", "Fiji", "Vanuatu"], [3, 4, 5, 16]]
 
 # %% [markdown]
@@ -542,11 +592,10 @@ m.loc[["New Caledonia", "France", "French Polynesia", "Wallis and Futuna", "Réu
 # observation pour l'éducation. La Nouvelle-Calédonie et Wallis-et-Futuna ont toutes deux 56 observations pour
 # l'éducation, mais ce n'est qu'une coïncidence : elles viennent de séries différentes (vérifié le 16 novembre 2026).
 #
-# *Source : ONU, [API de la base mondiale des indicateurs ODD](https://unstats.un.org/SDGAPI/swagger/), `Goal/Data`,
-# 8 novembre 2026.*
-#
 # Le compte ne dit pas quels indicateurs manquent. Le tableau suivant reprend, pour les indicateurs ONU les plus
 # proches des thèmes de cet article, les années disponibles par territoire.
+#
+# *Tableau 1. – Années disponibles dans la base ODD de l'ONU (et, pour 4.a.2, de l'UNESCO), par territoire.*
 
 # %% [hide-input]
 couv = pd.read_csv(EXT("couverture_odd.csv"))
@@ -589,7 +638,19 @@ couv.drop(columns="serie").set_index(["theme", "indicateur_onu", "libelle"])
 #   rapports. Le CSV ouvert du BSJ ne reproduit pas exactement les chiffres publiés : seuls ceux-ci sont cités.
 # - **Une base ONU modélisée et datée.** Beaucoup de valeurs sont des estimations de l'OMS ou de l'UNESCO ; les
 #   extractions datent du 8 novembre 2026 et peuvent évoluer.
+
+
+# %% [markdown]
+# ## 6. Sources
 #
-# *Sources principales : ASS-NC (BDMC 2022 et 2025, Baromètre Santé Jeune 2025) ; OFDT (EnCLASS 2021 et 2024,
-# ESCAPAD 2023) ; OMS Europe (HBSC 2021/2022) ; ONU (base mondiale des indicateurs ODD) ; UNESCO-ISU (indicateur
-# 4.a.2). Les liens sont donnés dans chaque section.*
+# - ASS-NC pour la province Sud, enquêtes « Bien dans mes Claquettes » [2022](https://data.gouv.nc/explore/dataset/bdmc22/) et
+#   [2025](https://data.gouv.nc/explore/dataset/bdmc25/), Licence Ouverte v2.0.
+# - OFDT, [EnCLASS 2021, note sur les élèves de 3ᵉ](https://en.ofdt.fr/sites/ofdt/files/2023-08/field_media_document-3360-doc_num--explnum_id-32926-.pdf) ;
+#   [EnCLASS 2024](https://www.ofdt.fr/sites/ofdt/files/2026-03/note-enclass-2026.pdf) ;
+#   [ESCAPAD 2023 dans les outre-mer](https://www.ofdt.fr/sites/ofdt/files/2025-08/note-drom-escapad-2025.pdf).
+# - ASS-NC, [rapport du Baromètre Santé Jeune 2025](https://data.gouv.nc/api/explore/v2.1/catalog/datasets/bsj-2025/attachments/barometresantejeune25_1pdf).
+# - OMS Europe, [HBSC 2021/2022, vol. 6](https://iris.who.int/server/api/core/bitstreams/f787fae6-e564-477c-a0e6-d54f24b38f0b/content), annexe p. 26-27.
+# - UNESCO-ISU, [indicateur 4.a.2](https://api.uis.unesco.org/api/public/data/indicators?indicator=PER.BULLIED.2&geoUnit=FRA) (`PER.BULLIED.2`), extraction du 8 novembre 2026.
+# - Nations unies, [API de la base mondiale des indicateurs ODD](https://unstats.un.org/SDGAPI/swagger/), extraction du 8 novembre 2026.
+# - Détail des comparaisons et de leurs limites : `reports/Propositions article final - comparaisons et ODD.md` dans le
+#   dépôt du projet.
