@@ -112,6 +112,9 @@ VICT = ["victime_verbale", "victime_verbale_en_ligne", "victime_physique", "vict
 # Antilles, la Polynésie française, Wallis-et-Futuna ou les régions françaises.
 
 # %% [markdown]
+# ### 1.1. Face à la métropole, la province Sud est plus haute sur le tabac, le cannabis et la cigarette électronique, proche sur l'alcool
+
+# %% [markdown]
 # **Lecture du graphique**
 #
 # - **Ce qui est mesuré** : quatre consommations des élèves de 3ᵉ : tabac, alcool et cannabis au cours des 30 derniers
@@ -207,6 +210,9 @@ sub.assign(p=lambda d: (100 * d.p).round(1))
 # province Sud.
 
 # %% [markdown]
+# ### 1.2. Repère ONU : l'alcool consommé par les adultes (cible 3.5)
+
+# %% [markdown]
 # **Lecture du graphique**
 #
 # - **Ce qui est mesuré** : l'indicateur ODD 3.5.2, les litres d'alcool pur consommés par an et par habitant de
@@ -269,6 +275,9 @@ fin[["zone", "annee", "valeur"]].sort_values("valeur", ascending=False)
 #
 # BDMC a posé pour la première fois en 2025 deux questions sur le temps d'écran par jour, un jour de cours (SD1) et
 # un jour de week-end ou de vacances (SD2). Elles n'existent pas en 2022 : aucune évolution n'est mesurable.
+
+# %% [markdown]
+# ### 2.1. Près d'un quart des élèves déclarent 6 heures ou plus d'écran un jour de cours
 
 # %% [markdown]
 # **Lecture du graphique**
@@ -341,6 +350,9 @@ e.pivot_table(index=["question", "classe"], columns="genre", values="p").round(3
 # situer la Nouvelle-Calédonie, on passe par le Baromètre Santé Jeune (BSJ) 2025 de l'ASS-NC, qui utilise la même
 # échelle que l'enquête internationale HBSC coordonnée par l'OMS : la *Social Media Disorder Scale*, neuf questions
 # en oui ou non, avec un usage dit problématique à partir de six « oui ».
+
+# %% [markdown]
+# ### 2.2. Usage problématique des réseaux sociaux : proche de la moyenne des pays HBSC
 
 # %% [markdown]
 # **Lecture du graphique**
@@ -437,6 +449,9 @@ s[["territoire", "source", "age", "sexe", "valeur_pct", "precision"]]
 # fait d'accord avec « Je me sens utile ; je suis satisfait(e) de ma vie », et 29,4 % avec « J'ai parfois envie de me
 # faire du mal ». Ces questions ne sont posées qu'en 2025 : elles ne se comparent pas à 2022. Elles prennent leur
 # sens quand on les croise avec les violences subies.
+
+# %% [markdown]
+# ### 3.1. Le bien-être est plus bas quand les violences se cumulent
 
 # %% [markdown]
 # **Lecture du graphique**
@@ -537,6 +552,9 @@ bv[["genre", "x", "n_score", "score_moyen", "n_mal_soi", "p", "bas", "haut"]].ro
 # Le nombre d'observations disponibles par objectif donne une première réponse.
 
 # %% [markdown]
+# ### 4.1. Ce que la base ODD de l'ONU contient sur chaque territoire
+
+# %% [markdown]
 # **Lecture du graphique**
 #
 # - **Ce qui est mesuré** : le nombre d'observations (une valeur pour un indicateur, une année et un sous-groupe)
@@ -591,6 +609,9 @@ m.loc[["New Caledonia", "France", "French Polynesia", "Wallis and Futuna", "Réu
 # 1 236 pour la santé). Les autres outre-mer sont dans le même cas que la Nouvelle-Calédonie : La Réunion n'a aucune
 # observation pour l'éducation. La Nouvelle-Calédonie et Wallis-et-Futuna ont toutes deux 56 observations pour
 # l'éducation, mais ce n'est qu'une coïncidence : elles viennent de séries différentes (vérifié le 16 novembre 2026).
+
+# %% [markdown]
+# ### 4.2. Ce qui manque : les indicateurs proches des thèmes de cet article
 #
 # Le compte ne dit pas quels indicateurs manquent. Le tableau suivant reprend, pour les indicateurs ONU les plus
 # proches des thèmes de cet article, les années disponibles par territoire.
