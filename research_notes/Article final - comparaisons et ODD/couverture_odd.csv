@@ -1,0 +1,7 @@
+theme,indicateur_onu,libelle,serie,Nouvelle-Calédonie,Polynésie française,Wallis-et-Futuna,France,Fidji,Australie
+"Consommations","3.a.1","Tabac, 15 ans ou plus (%)","SH_PRV_SMOK","absent","absent","absent","2000-2024","2000-2024","2000-2024"
+"Consommations","3.5.2","Alcool pur par habitant de 15 ans ou plus (litres)","SH_ALC_CONSPT","2000-2024","2000-2024","absent","2000-2024","2000-2024","2000-2024"
+"Bien-être","3.4.2","Mortalité par suicide (pour 100 000)","SH_STA_SCIDE","absent","absent","absent","2000-2021","2000-2021","2000-2021"
+"Violences","4.a.2","Élèves harcelés en 12 mois (%, UNESCO)","PER.BULLIED.2","absent","2015","absent","2014-2023","2016","2015-2023"
+"Violences","16.1.3","Violences subies en 12 mois (%)","VC_VOV_*","absent","absent","absent","2007-2023","2021","2009-2024"
+"Violences","16.1.1","Homicides (pour 100 000)","VC_IHR_PSRC","2006-2009","2006-2009","absent","2000-2024","2003-2024","2000-2024"

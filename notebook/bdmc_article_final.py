@@ -1,22 +1,45 @@
 # %% [markdown]
 # # Santé, consommations et écrans des élèves de 3ᵉ de la province Sud
 #
-# *Article final du projet « Bien dans mes Claquettes » : la province Sud située en France, dans le Pacifique et
-# dans les Objectifs de développement durable (ODD) de l'ONU. Version en cours de rédaction : seules les sections
-# déjà vérifiées sont remplies.*
+# L'enquête **« Bien dans mes Claquettes »** (BDMC) interroge tous les élèves de 3ᵉ de la province Sud
+# (Nouvelle-Calédonie) : 2 481 en 2022, 2 411 en 2025. Cet article situe trois de ses thèmes, les consommations,
+# les écrans, et le bien-être avec les violences, par rapport à la France, au Pacifique et aux Objectifs de
+# développement durable (ODD) de l'ONU. Il se demande aussi ce que les bases internationales savent de la jeunesse
+# calédonienne.
+#
+# **Ce qu'il faut retenir :**
+#
+# - **Consommations** : dès la 3ᵉ, la province Sud dépasse nettement la métropole sur le tabac, le cannabis et la
+#   cigarette électronique. Sur l'alcool, elle était au même niveau en 2022.
+# - **Écrans** : en 2025, près d'un quart des élèves déclarent 6 heures d'écran ou plus un jour de cours. Pour
+#   l'usage problématique des réseaux sociaux, les jeunes calédoniens sont dans l'ordre de grandeur de la moyenne des
+#   pays de l'enquête HBSC de l'OMS.
+# - **Bien-être** : 29,4 % des élèves de 2025 sont d'accord avec la phrase « J'ai parfois envie de me faire du mal ».
+#   Cette part est bien plus haute chez les élèves qui cumulent plusieurs types de violences.
+# - **Nations unies** : la base ODD ne contient presque rien sur la Nouvelle-Calédonie pour ces thèmes. On y trouve
+#   l'alcool consommé par les adultes (et des homicides de 2006 à 2009), mais ni le tabac, ni le suicide, ni le harcèlement à l'école, ni les violences
+#   subies. BDMC comble en partie ce manque, sans mesurer les indicateurs officiels.
+#
+# Les comparaisons avec d'autres enquêtes donnent des **ordres de grandeur**, pas des classements : âges, années et
+# questions diffèrent. Les rapprochements entre l'enquête et les autres sources sont des **associations
+# observées**, pas des causes.
 #
 # *Données : ASS-NC pour la province Sud, [2022](https://data.gouv.nc/explore/dataset/bdmc22/) et
-# [2025](https://data.gouv.nc/explore/dataset/bdmc25/), Licence Ouverte v2.0 ; comparateurs publiés (BSJ 2025,
-# HBSC 2022), sources sous chaque graphique. Les mêmes chiffres alimentent la version PDF de ce rapport (R, ggplot2).*
+# [2025](https://data.gouv.nc/explore/dataset/bdmc25/), Licence Ouverte v2.0 ; comparateurs publiés (OFDT, BSJ 2025,
+# HBSC 2022, base ODD de l'ONU, UNESCO), sources sous chaque graphique. Les mêmes chiffres alimentent la version PDF
+# de cet article (R, ggplot2). Analyse réalisée avec une équipe d'agents IA, dans le cadre d'un exercice de cours de
+# MIAGE.*
 
 # %% [hide-all]
 import glob
 import os
 
 import duckdb
+import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 import plotly.io as pio
+from IPython.display import display
 from plotly.subplots import make_subplots
 
 pio.renderers.default = "notebook"  # embarque plotly.js : graphiques visibles dans la visionneuse Kaggle, sans réseau
@@ -55,15 +78,241 @@ def virgule(v):
     return f"{v:g}".replace(".", ",")
 
 
+def q(sql):
+    return db.sql(sql).df()
+
+
+def pct(x, d=1):
+    return f"{100 * x:.{d}f} %".replace(".", ",")
+
+
+def wilson(k, n, z=1.96):
+    """Intervalle de confiance à 95 % d'une proportion (Wilson), comme dans le rapport PDF."""
+    k, n = np.asarray(k, float), np.asarray(n, float)
+    p = k / n
+    d = 1 + z**2 / n
+    c = (p + z**2 / (2 * n)) / d
+    m = z * np.sqrt(p * (1 - p) / n + z**2 / (4 * n**2)) / d
+    return c - m, c + m
+
+
+# Les requêtes BDMC ci-dessous sont celles de scripts/export_rapport.py : le rapport PDF trace les mêmes tables.
+ACCORD = "('Plutôt en accord', 'Tout à fait en accord')"
+VICT = ["victime_verbale", "victime_verbale_en_ligne", "victime_physique", "victime_sexuelle"]
+
 # %% [markdown]
 # ## 1. Consommations
 #
-# *Section à venir : comparaison avec la métropole, La Réunion et la Guyane, pente de la 3ᵉ à 17 ans, repère ONU 3.5.2.*
+# *Repères ODD : cibles 3.a (tabac) et 3.5 (alcool, cannabis).*
+#
+# Les consommations sont le seul thème de BDMC qui se compare en 3ᵉ avec d'autres territoires. La
+# [note de l'OFDT sur les élèves de 3ᵉ en 2021](https://en.ofdt.fr/sites/ofdt/files/2023-08/field_media_document-3360-doc_num--explnum_id-32926-.pdf)
+# (enquête EnCLASS) publie quatre indicateurs proches de ceux de BDMC, pour la métropole, La Réunion et la Guyane :
+# même classe, questionnaire rempli en établissement. Aucun chiffre publié ne porte sur la seule 3ᵉ pour les
+# Antilles, la Polynésie française, Wallis-et-Futuna ou les régions françaises.
+
+# %% [markdown]
+# **Lecture du graphique**
+#
+# - **Ce qui est mesuré** : quatre consommations des élèves de 3ᵉ : tabac, alcool et cannabis au cours des 30 derniers
+#   jours, cigarette électronique déjà essayée.
+# - **Sur qui** : 2 481 élèves en province Sud en 2022, 1 972 en métropole, 214 à La Réunion et 190 en Guyane en 2021.
+# - **Comment lire** : les points d'une même ligne se comparent. Les traits donnent un intervalle de confiance à 95 %,
+#   sans doute trop étroit pour les échantillons de l'OFDT, tirés par établissement.
+# - **À garder en tête** : un an sépare les deux enquêtes, et 2021 suit les restrictions sanitaires. Le tabac de BDMC
+#   inclut le tabac roulé et le cigare. Seuls les grands écarts se lisent.
+
+# %% [hide-input]
+sub = q("""
+UNPIVOT (SELECT edition, count(tabac_30j) AS n_tabac, sum(tabac_30j::INT) AS k_tabac,
+                count(alcool_30j) AS n_alcool, sum(alcool_30j::INT) AS k_alcool,
+                count(cannabis_30j) AS n_cannabis, sum(cannabis_30j::INT) AS k_cannabis,
+                count(vapotage_vie) AS n_vapotage, sum(vapotage_vie::INT) AS k_vapotage
+         FROM harmonise GROUP BY 1)
+ON (n_tabac, k_tabac) AS tabac, (n_alcool, k_alcool) AS alcool, (n_cannabis, k_cannabis) AS cannabis,
+   (n_vapotage, k_vapotage) AS vapotage
+INTO NAME indicateur VALUE n, k
+ORDER BY edition, indicateur
+""")
+sub["p"] = sub.k / sub.n
+LIB = {"tabac": "Tabac, 30 jours", "alcool": "Alcool, 30 jours", "cannabis": "Cannabis, 30 jours",
+       "vapotage": "Cigarette électronique, déjà essayée"}
+ps = sub[sub.edition == 2022].assign(territoire="Province Sud 2022")[["territoire", "indicateur", "n", "p"]]
+# Tableau 3 de la note OFDT sur les élèves de 3e en 2021 (valeurs imprimées).
+ofdt = pd.DataFrame({"territoire": ["Métropole 2021", "La Réunion 2021", "Guyane 2021"], "n": [1972, 214, 190],
+                     "tabac": [10.2, 7.8, 5.7], "alcool": [31.8, 21.7, 41.2], "cannabis": [3.9, 5.8, 3.1],
+                     "vapotage": [34.2, 46.5, 36.9]})
+ofdt = ofdt.melt(["territoire", "n"], var_name="indicateur", value_name="v").assign(p=lambda d: d.v / 100).drop(columns="v")
+a1 = pd.concat([ps, ofdt], ignore_index=True)
+a1["bas"], a1["haut"] = wilson(a1.p * a1.n, a1.n)
+TERR = {"Province Sud 2022": (EDITION[2022], "circle"), "Métropole 2021": (INK2, "diamond"),
+        "La Réunion 2021": (MUTED, "square"), "Guyane 2021": ("#a8a69d", "triangle-up")}
+fig = go.Figure()
+for (terr, (c, sym)), dy in zip(TERR.items(), (-0.24, -0.08, 0.08, 0.24)):
+    d = a1[a1.territoire == terr].set_index("indicateur").loc[list(LIB)]
+    fig.add_scatter(x=d.p, y=[i + dy for i in range(len(LIB))], mode="markers", name=terr,
+                    marker=dict(size=12, color=c, symbol=sym, line=dict(color=SURFACE, width=2)),
+                    error_x=dict(type="data", array=d.haut - d.p, arrayminus=d.p - d.bas, color=c, thickness=1.25, width=0),
+                    customdata=np.stack([list(LIB.values()), d.n], axis=-1),
+                    hovertemplate=terr + ", %{customdata[0]} : %{x:.1%} (%{customdata[1]} élèves)<extra></extra>")
+fig.update_xaxes(title="part des élèves de 3ᵉ", tickformat=".0%", rangemode="tozero")
+fig.update_yaxes(autorange="reversed", tickmode="array", tickvals=list(range(len(LIB))), ticktext=list(LIB.values()),
+                 showgrid=False)
+fig.update_layout(title="Face à la métropole, la province Sud se détache, sauf sur l'alcool", height=480,
+                  margin=dict(t=130), legend=dict(y=1.03))
+fig.show()
+sub.assign(p=lambda d: (100 * d.p).round(1))
+
+# %% [markdown]
+# En 2022, la province Sud dépasse nettement la métropole sur le tabac (26,2 % contre 10,2 %), le cannabis (14,4 %
+# contre 3,9 %) et la cigarette électronique (60,3 % contre 34,2 %). Sur l'alcool, les deux niveaux sont proches
+# (32,0 % et 31,8 %). L'écart du cannabis se retrouve en 2025 : 10,1 % en province Sud contre 3,3 % en 3ᵉ dans
+# l'[Hexagone en 2024](https://www.ofdt.fr/sites/ofdt/files/2026-03/note-enclass-2026.pdf) (EnCLASS 2024, étiquette de
+# la figure 9). BDMC interroge les élèves plus tôt dans leur année de 3ᵉ que l'enquête de l'OFDT : si les
+# consommations augmentent en cours d'année, les niveaux de BDMC pourraient être sous-estimés, sans que l'effet soit
+# chiffrable. Les écarts sur le tabac, le cannabis et la cigarette électronique n'en seraient que plus nets, et
+# l'alcool pourrait être au même niveau ou un peu plus haut qu'en métropole.
+#
+# **Et à 17 ans ?** L'enquête ESCAPAD de l'OFDT est la seule à interroger les jeunes de 17 ans en
+# Nouvelle-Calédonie et dans l'Hexagone, mais pas la même année : 2023 en Nouvelle-Calédonie (360 jeunes), 2022
+# dans l'Hexagone ([note OFDT, tableau 6](https://www.ofdt.fr/sites/ofdt/files/2025-08/note-drom-escapad-2025.pdf)).
+# L'alcool au cours des 30 derniers jours y vaut 65,1 % en Nouvelle-Calédonie contre 58,6 % dans l'Hexagone, et le
+# cannabis 29,2 % contre 13,9 % ; l'OFDT juge ces deux écarts significatifs. En 3ᵉ, l'alcool n'est pas plus élevé
+# en province Sud ; à 17 ans, il l'est. Cela suggère que l'alcool progresse plus vite entre 14 et 17 ans en
+# Nouvelle-Calédonie, à moins que le calendrier scolaire n'explique l'écart en 3ᵉ ou que l'année d'écart entre les
+# deux collectes n'explique celui à 17 ans. Ce n'est qu'une hypothèse : ce ne sont ni les
+# mêmes jeunes, ni la même enquête, ni le même territoire (toute la Nouvelle-Calédonie à 17 ans).
+#
+# **Dans le Pacifique français**, le seul tableau publié porte sur des tranches d'âge plus larges, sans la 3ᵉ. Le
+# [rapport du Baromètre Santé Jeune 2025](https://data.gouv.nc/api/explore/v2.1/catalog/datasets/bsj-2025/attachments/barometresantejeune25_1pdf)
+# de l'ASS-NC donne :
+#
+# | % | Nouvelle-Calédonie (13-18 ans, 2025) | Polynésie française (13-17 ans, 2024) | Wallis-et-Futuna (13-17 ans, 2023) |
+# |---|---|---|---|
+# | Tabac, 30 jours | 24 | 14 | 44 |
+# | Alcool, 30 jours | 29 | 34 | 47 |
+# | Cannabis, vie entière | 28 | 24 | 7 |
+#
+# *Source : rapport BSJ 2025, p. 56 (tabac), 69 (alcool) et 83 (cannabis), qui reprend les enquêtes GSHS de l'OMS
+# pour la Polynésie et Wallis.* Ces chiffres situent le contexte et ne se comparent pas directement à la 3ᵉ de la
+# province Sud.
+
+# %% [markdown]
+# **Lecture du graphique**
+#
+# - **Ce qui est mesuré** : l'indicateur ODD 3.5.2, les litres d'alcool pur consommés par an et par habitant de
+#   15 ans ou plus, de 2010 à 2024.
+# - **Sur qui** : toute la population adulte de chaque territoire, pas les élèves.
+# - **Comment lire** : la courbe bleue est la Nouvelle-Calédonie, les courbes grises les territoires de comparaison.
+# - **À garder en tête** : ce sont des estimations modélisées par l'OMS. Les valeurs 2024 sont identiques à celles de
+#   2023 pour tous ces territoires, ce qui suggère une estimation reportée.
+
+# %% [hide-input]
+onu = pd.read_csv(EXT("onu_sdg_extrait.csv"))
+NOMS = {"New Caledonia": "Nouvelle-Calédonie", "France": "France", "Réunion": "La Réunion", "Martinique": "Martinique",
+        "French Polynesia": "Polynésie française", "New Zealand": "Nouvelle-Zélande", "World": "Monde"}
+alc = onu[(onu.serie == "SH_ALC_CONSPT") & (onu.sexe == "BOTHSEX") & (onu.annee >= 2010) & onu.zone.isin(NOMS)].copy()
+alc["zone"] = alc.zone.map(NOMS)
+fin = alc[alc.annee == alc.annee.max()].sort_values("valeur").copy()
+y = fin.valeur.to_list()
+for i in range(1, len(y)):  # écarte les étiquettes de fin de courbe pour qu'elles ne se chevauchent pas
+    y[i] = max(y[i], y[i - 1] + 0.62)
+fin["y_etiq"] = y
+fig = go.Figure()
+for zone, d in alc.sort_values("annee").groupby("zone"):
+    nc = zone == "Nouvelle-Calédonie"
+    fig.add_scatter(x=d.annee, y=d.valeur, mode="lines", name=zone, showlegend=False,
+                    line=dict(color=EDITION[2025] if nc else AXIS, width=3 if nc else 1.5),
+                    hovertemplate=zone + ", %{x} : %{y:.2f} litres<extra></extra>")
+for _, r in fin.iterrows():
+    nc = r.zone == "Nouvelle-Calédonie"
+    fig.add_annotation(x=r.annee, y=r.y_etiq, xanchor="left", xshift=8, showarrow=False,
+                       text=("<b>%s  %s</b>" if nc else "%s  %s") % (r.zone, virgule(round(r.valeur, 1))),
+                       font=dict(size=11, color=EDITION[2025] if nc else INK2))
+fig.update_xaxes(tickvals=list(range(2010, 2025, 2)), range=[2009.5, 2028.5], showgrid=False)
+fig.update_yaxes(title="litres d'alcool pur par habitant de 15 ans ou plus", rangemode="tozero")
+fig.update_layout(title="Selon l'OMS, les adultes calédoniens boivent moins d'alcool que ceux de France", height=450)
+fig.show()
+display(alc[alc.zone == "Nouvelle-Calédonie"][["annee", "valeur"]].T)
+fin[["zone", "annee", "valeur"]].sort_values("valeur", ascending=False)
+
+# %% [markdown]
+# Selon ces estimations, la Nouvelle-Calédonie compte 8,19 litres d'alcool pur par adulte en 2024, contre 11,19 en
+# France et 10,55 à La Réunion ; elle était de 10,32 litres en 2010. Cela va dans le sens du constat en 3ᵉ, où l'alcool n'est pas plus
+# élevé qu'en métropole, mais ne dit rien des élèves : populations, mesures et années diffèrent. C'est le seul
+# indicateur ODD de la base de l'ONU qui touche aux consommations pour la Nouvelle-Calédonie (voir la section 4).
+#
+# *Source : ONU, base mondiale des indicateurs ODD, série `SH_ALC_CONSPT` (estimations de l'OMS), extraite le
+# 8 novembre 2026.*
 
 # %% [markdown]
 # ## 2. Écrans
 #
-# BDMC mesure le temps d'écran des élèves de 3ᵉ en 2025, mais pas l'usage problématique des réseaux sociaux. Pour
+# *Repère ODD : aucun indicateur ODD ne porte sur les écrans. Le thème ne se rattache qu'à la santé mentale
+# (cible 3.4), comme contexte.*
+#
+# BDMC a posé pour la première fois en 2025 deux questions sur le temps d'écran par jour, un jour de cours (SD1) et
+# un jour de week-end ou de vacances (SD2). Elles n'existent pas en 2022 : aucune évolution n'est mesurable.
+
+# %% [markdown]
+# **Lecture du graphique**
+#
+# - **Ce qui est mesuré** : le temps d'écran quotidien déclaré par l'élève, tous usages confondus.
+# - **Sur qui** : les filles et les garçons de 2025 (effectifs entre parenthèses) ; les 13 élèves ayant répondu
+#   « Autre » et les non-réponses sont écartés.
+# - **Comment lire** : chaque barre totalise 100 %. Plus la couleur est foncée, plus le temps d'écran est long.
+# - **À garder en tête** : les classes n'ont pas la même largeur dans les deux panneaux. C'est un temps déclaré, pas
+#   mesuré.
+
+# %% [hide-input]
+ecr = q("""
+SELECT h.genre, q.question, q.modalite, count(*) AS n
+FROM (SELECT '2025-' || IDENTIFIANT AS id_eleve, 'SD1' AS question, SD1 AS modalite FROM reponse_2025
+      UNION ALL SELECT '2025-' || IDENTIFIANT, 'SD2', SD2 FROM reponse_2025) q
+JOIN harmonise h USING (id_eleve)
+WHERE q.modalite IS NOT NULL AND h.genre IN ('Fille', 'Garçon')
+GROUP BY 1, 2, 3 ORDER BY 1, 2, 3
+""")
+# Réponses ponctuelles du questionnaire (« Moins d'1h », « 1h », « 2h »…) : les classes reprennent ces réponses.
+CLASSES = {"SD1": {"Moins d'1h": "Moins d'1 h ou 1 h", "1h": "Moins d'1 h ou 1 h", "2h": "2 h ou 3 h",
+                   "3h": "2 h ou 3 h", "4h": "4 h ou 5 h", "5h": "4 h ou 5 h", "6h ou plus": "6 h ou plus"},
+           "SD2": {"Moins de 2h": "Moins de 4 h", "2h à 4h": "Moins de 4 h", "4h à 6h": "4 à 8 h", "6h à 8h": "4 à 8 h",
+                   "8h à 10h": "8 à 10 h", "Plus de 10h": "Plus de 10 h"}}
+SEQ4 = ["#cfe0f8", "#86b6ef", "#2a78d6", "#104281"]
+ecr["classe"] = [CLASSES[qq][m] for qq, m in zip(ecr.question, ecr.modalite)]
+e = ecr.groupby(["question", "genre", "classe"], as_index=False).n.sum()
+e["tot"] = e.groupby(["question", "genre"]).n.transform("sum")
+e["p"] = e.n / e.tot
+TITRES = {"SD1": "Jours de cours : temps d'écran par jour", "SD2": "Week-end et vacances : temps d'écran par jour"}
+fig = make_subplots(rows=2, cols=1, subplot_titles=list(TITRES.values()), vertical_spacing=0.28)
+for r, qq in enumerate(TITRES, 1):
+    for i, cl in enumerate(dict.fromkeys(CLASSES[qq].values())):
+        d = e[(e.question == qq) & (e.classe == cl)].sort_values("genre", ascending=False)
+        fig.add_bar(x=d.p, y=[f"{g}s ({t:,})".replace(",", " ") for g, t in zip(d.genre, d.tot)], orientation="h",
+                    name=cl, legendgroup=qq, legendgrouptitle_text=None, showlegend=True,
+                    marker=dict(color=SEQ4[i], line=dict(color=SURFACE, width=1.5)),
+                    text=[pct(p) if p >= 0.06 else "" for p in d.p], textposition="inside", insidetextanchor="middle",
+                    textfont=dict(size=11, color=INK if i < 2 else "white"),
+                    hovertemplate=cl + " : %{x:.1%}<extra></extra>", row=r, col=1)
+fig.update_layout(barmode="stack", height=520, legend=dict(orientation="h", y=-0.08, yanchor="top", x=0, xanchor="left", traceorder="grouped"),
+                  title="Près d'un quart des élèves déclarent 6 heures ou plus un jour de cours", margin=dict(b=90))
+fig.update_xaxes(tickformat=".0%", range=[0, 1], showgrid=False)
+fig.update_annotations(font=dict(size=13, color=INK), x=0, xanchor="left")
+fig.show()
+tous = q("SELECT count(SD1) AS n, avg((SD1 = '6h ou plus')::INT) AS six_h_ou_plus, avg((SD1 NOT IN ('Moins d''1h', '1h'))::INT) AS deux_h_ou_plus FROM reponse_2025")
+display(tous)
+six = e[(e.question == "SD1") & (e.classe == "6 h ou plus")].set_index("genre")
+ecart = six.p["Fille"] - six.p["Garçon"]
+se = np.sqrt(sum(six.p[g] * (1 - six.p[g]) / six.tot[g] for g in GENRE))
+print(f"6 h ou plus, filles - garçons : {ecart:.3f} [{ecart - 1.96 * se:.3f} ; {ecart + 1.96 * se:.3f}]")
+e.pivot_table(index=["question", "classe"], columns="genre", values="p").round(3)
+
+# %% [markdown]
+# Sur l'ensemble des répondants de 2025, 24,2 % déclarent 6 heures d'écran ou plus un jour de cours, et 78,5 % au
+# moins 2 heures. L'écart entre filles et garçons sur la classe « 6 h ou plus » (25 % contre 23 %) n'est pas significatif :
+# son intervalle de confiance à 95 % contient 0.
+#
+# BDMC ne mesure pas l'usage problématique des réseaux sociaux. Pour
 # situer la Nouvelle-Calédonie, on passe par le Baromètre Santé Jeune (BSJ) 2025 de l'ASS-NC, qui utilise la même
 # échelle que l'enquête internationale HBSC coordonnée par l'OMS : la *Social Media Disorder Scale*, neuf questions
 # en oui ou non, avec un usage dit problématique à partir de six « oui ».
@@ -148,9 +397,199 @@ s[["territoire", "source", "age", "sexe", "valeur_pct", "precision"]]
 # %% [markdown]
 # ## 3. Bien-être et violences
 #
-# *Section à venir.*
+# *Repères ODD : cible 3.4 (santé mentale) pour le bien-être ; cibles 4.a (cadre scolaire sûr) et 16.1 (réduire
+# les violences) pour les violences.*
+#
+# BDMC n'utilise qu'une échelle standard de bien-être, celle d'estime de soi de Rosenberg. Ses autres questions
+# sont des phrases auxquelles l'élève dit adhérer ou non. En 2025, sur 2 408 élèves, 73,3 % sont plutôt ou tout à
+# fait d'accord avec « Je me sens utile ; je suis satisfait(e) de ma vie », et 29,4 % avec « J'ai parfois envie de me
+# faire du mal ». Ces questions ne sont posées qu'en 2025 : elles ne se comparent pas à 2022. Elles prennent leur
+# sens quand on les croise avec les violences subies.
+
+# %% [markdown]
+# **Lecture du graphique**
+#
+# - **Ce qui est mesuré** : le score moyen d'estime de soi (Rosenberg, de 10 à 40) et la part d'élèves d'accord avec
+#   la phrase « J'ai parfois envie de me faire du mal », selon le nombre de types de violences subies en 12 mois
+#   (verbale, verbale en ligne, physique, sexuelle).
+# - **Sur qui** : les 2 394 filles et garçons de 2025 qui ont répondu à ces questions.
+# - **Comment lire** : chaque point est une moyenne ou une part, avec son intervalle de confiance à 95 %. Un bien-être
+#   plus bas se lit par un score qui baisse (panneau de gauche) et une part d'accord qui monte (panneau de droite).
+# - **À garder en tête** : quatre types de violences sont comptés, sans tenir compte de leur fréquence. L'enquête
+#   observe une seule fois chaque élève : c'est une association, pas un lien de cause.
+
+# %% [hide-input]
+nb = " + ".join(f"coalesce(h.{v} <> 'Jamais', true)::INT" for v in VICT)
+bv = q(f"""
+WITH s AS (SELECT '2025-' || IDENTIFIANT AS id_eleve, * FROM reponse_2025),
+l AS (SELECT id_eleve, item, CASE v WHEN 'Tout à fait en désaccord' THEN 1 WHEN 'Plutôt en désaccord' THEN 2
+                                    WHEN 'Plutôt en accord' THEN 3 WHEN 'Tout à fait en accord' THEN 4 END AS v
+      FROM s UNPIVOT (v FOR item IN (SM1a, SM1b, SM1c, SM1d, SM1e, SM1f, SM1g, SM1h, SM1i, SM1j))),
+e AS (SELECT id_eleve, sum(CASE WHEN item IN ('SM1c', 'SM1e', 'SM1h', 'SM1i', 'SM1j') THEN 5 - v ELSE v END) AS score
+      FROM l GROUP BY 1 HAVING count(v) = 10),
+b AS (SELECT h.genre, least({nb}, 3) AS nb_violences, e.score, s.SM2g IN {ACCORD} AS mal_soi
+      FROM s JOIN harmonise h USING (id_eleve) LEFT JOIN e USING (id_eleve)
+      WHERE s.SM2g IS NOT NULL AND h.victime_verbale IS NOT NULL AND h.genre IN ('Fille', 'Garçon'))
+SELECT genre, nb_violences, count(score) AS n_score, avg(score) AS score_moyen, stddev_samp(score) AS score_et,
+       count(*) AS n_mal_soi, sum(mal_soi::INT) AS k_mal_soi
+FROM b GROUP BY 1, 2 ORDER BY 1, 2
+""")
+bv["x"] = bv.nb_violences.map({0: "Aucune", 1: "1 type", 2: "2 types", 3: "3 ou 4 types"})
+bv["se"] = 1.96 * bv.score_et / np.sqrt(bv.n_score)
+bv["p"] = bv.k_mal_soi / bv.n_mal_soi
+bv["bas"], bv["haut"] = wilson(bv.k_mal_soi, bv.n_mal_soi)
+fig = make_subplots(rows=1, cols=2, horizontal_spacing=0.12,
+                    subplot_titles=["Score moyen d'estime de soi (10 à 40)", "« J'ai parfois envie de me faire du mal »"])
+for genre, c in GENRE.items():
+    s = bv[bv.genre == genre]
+    fig.add_scatter(x=s.x, y=s.score_moyen, name=genre + "s", mode="lines+markers", legendgroup=genre,
+                    line=dict(color=c, width=2), marker=dict(size=9, color=c, line=dict(color=SURFACE, width=2)),
+                    error_y=dict(type="data", array=s.se, color=c, thickness=1.25, width=0), customdata=s.n_score,
+                    hovertemplate=genre + "s, %{x} : score moyen %{y:.1f}, %{customdata} élèves<extra></extra>", row=1, col=1)
+    fig.add_scatter(x=s.x, y=s.p, name=genre + "s", mode="lines+markers", legendgroup=genre, showlegend=False,
+                    line=dict(color=c, width=2), marker=dict(size=9, color=c, line=dict(color=SURFACE, width=2)),
+                    error_y=dict(type="data", array=s.haut - s.p, arrayminus=s.p - s.bas, color=c, thickness=1.25, width=0),
+                    customdata=s.n_mal_soi,
+                    hovertemplate=genre + "s, %{x} : %{y:.1%}, %{customdata} élèves<extra></extra>", row=1, col=2)
+fig.update_xaxes(title="types de violences subies en 12 mois")
+fig.update_yaxes(range=[20, 32], col=1)
+fig.update_yaxes(tickformat=".0%", rangemode="tozero", col=2)
+fig.update_annotations(font=dict(size=13, color=INK))
+fig.update_layout(title="Le bien-être est plus bas quand les violences se cumulent", height=470)
+fig.show()
+bv[["genre", "x", "n_score", "score_moyen", "n_mal_soi", "p", "bas", "haut"]].round(3)
+
+# %% [markdown]
+# Chez les filles, 27,7 % de celles qui ne déclarent aucune violence sont d'accord avec « J'ai parfois envie de me
+# faire du mal », contre 71,0 % de celles qui en déclarent 3 ou 4 types. Chez les garçons, ces parts sont de 13,8 %
+# et 42,3 %. Chez les filles, le score d'estime de soi baisse globalement avec le nombre de violences, mais l'écart
+# entre 1 et 2 types n'est pas significatif ; la part d'envie de se faire du mal, elle, augmente nettement à chaque
+# palier. Chez les garçons, rien ne change entre 1 et 2 types, et seul le palier « 3 ou 4 types » se détache. L'axe du score est resserré entre 20 et 32.
+# L'enquête ne dit pas ce qui vient en premier : une violence peut abîmer le bien-être, et un mal-être peut aussi
+# exposer davantage ou faire déclarer davantage.
+#
+# *Pour un élève concerné, en parler à un adulte de confiance ou à l'infirmerie du collège peut aider.*
+#
+# **Situer ces chiffres ?** Aucune autre enquête ne pose les mêmes questions. Le Baromètre Santé Jeune 2025 (BSJ)
+# et les enquêtes de l'OMS en Polynésie française et à Wallis-et-Futuna (GSHS) mesurent les idées suicidaires
+# sérieuses et les tentatives de suicide au cours des 12 derniers mois, que BDMC ne mesure pas :
+#
+# | % | Nouvelle-Calédonie (13-18 ans, 2025) | Polynésie française (13-17 ans, 2024) | Wallis-et-Futuna (13-17 ans, 2023) |
+# |---|---|---|---|
+# | A sérieusement envisagé de se suicider | 14 | 19 | 25 |
+# | A fait une tentative de suicide | 8 | 19 | 22 |
+#
+# *Source : [rapport du Baromètre Santé Jeune 2025](https://data.gouv.nc/api/explore/v2.1/catalog/datasets/bsj-2025/attachments/barometresantejeune25_1pdf)
+# (ASS-NC), p. 101-102, qui reprend les enquêtes GSHS pour la Polynésie et Wallis.*
+#
+# Ces chiffres ne se comparent pas aux 29,4 % de BDMC : « envie de me faire du mal » n'est pas une idée suicidaire,
+# et les âges diffèrent. Ils ne permettent pas non plus de classer les trois territoires : les tranches d'âge
+# (13-18 et 13-17 ans), les années et les enquêtes diffèrent. Ils rappellent seulement que la santé mentale des adolescents est un enjeu partagé dans le
+# Pacifique français. Pour la même raison, on ne peut pas écrire que les jeunes calédoniens vont plus mal ou mieux
+# que les jeunes de l'Hexagone : aucune question commune ne le permet.
 
 # %% [markdown]
 # ## 4. La Nouvelle-Calédonie dans les données des Nations unies
 #
-# *Section à venir.*
+# Les ODD sont suivis par une base mondiale d'indicateurs, tenue par la Division de statistique de l'ONU. Que
+# contient-elle sur la Nouvelle-Calédonie, comparée à la France, aux autres outre-mer et à ses voisins du Pacifique ?
+# Le nombre d'observations disponibles par objectif donne une première réponse.
+
+# %% [markdown]
+# **Lecture du graphique**
+#
+# - **Ce qui est mesuré** : le nombre d'observations (une valeur pour un indicateur, une année et un sous-groupe)
+#   de la base ODD de l'ONU, pour chacun des 17 objectifs.
+# - **Sur qui** : la Nouvelle-Calédonie, les autres outre-mer français, la France et quatre pays du Pacifique.
+# - **Comment lire** : plus la case est foncée, plus la base contient de valeurs. L'échelle des couleurs est
+#   logarithmique.
+# - **À garder en tête** : c'est un compte d'observations, pas d'indicateurs : une série longue pèse plus qu'une
+#   série courte.
+
+# %% [hide-input]
+dispo = pd.read_csv(EXT("onu_sdg_disponibilite.csv"))
+ODD = ["1 Pauvreté", "2 Faim", "3 Santé", "4 Éducation", "5 Égalité des genres", "6 Eau", "7 Énergie", "8 Travail",
+       "9 Industrie", "10 Inégalités", "11 Villes", "12 Consommation", "13 Climat", "14 Océans", "15 Terre",
+       "16 Paix, justice", "17 Partenariats"]
+TZ = {"New Caledonia": "Nouvelle-Calédonie", "French Polynesia": "Polynésie fr.", "Wallis and Futuna": "Wallis-et-Futuna",
+      "Réunion": "La Réunion", "Guadeloupe": "Guadeloupe", "Martinique": "Martinique", "French Guiana": "Guyane",
+      "Mayotte": "Mayotte", "France": "France", "Fiji": "Fidji", "Vanuatu": "Vanuatu", "Australia": "Australie",
+      "New Zealand": "Nouvelle-Zélande"}
+m = dispo.pivot(index="zone", columns="objectif", values="observations").loc[list(TZ)]
+PALIERS = [0, 30, 150, 1500, 4000]
+echelle = [[np.log1p(v) / np.log1p(4000), c] for v, c in zip(PALIERS, ["#f3f2ee"] + SEQ4)]
+fig = go.Figure(go.Heatmap(z=np.log1p(m.to_numpy()), x=ODD, y=list(TZ.values()), zmin=0, zmax=np.log1p(4000),
+                           colorscale=echelle, showscale=False, xgap=2, ygap=2, customdata=m.to_numpy(),
+                           hovertemplate="%{y}, objectif %{x} : %{customdata} observations<extra></extra>"))
+for i, zone in enumerate(TZ.values()):
+    for j, o in enumerate(ODD):
+        v = int(m.iloc[i, j])
+        fig.add_annotation(x=o, y=zone, text=f"{v:,}".replace(",", " "), showarrow=False,
+                           font=dict(size=9, color="white" if v > 400 else INK2))
+fig.update_xaxes(side="top", tickangle=-40, showgrid=False, tickfont=dict(color=INK2))
+fig.update_yaxes(autorange="reversed", showgrid=False, ticktext=[f"<b>{z}</b>" if z == "Nouvelle-Calédonie" else z
+                 for z in TZ.values()], tickvals=list(TZ.values()))
+fig.update_layout(title="Santé, éducation, violences : la Nouvelle-Calédonie presque absente de la base ODD",
+                  height=600, margin=dict(t=190))
+fig.show()
+m.loc[["New Caledonia", "France", "French Polynesia", "Wallis and Futuna", "Réunion", "Fiji", "Vanuatu"], [3, 4, 5, 16]]
+
+# %% [markdown]
+# Les objectifs les plus proches des thèmes de BDMC sont la santé (3), l'éducation (4), l'égalité des genres (5)
+# et la paix et la justice (16). La Nouvelle-Calédonie y compte 95, 56, 2 et 23 observations, contre 1 413, 3 833,
+# 288 et 1 747 pour la France. Fidji et Vanuatu, États indépendants du Pacifique, en comptent bien plus (1 207 et
+# 1 236 pour la santé). Les autres outre-mer sont dans le même cas que la Nouvelle-Calédonie : La Réunion n'a aucune
+# observation pour l'éducation. La Nouvelle-Calédonie et Wallis-et-Futuna ont toutes deux 56 observations pour
+# l'éducation, mais ce n'est qu'une coïncidence : elles viennent de séries différentes (vérifié le 16 novembre 2026).
+#
+# *Source : ONU, [API de la base mondiale des indicateurs ODD](https://unstats.un.org/SDGAPI/swagger/), `Goal/Data`,
+# 8 novembre 2026.*
+#
+# Le compte ne dit pas quels indicateurs manquent. Le tableau suivant reprend, pour les indicateurs ONU les plus
+# proches des thèmes de cet article, les années disponibles par territoire.
+
+# %% [hide-input]
+couv = pd.read_csv(EXT("couverture_odd.csv"))
+couv.drop(columns="serie").set_index(["theme", "indicateur_onu", "libelle"])
+
+# %% [markdown]
+# Pour la Nouvelle-Calédonie, la base ODD de l'ONU ne contient, sur ces thèmes, que **l'alcool consommé par les
+# adultes** (3.5.2) et les **homicides de 2006 à 2009** (16.1.1). Le tabac (3.a.1), la mortalité par suicide (3.4.2)
+# et les violences subies (16.1.3) n'y figurent ni pour la Nouvelle-Calédonie, ni pour la Polynésie française, ni
+# pour Wallis-et-Futuna. L'indicateur de l'UNESCO sur le harcèlement des élèves (4.a.2) n'a qu'une valeur pour la
+# Polynésie (2015) et aucune pour la Nouvelle-Calédonie. Aucun indicateur ODD ne porte sur les écrans.
+#
+# La [base ODD de la Communauté du Pacifique](https://pacificdata.org/data/dataset/sdg-country-package-for-new-caledonia-dv-sdg-nc)
+# (Pacific Data Hub) suit la Nouvelle-Calédonie de plus près, mais aucune série sur le tabac ou sur les violences
+# subies (16.1.3) n'y a été repérée pour ce territoire.
+#
+# **Ce que BDMC apporte, et ce qui manquerait.** BDMC est l'une des rares sources chiffrées sur les adolescents de
+# la province Sud. Elle ne remplace pas les indicateurs officiels, qui visent d'autres populations (les 15 ans ou
+# plus, la population générale), mais elle documente des sujets que la base de l'ONU ignore pour ce territoire.
+# Pour qu'elle serve au suivi des ODD, il faudrait :
+#
+# - poser les mêmes questions à chaque édition, pour suivre une tendance : seuls les indicateurs de la table
+#   `comparabilite` le permettent aujourd'hui ;
+# - reprendre des échelles internationales (harcèlement à l'école au sens de l'UNESCO, usage problématique des
+#   réseaux sociaux, satisfaction de vie de Cantril), pour comparer avec la France et le Pacifique ;
+# - publier le taux de participation, pour savoir quelle part des élèves de 3ᵉ les chiffres représentent.
+
+# %% [markdown]
+# ## 5. Limites
+#
+# - **Aucun comparateur n'est BDMC.** Seules les consommations ont un comparateur en 3ᵉ. Ailleurs, les tranches d'âge
+#   (10-18, 13-17, 11-15 ans, 15 ans ou plus), les périodes et les questions diffèrent : on situe un ordre de
+#   grandeur, on ne classe pas.
+# - **Deux éditions qui ne se comparent pas toujours.** Le temps d'écran, l'estime de soi et le bien-être ne sont
+#   mesurés qu'en 2025.
+# - **Des réponses déclarées**, et une participation non établie : les absents le jour de l'enquête manquent,
+#   peut-être les élèves les plus concernés.
+# - **Des intervalles sans doute trop étroits.** Ni pondération ni prise en compte des élèves d'une même classe.
+# - **Des valeurs publiées sans intervalle.** Les chiffres du BSJ, de HBSC et des enquêtes GSHS sont repris des
+#   rapports. Le CSV ouvert du BSJ ne reproduit pas exactement les chiffres publiés : seuls ceux-ci sont cités.
+# - **Une base ONU modélisée et datée.** Beaucoup de valeurs sont des estimations de l'OMS ou de l'UNESCO ; les
+#   extractions datent du 8 novembre 2026 et peuvent évoluer.
+#
+# *Sources principales : ASS-NC (BDMC 2022 et 2025, Baromètre Santé Jeune 2025) ; OFDT (EnCLASS 2021 et 2024,
+# ESCAPAD 2023) ; OMS Europe (HBSC 2021/2022) ; ONU (base mondiale des indicateurs ODD) ; UNESCO-ISU (indicateur
+# 4.a.2). Les liens sont donnés dans chaque section.*

@@ -1,0 +1,13 @@
+{
+  "id": "maudgranger/bdmc-sante-consommations-et-ecrans",
+  "title": "BDMC sante consommations et ecrans",
+  "code_file": "bdmc_article_final.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": ["maudgranger/bien-dans-mes-claquettes"],
+  "competition_sources": [],
+  "kernel_sources": []
+}

@@ -2,6 +2,24 @@
 
 Toutes les versions du projet, de la plus récente à la plus ancienne. Règles de numérotation : [`.claude/rules/versionnage.md`](.claude/rules/versionnage.md).
 
+## [0.5.0] – 2026-11-16 – Article final : France, Pacifique et ODD
+
+L'article final situe les consommations, les écrans, le bien-être et les violences des élèves de 3ᵉ en France, dans le Pacifique et dans les ODD de l'ONU, en deux versions aux mêmes chiffres (Kaggle et PDF). Le dataset Kaggle ajoute les fichiers de comparaison lus par l'article. Aucun chiffre de `harmonise` ne change par rapport à la v0.4.0.
+
+Versions Kaggle correspondantes (privées) : dataset `maudgranger/bien-dans-mes-claquettes` **version 3** (numéro déduit), article `maudgranger/bdmc-sante-consommations-et-ecrans` **version 1**.
+
+### Ajouté
+
+- Article final `notebook/bdmc_article_final.py` : consommations (comparaison EnCLASS, repère ONU 3.5.2, ESCAPAD à 17 ans, tableau Pacifique), écrans (temps d'écran 2025, usage problématique des réseaux sociaux), bien-être et violences (tableau Pacifique des idées suicidaires, sans comparaison de niveau), la Nouvelle-Calédonie dans la base ODD de l'ONU (observations par objectif, tableau de couverture), limites ; 6 graphiques.
+- Rapport PDF `rapport/bdmc_rapport.qmd` : mêmes sections, mêmes textes et mêmes chiffres que l'article.
+- `scripts/couverture_odd.py` et `couverture_odd.csv` : années disponibles par territoire pour les indicateurs ONU proches des thèmes de BDMC.
+- Dataset Kaggle : `smds_comparaison.csv`, `onu_sdg_extrait.csv`, `onu_sdg_disponibilite.csv`, `couverture_odd.csv`.
+- `comparateurs_externes.csv` : valeurs BSJ (Pacifique), ESCAPAD 2022/2023 et EnCLASS 2024 vérifiées dans les PDF le 2026-11-16, avec leur page.
+
+### Corrigé
+
+- Égalité des 56 observations de la Nouvelle-Calédonie et de Wallis-et-Futuna pour l'objectif 4 : coïncidence, les séries diffèrent (vérifié dans l'API ONU).
+
 ## [0.4.0] – 2026-11-02 – Article d'étude et rattachement aux ODD
 
 Un article croise violences, bien-être, attente et consommations, et la base relie ses indicateurs aux cibles ODD de l'ONU. Aucun chiffre de `harmonise` ne change par rapport à la v0.3.0.
