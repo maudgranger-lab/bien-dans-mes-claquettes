@@ -2,6 +2,16 @@
 
 Toutes les versions du projet, de la plus récente à la plus ancienne. Règles de numérotation : [`.claude/rules/versionnage.md`](.claude/rules/versionnage.md).
 
+## [Non publié]
+
+Refonte visuelle de l'article final, en cours. Aucun chiffre ne change.
+
+Versions Kaggle correspondantes (privées) : article `maudgranger/bdmc-sante-consommations-et-ecrans` **version 5**.
+
+### Modifié
+
+- Figure 1 (consommations) en bulles imbriquées, dans l'article Kaggle et le rapport PDF : surface proportionnelle à la part d'élèves, cercle de référence à 100 %, rapport à la métropole écrit sous chaque produit, marge d'erreur dans la légende. L'alcool, au même niveau qu'en métropole, sort du graphique et reste dans le texte.
+
 ## [0.5.0] – 2026-11-16 – Article final : France, Pacifique et ODD
 
 L'article final situe les consommations, les écrans, le bien-être et les violences des élèves de 3ᵉ en France, dans le Pacifique et dans les ODD de l'ONU, en deux versions aux mêmes chiffres (Kaggle et PDF). Le dataset Kaggle ajoute les fichiers de comparaison lus par l'article. Aucun chiffre de `harmonise` ne change par rapport à la v0.4.0.

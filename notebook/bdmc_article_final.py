@@ -117,13 +117,17 @@ VICT = ["victime_verbale", "victime_verbale_en_ligne", "victime_physique", "vict
 # %% [markdown]
 # **Lecture du graphique**
 #
-# - **Ce qui est mesuré** : quatre consommations des élèves de 3ᵉ : tabac, alcool et cannabis au cours des 30 derniers
-#   jours, cigarette électronique déjà essayée.
+# - **Ce qui est mesuré** : la part des élèves de 3ᵉ qui ont fumé du tabac ou consommé du cannabis au cours des
+#   30 derniers jours, ou qui ont déjà essayé la cigarette électronique.
 # - **Sur qui** : 2 481 élèves en province Sud en 2022, 1 972 en métropole, 214 à La Réunion et 190 en Guyane en 2021.
-# - **Comment lire** : les points d'une même ligne se comparent. Les traits donnent un intervalle de confiance à 95 %,
-#   sans doute trop étroit pour les échantillons de l'OFDT, tirés par établissement.
-# - **À garder en tête** : un an sépare les deux enquêtes, et 2021 suit les restrictions sanitaires. Le tabac de BDMC
-#   inclut le tabac roulé et le cigare. Seuls les grands écarts se lisent.
+# - **Comment lire** : le cercle en pointillés représente 100 % des élèves de 3ᵉ. Chaque bulle pleine représente la
+#   part des élèves concernés dans un territoire : sa surface est proportionnelle à cette part. Plus la bulle orange
+#   (province Sud) dépasse les bulles grises, plus l'écart est grand ; le rapport à la métropole est écrit sous chaque
+#   produit.
+# - **À garder en tête** : l'œil sous-estime les écarts de surface, d'où le rapport écrit en clair. Un an sépare les
+#   deux enquêtes, et le tabac de BDMC inclut le tabac roulé et le cigare. La marge d'erreur atteint 7 points à
+#   La Réunion et en Guyane (environ 200 élèves chacune), environ 2 points en province Sud et en métropole. L'alcool,
+#   au même niveau dans les deux territoires, n'est pas représenté.
 
 # %% [hide-input]
 sub = q("""
@@ -138,8 +142,8 @@ INTO NAME indicateur VALUE n, k
 ORDER BY edition, indicateur
 """)
 sub["p"] = sub.k / sub.n
-LIB = {"tabac": "Tabac, 30 jours", "alcool": "Alcool, 30 jours", "cannabis": "Cannabis, 30 jours",
-       "vapotage": "Cigarette électronique, déjà essayée"}
+LIB = {"tabac": "Tabac, 30 jours", "cannabis": "Cannabis, 30 jours",
+       "vapotage": "Cigarette électronique,<br>déjà essayée"}  # l'alcool, au même niveau, reste dans le texte
 ps = sub[sub.edition == 2022].assign(territoire="Province Sud 2022")[["territoire", "indicateur", "n", "p"]]
 # Tableau 3 de la note OFDT sur les élèves de 3e en 2021 (valeurs imprimées).
 ofdt = pd.DataFrame({"territoire": ["Métropole 2021", "La Réunion 2021", "Guyane 2021"], "n": [1972, 214, 190],
@@ -148,30 +152,66 @@ ofdt = pd.DataFrame({"territoire": ["Métropole 2021", "La Réunion 2021", "Guya
 ofdt = ofdt.melt(["territoire", "n"], var_name="indicateur", value_name="v").assign(p=lambda d: d.v / 100).drop(columns="v")
 a1 = pd.concat([ps, ofdt], ignore_index=True)
 a1["bas"], a1["haut"] = wilson(a1.p * a1.n, a1.n)
-TERR = {"Province Sud 2022": (EDITION[2022], "circle"), "Métropole 2021": (INK2, "diamond"),
-        "La Réunion 2021": (MUTED, "square"), "Guyane 2021": ("#a8a69d", "triangle-up")}
+a1["marge"] = (a1.haut - a1.bas) / 2
+# Bulles imbriquées : l'aire de chaque bulle est proportionnelle à la part d'élèves (rayon = racine de la part),
+# avec la même échelle pour les trois produits ; le cercle en pointillés vaut 100 %.
+BULLE = {"Province Sud 2022": EDITION[2022], "Métropole 2021": INK2, "La Réunion 2021": "#9a988f", "Guyane 2021": "#cfcdc5"}
+ORANGE_TEXTE = "#c4501f"
+R100, PAS = 10.0, 37.0
 fig = go.Figure()
-for (terr, (c, sym)), dy in zip(TERR.items(), (-0.24, -0.08, 0.08, 0.24)):
-    d = a1[a1.territoire == terr].set_index("indicateur").loc[list(LIB)]
-    fig.add_scatter(x=d.p, y=[i + dy for i in range(len(LIB))], mode="markers", name=terr,
-                    marker=dict(size=12, color=c, symbol=sym, line=dict(color=SURFACE, width=2)),
-                    error_x=dict(type="data", array=d.haut - d.p, arrayminus=d.p - d.bas, color=c, thickness=1.25, width=0),
-                    customdata=np.stack([list(LIB.values()), d.n], axis=-1),
-                    hovertemplate=terr + ", %{customdata[0]} : %{x:.1%} (%{customdata[1]} élèves)<extra></extra>")
-fig.update_xaxes(title="part des élèves de 3ᵉ", tickformat=".0%", rangemode="tozero")
-fig.update_yaxes(autorange="reversed", tickmode="array", tickvals=list(range(len(LIB))), ticktext=list(LIB.values()),
-                 showgrid=False)
-fig.update_layout(height=440, margin=dict(t=80), legend=dict(y=1.03))
+for i, (ind, lib) in enumerate(LIB.items()):
+    cx = R100 + i * PAS
+    d = a1[a1.indicateur == ind].set_index("territoire")
+    fig.add_shape(type="circle", x0=cx - R100, x1=cx + R100, y0=0, y1=2 * R100, fillcolor="white",
+                  line=dict(color="#a8a69d", width=1, dash="dot"))
+    fig.add_annotation(x=cx, y=2 * R100 - 1.2, yanchor="top", showarrow=False, text="100 % des élèves de 3ᵉ",
+                       font=dict(size=11, color=MUTED))
+    ordre = d.p.sort_values(ascending=False).index
+    for t in ordre:  # la plus grande bulle d'abord, donc derrière
+        r = R100 * np.sqrt(d.p[t])
+        fig.add_shape(type="circle", x0=cx - r, x1=cx + r, y0=0, y1=2 * r, fillcolor=BULLE[t], line=dict(color="white", width=1.5))
+    # Étiquettes à droite, à la hauteur du sommet de chaque bulle, écartées si elles se chevauchent.
+    hauts = [2 * R100 * np.sqrt(d.p[t]) for t in ordre]
+    ys = hauts[:]
+    for j in range(1, len(ys)):
+        ys[j] = min(ys[j], ys[j - 1] - 2.3)
+    xe = cx + R100 + 0.6
+    for t, h, y in zip(ordre, hauts, ys):
+        nom = t.rsplit(" ", 1)[0]
+        fig.add_shape(type="line", x0=cx, x1=xe, y0=h, y1=h, line=dict(color=BULLE[t] if t != "Guyane 2021" else "#a8a69d", width=1))
+        if abs(y - h) > 0.01:
+            fig.add_shape(type="line", x0=xe, x1=xe + 0.4, y0=h, y1=y, line=dict(color=AXIS, width=1))
+        sud = t.startswith("Province")
+        fig.add_annotation(x=xe + 0.5, y=y, xanchor="left", showarrow=False,
+                           text=f"<b>{nom} {pct(d.p[t])}</b>" if sud else f"{nom} {pct(d.p[t])}",
+                           font=dict(size=12, color=ORANGE_TEXTE if sud else INK2))
+    # Survol : un point invisible au sommet de chaque bulle donne la valeur, la marge et l'effectif.
+    fig.add_scatter(x=[cx] * len(ordre), y=hauts, mode="markers", marker=dict(size=14, opacity=0), showlegend=False,
+                    customdata=np.stack([[t for t in ordre], [pct(d.p[t]) for t in ordre], [pct(d.marge[t]) for t in ordre],
+                                         [f"{int(d.n[t]):,}".replace(",", " ") for t in ordre]], axis=-1),
+                    hovertemplate="%{customdata[0]} : %{customdata[1]} (± %{customdata[2]}), %{customdata[3]} élèves<extra></extra>")
+    fig.add_annotation(x=cx - R100, y=2 * R100 + 1.2, xanchor="left", yanchor="bottom", showarrow=False, align="left",
+                       text=f"<b>{lib}</b>", font=dict(size=14, color=INK))
+    ratio = d.p["Province Sud 2022"] / d.p["Métropole 2021"]
+    fig.add_annotation(x=cx, y=-1.0, yanchor="top", showarrow=False, text=f"<b>{virgule(round(ratio, 1))} fois</b> la métropole",
+                       font=dict(size=14, color=ORANGE_TEXTE))
+fig.update_xaxes(visible=False, range=[-0.5, 2 * PAS + 2 * R100 + 17])
+fig.update_yaxes(visible=False, range=[-3.5, 2 * R100 + 6], scaleanchor="x", scaleratio=1)
+fig.update_layout(height=330, margin=dict(l=10, r=10, t=10, b=10), showlegend=False)
 fig.show()
 
 # %% [markdown]
-# *Figure 1. – Quatre consommations des élèves de 3ᵉ, province Sud et territoires publiés par l'OFDT.*
+# *Figure 1. – Tabac, cannabis et cigarette électronique chez les élèves de 3ᵉ, province Sud et territoires publiés
+# par l'OFDT.*
 #
 # *Sources : ASS-NC, enquête BDMC 2022 (n = 2 481), [data.gouv.nc](https://data.gouv.nc/explore/dataset/bdmc22/),
-# Licence Ouverte v2.0 ; OFDT, [EnCLASS 2021, note sur les élèves de 3ᵉ](https://en.ofdt.fr/sites/ofdt/files/2023-08/field_media_document-3360-doc_num--explnum_id-32926-.pdf) (n = 1 972, 214, 190). Traits :
-# intervalle de confiance à 95 % (Wilson), sans doute trop étroit pour les échantillons en grappes de l'OFDT.*
+# Licence Ouverte v2.0 ; OFDT, [EnCLASS 2021, note sur les élèves de 3ᵉ](https://en.ofdt.fr/sites/ofdt/files/2023-08/field_media_document-3360-doc_num--explnum_id-32926-.pdf) (n = 1 972, 214, 190). Aire des
+# bulles proportionnelle à la part d'élèves ; cercle en pointillés = 100 %. Marge d'erreur à 95 % (Wilson) : jusqu'à
+# 7 points à La Réunion et en Guyane, environ 2 points en province Sud et en métropole ; sans doute plus large pour les
+# échantillons en grappes de l'OFDT.*
 
 # %% [hide-input]
+display(a1.assign(p=lambda d: (100 * d.p).round(1), marge=lambda d: (100 * d.marge).round(1))[["territoire", "indicateur", "n", "p", "marge"]])
 sub.assign(p=lambda d: (100 * d.p).round(1))
 
 # %% [markdown]
