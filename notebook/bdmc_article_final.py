@@ -161,8 +161,7 @@ for (terr, (c, sym)), dy in zip(TERR.items(), (-0.24, -0.08, 0.08, 0.24)):
 fig.update_xaxes(title="part des élèves de 3ᵉ", tickformat=".0%", rangemode="tozero")
 fig.update_yaxes(autorange="reversed", tickmode="array", tickvals=list(range(len(LIB))), ticktext=list(LIB.values()),
                  showgrid=False)
-fig.update_layout(title="Face à la métropole, la province Sud se détache, sauf sur l'alcool", height=480,
-                  margin=dict(t=130), legend=dict(y=1.03))
+fig.update_layout(height=440, margin=dict(t=80), legend=dict(y=1.03))
 fig.show()
 
 # %% [markdown]
@@ -246,7 +245,7 @@ for _, r in fin.iterrows():
                        font=dict(size=11, color=EDITION[2025] if nc else INK2))
 fig.update_xaxes(tickvals=list(range(2010, 2025, 2)), range=[2009.5, 2028.5], showgrid=False)
 fig.update_yaxes(title="litres d'alcool pur par habitant de 15 ans ou plus", rangemode="tozero")
-fig.update_layout(title="Selon l'OMS, les adultes calédoniens boivent moins d'alcool que ceux de France", height=450)
+fig.update_layout(height=400, margin=dict(t=30))
 fig.show()
 
 # %% [markdown]
@@ -320,7 +319,7 @@ for r, qq in enumerate(TITRES, 1):
                     textfont=dict(size=11, color=INK if i < 2 else "white"),
                     hovertemplate=cl + " : %{x:.1%}<extra></extra>", row=r, col=1)
 fig.update_layout(barmode="stack", height=520, legend=dict(orientation="h", y=-0.08, yanchor="top", x=0, xanchor="left", traceorder="grouped"),
-                  title="Près d'un quart des élèves déclarent 6 heures ou plus un jour de cours", margin=dict(b=90))
+                  margin=dict(t=50, b=90))
 fig.update_xaxes(tickformat=".0%", range=[0, 1], showgrid=False)
 fig.update_annotations(font=dict(size=13, color=INK), x=0, xanchor="left")
 fig.show()
@@ -406,8 +405,7 @@ for r, p in enumerate(PANNEAUX, 1):
 fig.update_xaxes(range=[0, 0.2], tickformat=".0%", row=3, col=1, title="part des jeunes interrogés")
 fig.update_xaxes(range=[0, 0.2], tickformat=".0%")
 fig.update_annotations(font=dict(size=13, color=INK), x=0, xanchor="left")
-fig.update_layout(title="Usage problématique des réseaux sociaux : proche de la moyenne des pays HBSC",
-                  height=620)
+fig.update_layout(height=580, margin=dict(t=70))
 fig.show()
 
 # %% [markdown]
@@ -502,7 +500,7 @@ fig.update_xaxes(title="types de violences subies en 12 mois")
 fig.update_yaxes(range=[20, 32], col=1)
 fig.update_yaxes(tickformat=".0%", rangemode="tozero", col=2)
 fig.update_annotations(font=dict(size=13, color=INK))
-fig.update_layout(title="Le bien-être est plus bas quand les violences se cumulent", height=470)
+fig.update_layout(height=430, margin=dict(t=70))
 fig.show()
 
 # %% [markdown]
@@ -588,8 +586,7 @@ for i, zone in enumerate(TZ.values()):
 fig.update_xaxes(side="top", tickangle=-40, showgrid=False, tickfont=dict(color=INK2))
 fig.update_yaxes(autorange="reversed", showgrid=False, ticktext=[f"<b>{z}</b>" if z == "Nouvelle-Calédonie" else z
                  for z in TZ.values()], tickvals=list(TZ.values()))
-fig.update_layout(title="Santé, éducation, violences : la Nouvelle-Calédonie presque absente de la base ODD",
-                  height=600, margin=dict(t=190))
+fig.update_layout(height=560, margin=dict(t=150))
 fig.show()
 
 # %% [markdown]

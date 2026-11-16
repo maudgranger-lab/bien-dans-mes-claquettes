@@ -6,7 +6,7 @@ Toutes les versions du projet, de la plus récente à la plus ancienne. Règles 
 
 L'article final situe les consommations, les écrans, le bien-être et les violences des élèves de 3ᵉ en France, dans le Pacifique et dans les ODD de l'ONU, en deux versions aux mêmes chiffres (Kaggle et PDF). Le dataset Kaggle ajoute les fichiers de comparaison lus par l'article. Aucun chiffre de `harmonise` ne change par rapport à la v0.4.0.
 
-Versions Kaggle correspondantes (privées) : dataset `maudgranger/bien-dans-mes-claquettes` **version 3** (numéro déduit), article `maudgranger/bdmc-sante-consommations-et-ecrans` **version 3**.
+Versions Kaggle correspondantes (privées) : dataset `maudgranger/bien-dans-mes-claquettes` **version 3** (numéro déduit), article `maudgranger/bdmc-sante-consommations-et-ecrans` **version 4**.
 
 ### Ajouté
 
@@ -18,7 +18,7 @@ Versions Kaggle correspondantes (privées) : dataset `maudgranger/bien-dans-mes-
 
 ### Corrigé
 
-- Article Kaggle : figures numérotées et légendées comme dans le PDF, source sous chaque graphique, section « Sources » avec les liens, sous-titres 1.1 à 4.2 comme dans le PDF (#7).
+- Article Kaggle : figures numérotées et légendées comme dans le PDF, source sous chaque graphique, section « Sources » avec les liens, sous-titres 1.1 à 4.2 comme dans le PDF, titres retirés des graphiques Plotly (#7).
 - Égalité des 56 observations de la Nouvelle-Calédonie et de Wallis-et-Futuna pour l'objectif 4 : coïncidence, les séries diffèrent (vérifié dans l'API ONU).
 
 ## [0.4.0] – 2026-11-02 – Article d'étude et rattachement aux ODD
