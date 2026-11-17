@@ -6,7 +6,7 @@ Toutes les versions du projet, de la plus récente à la plus ancienne. Règles 
 
 Refonte visuelle de l'article final, en cours. Aucun chiffre ne change.
 
-Versions Kaggle correspondantes (privées) : article `maudgranger/bdmc-sante-consommations-et-ecrans` **version 5**.
+Versions Kaggle correspondantes (privées) : article `maudgranger/bdmc-sante-consommations-et-ecrans` **version 5** (bulles imbriquées), **version 6** (page de titre, triangle, références numérotées).
 
 ### Ajouté
 
