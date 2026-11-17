@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" width="1600" height="800">
   <!-- Visuel de couverture BDMC : page de titre du rapport PDF et bandeau de titre de l'article Kaggle.
        Claquettes orange (2022) et bleue (2025) sur le sable, lagon en haut, bulles imbriquées de la figure 1.
+       Repères calédoniens : îlot et phare Amédée à l'horizon, carte de la Nouvelle-Calédonie sur la claquette bleue.
        Le côté gauche reste clair : le titre de l'article Kaggle s'y superpose. -->
   <defs>
     <linearGradient id="sable" x1="0" y1="0" x2="0" y2="1">
@@ -27,6 +28,38 @@
     <path d="M 520 140 q 30 -14 60 0 t 60 0"/>
     <path d="M 980 70 q 30 -14 60 0 t 60 0"/>
     <path d="M 1340 120 q 30 -14 60 0 t 60 0"/>
+  </g>
+
+  <!-- Îlot Amédée et son phare à l'horizon du lagon (Nouvelle-Calédonie) -->
+  <g transform="translate(470 0)">
+    <ellipse cx="0" cy="172" rx="120" ry="16" fill="#efe5d1"/>
+    <ellipse cx="0" cy="168" rx="96" ry="9" fill="#f7f1e4"/>
+    <!-- cocotiers -->
+    <g fill="none" stroke="#52514e" stroke-width="5" stroke-linecap="round">
+      <path d="M -62 166 C -64 140 -60 118 -50 100"/>
+      <path d="M 66 166 C 68 146 74 128 84 114"/>
+    </g>
+    <g fill="#1baf7a">
+      <path d="M -50 100 C -70 88 -88 92 -98 104 C -80 96 -66 98 -50 102 Z"/>
+      <path d="M -50 100 C -40 82 -22 80 -10 86 C -26 86 -38 92 -50 102 Z"/>
+      <path d="M -50 100 C -62 80 -60 66 -52 58 C -54 74 -50 88 -48 100 Z"/>
+      <path d="M -50 100 C -30 98 -18 108 -14 118 C -26 108 -38 104 -50 102 Z"/>
+      <path d="M 84 114 C 70 100 52 102 44 112 C 60 106 72 108 84 116 Z"/>
+      <path d="M 84 114 C 94 98 110 96 122 102 C 106 102 94 108 84 116 Z"/>
+      <path d="M 84 114 C 80 96 86 84 96 78 C 90 92 88 104 86 114 Z"/>
+    </g>
+    <!-- maison du gardien -->
+    <rect x="22" y="146" width="34" height="20" fill="#fcfcfb" stroke="#c3c2b7" stroke-width="1.5"/>
+    <path d="M 18 147 L 39 134 L 60 147 Z" fill="#c4501f"/>
+    <!-- tour métallique blanche du phare -->
+    <path d="M -14 166 L 14 166 L 8 52 L -8 52 Z" fill="#fcfcfb" stroke="#c3c2b7" stroke-width="1.5"/>
+    <g stroke="#e1e0d9" stroke-width="1.5"><path d="M -12 136 H 12"/><path d="M -10 106 H 10"/><path d="M -9 78 H 9"/></g>
+    <rect x="-14" y="46" width="28" height="6" fill="#52514e"/>
+    <rect x="-8" y="30" width="16" height="16" fill="#f6d36b" stroke="#52514e" stroke-width="2"/>
+    <path d="M -10 30 Q 0 16 10 30 Z" fill="#52514e"/>
+    <path d="M 0 16 V 10" stroke="#52514e" stroke-width="2"/>
+    <!-- faisceau lumineux -->
+    <path d="M 8 38 L 120 22 L 120 54 Z" fill="#fcfcfb" opacity="0.35"/>
   </g>
 
   <!-- Bulles imbriquées (motif de la figure 1), discrètes -->
@@ -65,6 +98,17 @@
     <use href="#semelle" transform="translate(0 7)" fill="#104281"/>
     <use href="#semelle" fill="#2a78d6"/>
     <use href="#semelle" transform="scale(0.86)" fill="#5d9be3"/>
+    <!-- carte simplifiée de la Nouvelle-Calédonie (Grande Terre, île des Pins, îles Loyauté) ;
+         scale(-1 1) annule le miroir de la claquette pour garder la vraie orientation (nord-ouest en haut à gauche) -->
+    <g transform="scale(-1 1) translate(-6 82) rotate(-32) scale(0.5)" fill="#fcfcfb" opacity="0.92">
+      <path d="M -6 -160 C 6 -156 14 -140 20 -118 C 28 -88 32 -54 36 -20 C 40 14 44 50 46 84 C 48 110 50 130 46 142
+               C 42 150 30 150 22 140 C 12 126 4 100 -2 72 C -10 36 -16 0 -22 -36 C -28 -72 -30 -108 -26 -134
+               C -22 -152 -14 -162 -6 -160 Z"/>
+      <ellipse cx="44" cy="168" rx="11" ry="9"/>
+      <ellipse cx="78" cy="-34" rx="7" ry="15" transform="rotate(-20 78 -34)"/>
+      <ellipse cx="94" cy="20" rx="15" ry="12"/>
+      <ellipse cx="100" cy="84" rx="13" ry="11"/>
+    </g>
     <use href="#bride" transform="translate(-4 8)" fill="none" stroke="#000000" stroke-opacity="0.12" stroke-width="22" stroke-linecap="round"/>
     <use href="#bride" fill="none" stroke="#eb6834" stroke-width="20" stroke-linecap="round"/>
     <circle cx="-8" cy="-126" r="11" fill="#eb6834"/>

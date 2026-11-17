@@ -4,7 +4,7 @@ Toutes les versions du projet, de la plus récente à la plus ancienne. Règles 
 
 ## [Non publié]
 
-Refonte visuelle de l'article final, en cours. Aucun chiffre ne change.
+Refonte visuelle de l'article final, rapport d'exercice et premiers fichiers d'interopérabilité. Aucun chiffre de `harmonise` ne change.
 
 Versions Kaggle correspondantes (privées) : article `maudgranger/bdmc-sante-consommations-et-ecrans` **version 5** (bulles imbriquées), **version 6** (page de titre, triangle, références numérotées).
 
@@ -12,6 +12,11 @@ Versions Kaggle correspondantes (privées) : article `maudgranger/bdmc-sante-con
 
 - Page de titre du rapport PDF avec un visuel (`rapport/couverture.svg` : claquettes orange 2022 et bleue 2025, lagon, bulles de la figure 1) ; le même visuel sert de bandeau de titre à l'article Kaggle. Gabarit `rapport/typst-show.typ` ; `py_to_ipynb.py` accepte `@@inclure:<chemin>@@` pour embarquer le visuel dans le notebook.
 - Section 4 : paragraphe sur les baromètres de la donnée ouverte (Global Data Barometer 2022, Open Data Barometer 2016), qui ne couvrent aucun territoire insulaire du Pacifique.
+- Rapport d'exercice `rapport/bdmc_exercice.qmd` (« Des données ouvertes, mais parcellaires ») : démarche humain et IA, six cercles de comparaison (2 comparaisons solides sur 17 explorées, avec test de sensibilité), travaux existants (Sénat, Chambre territoriale des comptes, CESE, CESAP, Communauté du Pacifique), lecture par le cadre européen d'interopérabilité, architecture cible, sept recommandations, trois relectures par des IA en annexe, références cliquables. Page de garde avec résumé et icônes ODD (Wikimedia Commons, domaine public).
+- `scripts/catalogue_bdmc.py` : dictionnaire des variables au format DDI-Codebook 2.5 et fiche de catalogue DCAT (JSON-LD), générés depuis `bdmc.duckdb` dans `catalogue/` ; effectifs inférieurs à 10 affichés « < 10 ».
+- `scripts/marges_exercice.py` : intervalles de confiance (Wilson) des chiffres BDMC cités dans le rapport d'exercice et des rapports à la métropole (Katz).
+- Carrousel de 4 images carrées pour les réseaux sociaux et l'équipe pédagogique (`rapport/carrousel.R`, `rapport/carrousel.typ`, images dans `rapport/carrousel/`).
+- Visuel de couverture : îlot et phare Amédée, carte de la Nouvelle-Calédonie sur la claquette bleue. Gabarit Typst : en-têtes de tableau en gras, liens colorés, page de garde avec résumé quand le document en a un.
 
 ### Modifié
 

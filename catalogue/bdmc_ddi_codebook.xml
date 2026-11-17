@@ -1,0 +1,1662 @@
+<?xml version='1.0' encoding='utf-8'?>
+<codeBook xmlns="ddi:codebook:2_5" version="2.5" ID="bdmc-harmonise" xml:lang="fr">
+  <docDscr>
+    <citation>
+      <titlStmt>
+        <titl>Dictionnaire des variables : Bien dans mes Claquettes 2022-2025 : indicateurs harmonisés (table harmonise)</titl>
+      </titlStmt>
+      <prodStmt>
+        <prodDate date="2026-11-16">2026-11-16</prodDate>
+      </prodStmt>
+      <verStmt>
+        <version>0.5.0</version>
+      </verStmt>
+    </citation>
+  </docDscr>
+  <stdyDscr>
+    <citation>
+      <titlStmt>
+        <titl>Bien dans mes Claquettes 2022-2025 : indicateurs harmonisés (table harmonise)</titl>
+      </titlStmt>
+      <rspStmt>
+        <AuthEnty>Agence Sanitaire et Sociale de la Nouvelle-Calédonie, pour la province Sud</AuthEnty>
+      </rspStmt>
+      <distStmt>
+        <distrbtr URI="https://data.gouv.nc">data.gouv.nc</distrbtr>
+      </distStmt>
+      <holdings URI="https://data.gouv.nc/explore/dataset/bdmc22/">Enquête 2022</holdings>
+      <holdings URI="https://data.gouv.nc/explore/dataset/bdmc25/">Enquête 2025</holdings>
+    </citation>
+    <stdyInfo>
+      <sumDscr>
+        <collDate date="2022" event="single">2022</collDate>
+        <collDate date="2025" event="single">2025</collDate>
+        <nation abbr="NC">Nouvelle-Calédonie</nation>
+        <geogCover>Province Sud</geogCover>
+        <anlyUnit>Élève de 3e</anlyUnit>
+        <universe>Élèves de 3e des collèges de la province Sud invités à répondre (taux de participation non publié).</universe>
+        <dataKind>Enquête par questionnaire auto-administré, réponses déclarées</dataKind>
+      </sumDscr>
+    </stdyInfo>
+    <dataAccs>
+      <useStmt>
+        <conditions>Licence Ouverte v2.0 (source : ASS-NC, data.gouv.nc)</conditions>
+      </useStmt>
+    </dataAccs>
+  </stdyDscr>
+  <fileDscr ID="F1">
+    <fileTxt>
+      <fileName>harmonise</fileName>
+      <dimensns>
+        <caseQnty>4892</caseQnty>
+        <varQnty>52</varQnty>
+      </dimensns>
+      <fileType>Table DuckDB (bdmc.duckdb), export Parquet (harmonise.parquet)</fileType>
+    </fileTxt>
+  </fileDscr>
+  <dataDscr>
+    <varGrp ID="G_Identification" var="V_edition V_id_eleve V_commune_college">
+      <labl>Identification</labl>
+    </varGrp>
+    <varGrp ID="G_Profil" var="V_genre V_age V_zone_college V_type_college V_lieu_vie V_autre_langue_maison">
+      <labl>Profil</labl>
+    </varGrp>
+    <varGrp ID="G_Famille" var="V_vit_avec V_aisance_financiere V_parents_payent_activites V_seul_toute_la_soiree_7j V_sorti_apres_19h_7j V_rentre_apres_22h_7j V_veut_plus_de_temps_parents">
+      <labl>Famille</labl>
+    </varGrp>
+    <varGrp ID="G_Collège" var="V_regime V_perception_eleve V_absences_30j">
+      <labl>Collège</labl>
+    </varGrp>
+    <varGrp ID="G_Loisirs" var="V_participe_activites_quartier V_pratique_loisirs V_transport_paye_aiderait">
+      <labl>Loisirs</labl>
+    </varGrp>
+    <varGrp ID="G_Consommations" var="V_tabac_30j V_alcool_30j V_cannabis_30j V_vapotage_vie V_famille_tabac V_famille_vapotage V_famille_alcool V_famille_cannabis">
+      <labl>Consommations</labl>
+    </varGrp>
+    <varGrp ID="G_Violences" var="V_peur_violence_en_ligne V_victime_verbale V_victime_verbale_en_ligne V_victime_physique V_victime_sexuelle V_temoin_violence V_auteur_fait_du_mal V_auteur_rapport_force V_groupe_harcelement V_groupe_violence_physique V_partage_contenu_degradant">
+      <labl>Violences</labl>
+    </varGrp>
+    <varGrp ID="G_Délinquance" var="V_vol V_agression_pour_voler V_effraction V_vandalisme">
+      <labl>Délinquance</labl>
+    </varGrp>
+    <varGrp ID="G_Écrans" var="V_controle_parental V_internet_reseaux_sociaux V_internet_streaming V_internet_musique V_internet_jeux_video">
+      <labl>Écrans</labl>
+    </varGrp>
+    <varGrp ID="G_Rythmes" var="V_heure_reveil V_heure_coucher">
+      <labl>Rythmes</labl>
+    </varGrp>
+    <var ID="V_edition" name="edition" files="F1" intrvl="discrete">
+      <labl>Édition de l'enquête</labl>
+      <txt>Variable hors de la table comparabilite.</txt>
+      <catgry>
+        <catValu>2022</catValu>
+        <labl>2022</labl>
+        <catStat type="other" otherType="effectif 2022">2481</catStat>
+        <catStat type="other" otherType="effectif 2025">0</catStat>
+      </catgry>
+      <catgry>
+        <catValu>2025</catValu>
+        <labl>2025</labl>
+        <catStat type="other" otherType="effectif 2022">0</catStat>
+        <catStat type="other" otherType="effectif 2025">2411</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = aucune ; 2025 = aucune. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="numeric" schema="other" otherCategory="INTEGER" />
+    </var>
+    <var ID="V_id_eleve" name="id_eleve" files="F1" intrvl="discrete">
+      <labl>Identifiant anonyme de l'élève (édition-numéro)</labl>
+      <qstn>
+        <qstnLit>Identifiant</qstnLit>
+      </qstn>
+      <txt>Variable hors de la table comparabilite.</txt>
+      <codInstr>Colonnes sources : 2022 = N_participant ; 2025 = IDENTIFIANT. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="character" schema="other" otherCategory="VARCHAR" />
+    </var>
+    <var ID="V_genre" name="genre" files="F1" intrvl="discrete">
+      <labl>Genre</labl>
+      <qstn>
+        <qstnLit>CS1. Tu es ?</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : identique. Code « Autre » : 2 dans les données 2022 (3 dans le questionnaire).</txt>
+      <catgry>
+        <catValu>Autre</catValu>
+        <labl>Autre</labl>
+        <catStat type="other" otherType="effectif 2022">22</catStat>
+        <catStat type="other" otherType="effectif 2025">13</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Fille</catValu>
+        <labl>Fille</labl>
+        <catStat type="other" otherType="effectif 2022">1244</catStat>
+        <catStat type="other" otherType="effectif 2025">1194</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Garçon</catValu>
+        <labl>Garçon</labl>
+        <catStat type="other" otherType="effectif 2022">1215</catStat>
+        <catStat type="other" otherType="effectif 2025">1204</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = cs1_genre ; 2025 = CS1. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="character" schema="other" otherCategory="VARCHAR" />
+    </var>
+    <var ID="V_age" name="age" files="F1" intrvl="discrete">
+      <labl>Âge</labl>
+      <qstn>
+        <qstnLit>CS2. Quel âge as-tu ?</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : recodé. « 12 ans ou moins » (2025) fusionné avec 13 ans ; 2022 : code 178 = plus de 17 ans.</txt>
+      <catgry>
+        <catValu>13 ans ou moins</catValu>
+        <labl>13 ans ou moins</labl>
+        <catStat type="other" otherType="effectif 2022">62</catStat>
+        <catStat type="other" otherType="effectif 2025">190</catStat>
+      </catgry>
+      <catgry>
+        <catValu>14 ans</catValu>
+        <labl>14 ans</labl>
+        <catStat type="other" otherType="effectif 2022">1613</catStat>
+        <catStat type="other" otherType="effectif 2025">1701</catStat>
+      </catgry>
+      <catgry>
+        <catValu>15 ans</catValu>
+        <labl>15 ans</labl>
+        <catStat type="other" otherType="effectif 2022">722</catStat>
+        <catStat type="other" otherType="effectif 2025">481</catStat>
+      </catgry>
+      <catgry>
+        <catValu>16 ans</catValu>
+        <labl>16 ans</labl>
+        <catStat type="other" otherType="effectif 2022">68</catStat>
+        <catStat type="other" otherType="effectif 2025">35</catStat>
+      </catgry>
+      <catgry>
+        <catValu>17 ans ou plus</catValu>
+        <labl>17 ans ou plus</labl>
+        <catStat type="other" otherType="effectif 2022">16</catStat>
+        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = cs2_age ; 2025 = CS2. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="character" schema="other" otherCategory="VARCHAR" />
+    </var>
+    <var ID="V_zone_college" name="zone_college" files="F1" intrvl="discrete">
+      <labl>Zone du collège</labl>
+      <qstn>
+        <qstnLit>Commune du collège</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : recodé. 2022 : 9 communes regroupées dans les 5 zones publiées en 2025.</txt>
+      <catgry>
+        <catValu>Bourail / La Foa / Thio</catValu>
+        <labl>Bourail / La Foa / Thio</labl>
+        <catStat type="other" otherType="effectif 2022">237</catStat>
+        <catStat type="other" otherType="effectif 2025">213</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Dumbéa</catValu>
+        <labl>Dumbéa</labl>
+        <catStat type="other" otherType="effectif 2022">511</catStat>
+        <catStat type="other" otherType="effectif 2025">516</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Mont-Dore / Yaté / Île des Pins</catValu>
+        <labl>Mont-Dore / Yaté / Île des Pins</labl>
+        <catStat type="other" otherType="effectif 2022">303</catStat>
+        <catStat type="other" otherType="effectif 2025">322</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Nouméa</catValu>
+        <labl>Nouméa</labl>
+        <catStat type="other" otherType="effectif 2022">1134</catStat>
+        <catStat type="other" otherType="effectif 2025">1076</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Paita</catValu>
+        <labl>Paita</labl>
+        <catStat type="other" otherType="effectif 2022">296</catStat>
+        <catStat type="other" otherType="effectif 2025">284</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = CS4_Commune ; 2025 = COMMUNE_COLLEGE. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="character" schema="other" otherCategory="VARCHAR" />
+    </var>
+    <var ID="V_commune_college" name="commune_college" files="F1" intrvl="discrete">
+      <labl>commune_college</labl>
+      <txt>Variable hors de la table comparabilite.</txt>
+      <catgry>
+        <catValu>Bourail</catValu>
+        <labl>Bourail</labl>
+        <catStat type="other" otherType="effectif 2022">90</catStat>
+        <catStat type="other" otherType="effectif 2025">0</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Dumbéa</catValu>
+        <labl>Dumbéa</labl>
+        <catStat type="other" otherType="effectif 2022">511</catStat>
+        <catStat type="other" otherType="effectif 2025">0</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Ile des Pins</catValu>
+        <labl>Ile des Pins</labl>
+        <catStat type="other" otherType="effectif 2022">27</catStat>
+        <catStat type="other" otherType="effectif 2025">0</catStat>
+      </catgry>
+      <catgry>
+        <catValu>La Foa</catValu>
+        <labl>La Foa</labl>
+        <catStat type="other" otherType="effectif 2022">120</catStat>
+        <catStat type="other" otherType="effectif 2025">0</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Mont-Dore</catValu>
+        <labl>Mont-Dore</labl>
+        <catStat type="other" otherType="effectif 2022">247</catStat>
+        <catStat type="other" otherType="effectif 2025">0</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Nouméa</catValu>
+        <labl>Nouméa</labl>
+        <catStat type="other" otherType="effectif 2022">1134</catStat>
+        <catStat type="other" otherType="effectif 2025">0</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Paita</catValu>
+        <labl>Paita</labl>
+        <catStat type="other" otherType="effectif 2022">296</catStat>
+        <catStat type="other" otherType="effectif 2025">0</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Thio</catValu>
+        <labl>Thio</labl>
+        <catStat type="other" otherType="effectif 2022">27</catStat>
+        <catStat type="other" otherType="effectif 2025">0</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Yaté</catValu>
+        <labl>Yaté</labl>
+        <catStat type="other" otherType="effectif 2022">29</catStat>
+        <catStat type="other" otherType="effectif 2025">0</catStat>
+      </catgry>
+      <catgry missing="Y">
+        <catValu />
+        <labl>Non-réponse ou question non posée</labl>
+        <catStat type="other" otherType="effectif 2022">0</catStat>
+        <catStat type="other" otherType="effectif 2025">2411</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = CS4_Commune ; 2025 = aucune. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="character" schema="other" otherCategory="VARCHAR" />
+    </var>
+    <var ID="V_type_college" name="type_college" files="F1" intrvl="discrete">
+      <labl>Collège public / privé</labl>
+      <qstn>
+        <qstnLit>Type de collège (public/privé)</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : 2025 seulement. Absent du fichier 2022.</txt>
+      <catgry>
+        <catValu>Privé</catValu>
+        <labl>Privé</labl>
+        <catStat type="other" otherType="effectif 2022">0</catStat>
+        <catStat type="other" otherType="effectif 2025">467</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Public</catValu>
+        <labl>Public</labl>
+        <catStat type="other" otherType="effectif 2022">0</catStat>
+        <catStat type="other" otherType="effectif 2025">1944</catStat>
+      </catgry>
+      <catgry missing="Y">
+        <catValu />
+        <labl>Non-réponse ou question non posée</labl>
+        <catStat type="other" otherType="effectif 2022">2481</catStat>
+        <catStat type="other" otherType="effectif 2025">0</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = aucune ; 2025 = TYPE_COLLEGE. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="character" schema="other" otherCategory="VARCHAR" />
+    </var>
+    <var ID="V_vit_avec" name="vit_avec" files="F1" intrvl="discrete">
+      <labl>Adultes avec qui l'élève vit</labl>
+      <qstn>
+        <qstnLit>VF1. Avec quel(s) adulte(s) vis-tu la plupart du temps ?</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : identique.</txt>
+      <catgry>
+        <catValu>Autre membre de la famille</catValu>
+        <labl>Autre membre de la famille</labl>
+        <catStat type="other" otherType="effectif 2022">313</catStat>
+        <catStat type="other" otherType="effectif 2025">285</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Avec ses 2 parents</catValu>
+        <labl>Avec ses 2 parents</labl>
+        <catStat type="other" otherType="effectif 2022">1514</catStat>
+        <catStat type="other" otherType="effectif 2025">1478</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Avec un seul parent</catValu>
+        <labl>Avec un seul parent</labl>
+        <catStat type="other" otherType="effectif 2022">432</catStat>
+        <catStat type="other" otherType="effectif 2025">385</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Foyer / famille d'accueil</catValu>
+        <labl>Foyer / famille d'accueil</labl>
+        <catStat type="other" otherType="effectif 2022">21</catStat>
+        <catStat type="other" otherType="effectif 2025">23</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Garde alternée</catValu>
+        <labl>Garde alternée</labl>
+        <catStat type="other" otherType="effectif 2022">201</catStat>
+        <catStat type="other" otherType="effectif 2025">240</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = VF1_Adulte_maison ; 2025 = VF1. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="character" schema="other" otherCategory="VARCHAR" />
+    </var>
+    <var ID="V_regime" name="regime" files="F1" intrvl="discrete">
+      <labl>Régime scolaire</labl>
+      <qstn>
+        <qstnLit>VF2. Régime scolaire</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : identique.</txt>
+      <catgry>
+        <catValu>Demi-pensionnaire</catValu>
+        <labl>Demi-pensionnaire</labl>
+        <catStat type="other" otherType="effectif 2022">2267</catStat>
+        <catStat type="other" otherType="effectif 2025">2188</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Externe</catValu>
+        <labl>Externe</labl>
+        <catStat type="other" otherType="effectif 2022">143</catStat>
+        <catStat type="other" otherType="effectif 2025">156</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Interne</catValu>
+        <labl>Interne</labl>
+        <catStat type="other" otherType="effectif 2022">71</catStat>
+        <catStat type="other" otherType="effectif 2025">67</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = VF2_pension ; 2025 = VF2. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="character" schema="other" otherCategory="VARCHAR" />
+    </var>
+    <var ID="V_lieu_vie" name="lieu_vie" files="F1" intrvl="discrete">
+      <labl>Lieu de vie</labl>
+      <qstn>
+        <qstnLit>VF3. Où vis-tu la plupart du temps ?</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : libellé modifié. 2022 : « En semaine, quand il y a cours, où vis-tu la plupart du temps ? » ; 2025 : « Où vis-tu la plupart du temps ? ». Un élève interne peut répondre différemment.</txt>
+      <catgry>
+        <catValu>En squat</catValu>
+        <labl>En squat</labl>
+        <catStat type="other" otherType="effectif 2022">54</catStat>
+        <catStat type="other" otherType="effectif 2025">58</catStat>
+      </catgry>
+      <catgry>
+        <catValu>En tribu</catValu>
+        <labl>En tribu</labl>
+        <catStat type="other" otherType="effectif 2022">165</catStat>
+        <catStat type="other" otherType="effectif 2025">265</catStat>
+      </catgry>
+      <catgry>
+        <catValu>En ville / au village</catValu>
+        <labl>En ville / au village</labl>
+        <catStat type="other" otherType="effectif 2022">2163</catStat>
+        <catStat type="other" otherType="effectif 2025">1976</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Propriété agricole / station</catValu>
+        <labl>Propriété agricole / station</labl>
+        <catStat type="other" otherType="effectif 2022">99</catStat>
+        <catStat type="other" otherType="effectif 2025">112</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = VF3_lieu_de_vie ; 2025 = VF3. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="character" schema="other" otherCategory="VARCHAR" />
+    </var>
+    <var ID="V_aisance_financiere" name="aisance_financiere" files="F1" intrvl="discrete">
+      <labl>Parents à l'aise financièrement</labl>
+      <qstn>
+        <qstnLit>VF4a. Concernant tes parents/tuteurs, tu dirais que : "Ils sont à l’aise financièrement, ils ont assez d’argent pour bien vivre"</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : identique.</txt>
+      <catgry>
+        <catValu>Je ne sais pas</catValu>
+        <labl>Je ne sais pas</labl>
+        <catStat type="other" otherType="effectif 2022">404</catStat>
+        <catStat type="other" otherType="effectif 2025">353</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Plutôt faux</catValu>
+        <labl>Plutôt faux</labl>
+        <catStat type="other" otherType="effectif 2022">142</catStat>
+        <catStat type="other" otherType="effectif 2025">159</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Plutôt vrai</catValu>
+        <labl>Plutôt vrai</labl>
+        <catStat type="other" otherType="effectif 2022">1935</catStat>
+        <catStat type="other" otherType="effectif 2025">1899</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = VF4_ aisancefinanciere ; 2025 = VF4a. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="character" schema="other" otherCategory="VARCHAR" />
+    </var>
+    <var ID="V_parents_payent_activites" name="parents_payent_activites" files="F1" intrvl="discrete">
+      <labl>Parents paient les activités</labl>
+      <qstn>
+        <qstnLit>VF4b. Concernant tes parents/tuteurs, tu dirais que : "Ils me payent les activités que je souhaite faire"</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : identique.</txt>
+      <catgry>
+        <catValu>Je ne sais pas</catValu>
+        <labl>Je ne sais pas</labl>
+        <catStat type="other" otherType="effectif 2022">330</catStat>
+        <catStat type="other" otherType="effectif 2025">270</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Plutôt faux</catValu>
+        <labl>Plutôt faux</labl>
+        <catStat type="other" otherType="effectif 2022">296</catStat>
+        <catStat type="other" otherType="effectif 2025">375</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Plutôt vrai</catValu>
+        <labl>Plutôt vrai</labl>
+        <catStat type="other" otherType="effectif 2022">1855</catStat>
+        <catStat type="other" otherType="effectif 2025">1766</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = VF4_payent_act ; 2025 = VF4b. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="character" schema="other" otherCategory="VARCHAR" />
+    </var>
+    <var ID="V_autre_langue_maison" name="autre_langue_maison" files="F1" intrvl="discrete">
+      <labl>Autre langue que le français à la maison</labl>
+      <qstn>
+        <qstnLit>VF6. Parles-tu une autre langue que le français à la maison ?</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : identique.</txt>
+      <catgry>
+        <catValu>false</catValu>
+        <labl>Non</labl>
+        <catStat type="other" otherType="effectif 2022">1501</catStat>
+        <catStat type="other" otherType="effectif 2025">1228</catStat>
+      </catgry>
+      <catgry>
+        <catValu>true</catValu>
+        <labl>Oui</labl>
+        <catStat type="other" otherType="effectif 2022">980</catStat>
+        <catStat type="other" otherType="effectif 2025">1183</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = VF7__Langue ; 2025 = VF6. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
+    </var>
+    <var ID="V_perception_eleve" name="perception_eleve" files="F1" intrvl="discrete">
+      <labl>Se considère comme un élève…</labl>
+      <qstn>
+        <qstnLit>VSC2. Tu considères que tu es un élève</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : identique.</txt>
+      <catgry>
+        <catValu>Bon</catValu>
+        <labl>Bon</labl>
+        <catStat type="other" otherType="effectif 2022">1042</catStat>
+        <catStat type="other" otherType="effectif 2025">950</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Je ne souhaite pas répondre</catValu>
+        <labl>Je ne souhaite pas répondre</labl>
+        <catStat type="other" otherType="effectif 2022">143</catStat>
+        <catStat type="other" otherType="effectif 2025">117</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Mauvais</catValu>
+        <labl>Mauvais</labl>
+        <catStat type="other" otherType="effectif 2022">77</catStat>
+        <catStat type="other" otherType="effectif 2025">107</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Moyen</catValu>
+        <labl>Moyen</labl>
+        <catStat type="other" otherType="effectif 2022">930</catStat>
+        <catStat type="other" otherType="effectif 2025">899</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Très bon</catValu>
+        <labl>Très bon</labl>
+        <catStat type="other" otherType="effectif 2022">270</catStat>
+        <catStat type="other" otherType="effectif 2025">299</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Très mauvais</catValu>
+        <labl>Très mauvais</labl>
+        <catStat type="other" otherType="effectif 2022">19</catStat>
+        <catStat type="other" otherType="effectif 2025">39</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = VSC1__Perception_perf_scolaire ; 2025 = VSC2. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="character" schema="other" otherCategory="VARCHAR" />
+    </var>
+    <var ID="V_absences_30j" name="absences_30j" files="F1" intrvl="discrete">
+      <labl>Absences sans permission (30 j)</labl>
+      <qstn>
+        <qstnLit>VSC5. Au cours des 30 derniers jours, combien de jours as-tu manqué le collège ou les cours sans permission (sans que tes parents ou tuteur ne soient au courant) ?</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : libellé modifié. Rupture de série probable. 2022 : « combien de demi-journées… sans permission » ; 2025 : « combien de jours… sans permission (sans que tes parents ou tuteur ne soient au courant) ». Modalités en demi-journées dans les deux éditions.</txt>
+      <catgry>
+        <catValu>0 demi-journée</catValu>
+        <labl>0 demi-journée</labl>
+        <catStat type="other" otherType="effectif 2022">1576</catStat>
+        <catStat type="other" otherType="effectif 2025">1879</catStat>
+      </catgry>
+      <catgry>
+        <catValu>1 à 4 demi-journées</catValu>
+        <labl>1 à 4 demi-journées</labl>
+        <catStat type="other" otherType="effectif 2022">612</catStat>
+        <catStat type="other" otherType="effectif 2025">392</catStat>
+      </catgry>
+      <catgry>
+        <catValu>10 demi-journées ou plus</catValu>
+        <labl>10 demi-journées ou plus</labl>
+        <catStat type="other" otherType="effectif 2022">119</catStat>
+        <catStat type="other" otherType="effectif 2025">76</catStat>
+      </catgry>
+      <catgry>
+        <catValu>5 à 9 demi-journées</catValu>
+        <labl>5 à 9 demi-journées</labl>
+        <catStat type="other" otherType="effectif 2022">174</catStat>
+        <catStat type="other" otherType="effectif 2025">64</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = VSC4__Abs_col ; 2025 = VSC5. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="character" schema="other" otherCategory="VARCHAR" />
+    </var>
+    <var ID="V_participe_activites_quartier" name="participe_activites_quartier" files="F1" intrvl="discrete">
+      <labl>Participe aux activités du quartier</labl>
+      <qstn>
+        <qstnLit>VS2. Participes-tu aux activités de ton quartier/tribu/village ?</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : libellé modifié. 2022 : « activités organisées dans ton quartier/tribu/village » ; 2025 : « activités de ton quartier/tribu/village ».</txt>
+      <catgry>
+        <catValu>false</catValu>
+        <labl>Non</labl>
+        <catStat type="other" otherType="effectif 2022">1418</catStat>
+        <catStat type="other" otherType="effectif 2025">1349</catStat>
+      </catgry>
+      <catgry>
+        <catValu>true</catValu>
+        <labl>Oui</labl>
+        <catStat type="other" otherType="effectif 2022">1063</catStat>
+        <catStat type="other" otherType="effectif 2025">1062</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = VS2__Participation_act_quartier ; 2025 = VS2. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
+    </var>
+    <var ID="V_pratique_loisirs" name="pratique_loisirs" files="F1" intrvl="discrete">
+      <labl>Activités sportives ou culturelles sur le temps libre</labl>
+      <qstn>
+        <qstnLit>VS5. Fais-tu des activités artistiques, culturelles, de loisirs ou de sport sur ton temps libre ?</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : identique. Même question ; en 2025, un « non » supprime les questions d'activités qui suivent.</txt>
+      <catgry>
+        <catValu>false</catValu>
+        <labl>Non</labl>
+        <catStat type="other" otherType="effectif 2022">774</catStat>
+        <catStat type="other" otherType="effectif 2025">767</catStat>
+      </catgry>
+      <catgry>
+        <catValu>true</catValu>
+        <labl>Oui</labl>
+        <catStat type="other" otherType="effectif 2022">1707</catStat>
+        <catStat type="other" otherType="effectif 2025">1644</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = VS5__Pratique_aa_ap ; 2025 = VS5. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
+    </var>
+    <var ID="V_transport_paye_aiderait" name="transport_paye_aiderait" files="F1" intrvl="discrete">
+      <labl>Un transport payé faciliterait les activités</labl>
+      <qstn>
+        <qstnLit>A2. Si le transport était payé, est-ce que cela serait plus facile pour toi de faire les activités ?</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : identique.</txt>
+      <catgry>
+        <catValu>Non, pas du tout</catValu>
+        <labl>Non, pas du tout</labl>
+        <catStat type="other" otherType="effectif 2022">987</catStat>
+        <catStat type="other" otherType="effectif 2025">863</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Non, ça ne va pas forcément plus me motiver</catValu>
+        <labl>Non, ça ne va pas forcément plus me motiver</labl>
+        <catStat type="other" otherType="effectif 2022">559</catStat>
+        <catStat type="other" otherType="effectif 2025">522</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Oui, carrément</catValu>
+        <labl>Oui, carrément</labl>
+        <catStat type="other" otherType="effectif 2022">266</catStat>
+        <catStat type="other" otherType="effectif 2025">264</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Oui, pourquoi pas</catValu>
+        <labl>Oui, pourquoi pas</labl>
+        <catStat type="other" otherType="effectif 2022">669</catStat>
+        <catStat type="other" otherType="effectif 2025">762</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = A3__Prix_transport ; 2025 = A2. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="character" schema="other" otherCategory="VARCHAR" />
+    </var>
+    <var ID="V_tabac_30j" name="tabac_30j" files="F1" intrvl="discrete">
+      <labl>Tabac au cours des 30 derniers jours</labl>
+      <qstn>
+        <qstnLit>TB1. Dans les 30 derniers jours, as-tu fumé du tabac ou une cigarette ?</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : identique.</txt>
+      <catgry>
+        <catValu>false</catValu>
+        <labl>Non</labl>
+        <catStat type="other" otherType="effectif 2022">1830</catStat>
+        <catStat type="other" otherType="effectif 2025">1899</catStat>
+      </catgry>
+      <catgry>
+        <catValu>true</catValu>
+        <labl>Oui</labl>
+        <catStat type="other" otherType="effectif 2022">651</catStat>
+        <catStat type="other" otherType="effectif 2025">507</catStat>
+      </catgry>
+      <catgry missing="Y">
+        <catValu />
+        <labl>Non-réponse ou question non posée</labl>
+        <catStat type="other" otherType="effectif 2022">0</catStat>
+        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = TB1_conso_recente ; 2025 = TB1. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
+      <notes>ODD, cible 3.a, indicateur 3.a.1 : lien thématique. Usage sur 30 jours en 3e ; l'indicateur vise les 15 ans ou plus, avec taux comparatifs par âge.</notes>
+    </var>
+    <var ID="V_alcool_30j" name="alcool_30j" files="F1" intrvl="discrete">
+      <labl>Alcool au cours des 30 derniers jours</labl>
+      <qstn>
+        <qstnLit>AO1. Dans les 30 derniers jours, as-tu bu de l'alcool ?</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : identique.</txt>
+      <catgry>
+        <catValu>false</catValu>
+        <labl>Non</labl>
+        <catStat type="other" otherType="effectif 2022">1686</catStat>
+        <catStat type="other" otherType="effectif 2025">1835</catStat>
+      </catgry>
+      <catgry>
+        <catValu>true</catValu>
+        <labl>Oui</labl>
+        <catStat type="other" otherType="effectif 2022">795</catStat>
+        <catStat type="other" otherType="effectif 2025">570</catStat>
+      </catgry>
+      <catgry missing="Y">
+        <catValu />
+        <labl>Non-réponse ou question non posée</labl>
+        <catStat type="other" otherType="effectif 2022">0</catStat>
+        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = AO1__Conso_recente ; 2025 = AO1. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
+      <notes>ODD, cible 3.5, indicateur 3.5.2 : lien contexte. Usage déclaré sur 30 jours ; l'indicateur mesure des litres d'alcool pur par habitant de 15 ans ou plus.</notes>
+    </var>
+    <var ID="V_cannabis_30j" name="cannabis_30j" files="F1" intrvl="discrete">
+      <labl>Cannabis au cours des 30 derniers jours</labl>
+      <qstn>
+        <qstnLit>CN1. Dans les 30 derniers jours, as-tu consommé (fumé, avalé) du cannabis ?</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : libellé modifié. Même question, synonymes différents. 2022 : pétard, joint, shit, herbe, marijuana ; 2025 : canon, pétard, joint, mille, herbe.</txt>
+      <catgry>
+        <catValu>false</catValu>
+        <labl>Non</labl>
+        <catStat type="other" otherType="effectif 2022">2124</catStat>
+        <catStat type="other" otherType="effectif 2025">2162</catStat>
+      </catgry>
+      <catgry>
+        <catValu>true</catValu>
+        <labl>Oui</labl>
+        <catStat type="other" otherType="effectif 2022">357</catStat>
+        <catStat type="other" otherType="effectif 2025">243</catStat>
+      </catgry>
+      <catgry missing="Y">
+        <catValu />
+        <labl>Non-réponse ou question non posée</labl>
+        <catStat type="other" otherType="effectif 2022">0</catStat>
+        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = CN1_Conso_recente ; 2025 = CN1. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
+      <notes>ODD, cible 3.5 : lien contexte. La cible porte sur la prévention et le traitement ; pas d'indicateur mondial de prévalence.</notes>
+    </var>
+    <var ID="V_vapotage_vie" name="vapotage_vie" files="F1" intrvl="discrete">
+      <labl>A déjà vapoté</labl>
+      <qstn>
+        <qstnLit>CE1. As-tu déjà vapoté (fumé) une cigarette électronique ?</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : libellé modifié. 2022 : « As-tu déjà fumé une cigarette électronique ? » ; 2025 : « As-tu déjà vapoté (fumé) une cigarette électronique ? ». Définition « VAPOTER = FUMER » dans les deux éditions.</txt>
+      <catgry>
+        <catValu>false</catValu>
+        <labl>Non</labl>
+        <catStat type="other" otherType="effectif 2022">986</catStat>
+        <catStat type="other" otherType="effectif 2025">1203</catStat>
+      </catgry>
+      <catgry>
+        <catValu>true</catValu>
+        <labl>Oui</labl>
+        <catStat type="other" otherType="effectif 2022">1495</catStat>
+        <catStat type="other" otherType="effectif 2025">1202</catStat>
+      </catgry>
+      <catgry missing="Y">
+        <catValu />
+        <labl>Non-réponse ou question non posée</labl>
+        <catStat type="other" otherType="effectif 2022">0</catStat>
+        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = CE1_Conso ; 2025 = CE1. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
+      <notes>ODD, cible 3.a : lien contexte. Cigarette électronique déjà essayée ; hors de l'indicateur 3.a.1.</notes>
+    </var>
+    <var ID="V_famille_tabac" name="famille_tabac" files="F1" intrvl="discrete">
+      <labl>Fumeurs dans la famille proche</labl>
+      <qstn>
+        <qstnLit>TB3. Dans ton entourage proche (famille) y-a-t-il des personnes qui fument des cigarettes ou du tabac ?</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : identique.</txt>
+      <catgry>
+        <catValu>false</catValu>
+        <labl>Non</labl>
+        <catStat type="other" otherType="effectif 2022">464</catStat>
+        <catStat type="other" otherType="effectif 2025">467</catStat>
+      </catgry>
+      <catgry>
+        <catValu>true</catValu>
+        <labl>Oui</labl>
+        <catStat type="other" otherType="effectif 2022">2017</catStat>
+        <catStat type="other" otherType="effectif 2025">1938</catStat>
+      </catgry>
+      <catgry missing="Y">
+        <catValu />
+        <labl>Non-réponse ou question non posée</labl>
+        <catStat type="other" otherType="effectif 2022">0</catStat>
+        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = TB4__Entourage ; 2025 = TB3. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
+    </var>
+    <var ID="V_famille_vapotage" name="famille_vapotage" files="F1" intrvl="discrete">
+      <labl>Vapoteurs dans la famille proche</labl>
+      <qstn>
+        <qstnLit>CE3. Dans ton entourage proche (famille) y-a-t-il des personnes qui vapotent/fument des cigarettes électroniques ?</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : identique.</txt>
+      <catgry>
+        <catValu>false</catValu>
+        <labl>Non</labl>
+        <catStat type="other" otherType="effectif 2022">733</catStat>
+        <catStat type="other" otherType="effectif 2025">486</catStat>
+      </catgry>
+      <catgry>
+        <catValu>true</catValu>
+        <labl>Oui</labl>
+        <catStat type="other" otherType="effectif 2022">1748</catStat>
+        <catStat type="other" otherType="effectif 2025">1919</catStat>
+      </catgry>
+      <catgry missing="Y">
+        <catValu />
+        <labl>Non-réponse ou question non posée</labl>
+        <catStat type="other" otherType="effectif 2022">0</catStat>
+        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = CE6__Entourage ; 2025 = CE3. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
+    </var>
+    <var ID="V_famille_alcool" name="famille_alcool" files="F1" intrvl="discrete">
+      <labl>Buveurs d'alcool dans la famille proche</labl>
+      <qstn>
+        <qstnLit>AO3. Dans ton entourage proche (famille) y-a-t-il des personnes qui boivent de l'alcool ?</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : identique.</txt>
+      <catgry>
+        <catValu>false</catValu>
+        <labl>Non</labl>
+        <catStat type="other" otherType="effectif 2022">263</catStat>
+        <catStat type="other" otherType="effectif 2025">250</catStat>
+      </catgry>
+      <catgry>
+        <catValu>true</catValu>
+        <labl>Oui</labl>
+        <catStat type="other" otherType="effectif 2022">2218</catStat>
+        <catStat type="other" otherType="effectif 2025">2155</catStat>
+      </catgry>
+      <catgry missing="Y">
+        <catValu />
+        <labl>Non-réponse ou question non posée</labl>
+        <catStat type="other" otherType="effectif 2022">0</catStat>
+        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = AO4__Entourage ; 2025 = AO3. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
+    </var>
+    <var ID="V_famille_cannabis" name="famille_cannabis" files="F1" intrvl="discrete">
+      <labl>Consommateurs de cannabis dans la famille proche</labl>
+      <qstn>
+        <qstnLit>CN3. Dans ton entourage proche (famille) y-a-t-il des personnes qui fument du cannabis ?</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : identique.</txt>
+      <catgry>
+        <catValu>false</catValu>
+        <labl>Non</labl>
+        <catStat type="other" otherType="effectif 2022">1302</catStat>
+        <catStat type="other" otherType="effectif 2025">1206</catStat>
+      </catgry>
+      <catgry>
+        <catValu>true</catValu>
+        <labl>Oui</labl>
+        <catStat type="other" otherType="effectif 2022">1179</catStat>
+        <catStat type="other" otherType="effectif 2025">1198</catStat>
+      </catgry>
+      <catgry missing="Y">
+        <catValu />
+        <labl>Non-réponse ou question non posée</labl>
+        <catStat type="other" otherType="effectif 2022">0</catStat>
+        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = CN4_Entourage ; 2025 = CN3. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
+    </var>
+    <var ID="V_peur_violence_en_ligne" name="peur_violence_en_ligne" files="F1" intrvl="discrete">
+      <labl>Peur d'être victime de violence en ligne</labl>
+      <qstn>
+        <qstnLit>VL2. As-tu peur d'être victime de violence sur les réseaux sociaux ou internet ?</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : identique.</txt>
+      <catgry>
+        <catValu>false</catValu>
+        <labl>Non</labl>
+        <catStat type="other" otherType="effectif 2022">1636</catStat>
+        <catStat type="other" otherType="effectif 2025">1612</catStat>
+      </catgry>
+      <catgry>
+        <catValu>true</catValu>
+        <labl>Oui</labl>
+        <catStat type="other" otherType="effectif 2022">845</catStat>
+        <catStat type="other" otherType="effectif 2025">795</catStat>
+      </catgry>
+      <catgry missing="Y">
+        <catValu />
+        <labl>Non-réponse ou question non posée</labl>
+        <catStat type="other" otherType="effectif 2022">0</catStat>
+        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = VL2__Violence_rs ; 2025 = VL2. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
+    </var>
+    <var ID="V_victime_verbale" name="victime_verbale" files="F1" intrvl="discrete">
+      <labl>Victime de violence verbale (12 mois)</labl>
+      <qstn>
+        <qstnLit>VL3a. Au cours des 12 derniers mois, combien de fois as-tu été victime de violence verbale (moqué, insulté…) ?</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : recodé. 2022 : nombre exact de fois, regroupé en 1-2 / 3 ou plus.</txt>
+      <catgry>
+        <catValu>1 à 2 fois</catValu>
+        <labl>1 à 2 fois</labl>
+        <catStat type="other" otherType="effectif 2022">400</catStat>
+        <catStat type="other" otherType="effectif 2025">593</catStat>
+      </catgry>
+      <catgry>
+        <catValu>3 fois ou plus</catValu>
+        <labl>3 fois ou plus</labl>
+        <catStat type="other" otherType="effectif 2022">740</catStat>
+        <catStat type="other" otherType="effectif 2025">423</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Jamais</catValu>
+        <labl>Jamais</labl>
+        <catStat type="other" otherType="effectif 2022">1341</catStat>
+        <catStat type="other" otherType="effectif 2025">1391</catStat>
+      </catgry>
+      <catgry missing="Y">
+        <catValu />
+        <labl>Non-réponse ou question non posée</labl>
+        <catStat type="other" otherType="effectif 2022">0</catStat>
+        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = Victime_violence_verbale ; 2025 = VL3a. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="character" schema="other" otherCategory="VARCHAR" />
+      <notes>ODD, cible 4.a : lien thématique. Cadre d'apprentissage sûr et non violent. Pas d'indicateur mondial sur la violence subie ; le lieu n'est pas limité au collège.</notes>
+      <notes>ODD, cible 16.1, indicateur 16.1.3 : lien thématique. Moquerie et insulte, une partie seulement de la violence psychologique de l'indicateur.</notes>
+    </var>
+    <var ID="V_victime_verbale_en_ligne" name="victime_verbale_en_ligne" files="F1" intrvl="discrete">
+      <labl>Victime de violence verbale en ligne (12 mois)</labl>
+      <qstn>
+        <qstnLit>VL3b. Au cours des 12 derniers mois, combien de fois as-tu été victime de violence verbale en ligne, sur les réseaux sociaux ?</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : recodé. Idem.</txt>
+      <catgry>
+        <catValu>1 à 2 fois</catValu>
+        <labl>1 à 2 fois</labl>
+        <catStat type="other" otherType="effectif 2022">297</catStat>
+        <catStat type="other" otherType="effectif 2025">275</catStat>
+      </catgry>
+      <catgry>
+        <catValu>3 fois ou plus</catValu>
+        <labl>3 fois ou plus</labl>
+        <catStat type="other" otherType="effectif 2022">248</catStat>
+        <catStat type="other" otherType="effectif 2025">167</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Jamais</catValu>
+        <labl>Jamais</labl>
+        <catStat type="other" otherType="effectif 2022">1936</catStat>
+        <catStat type="other" otherType="effectif 2025">1965</catStat>
+      </catgry>
+      <catgry missing="Y">
+        <catValu />
+        <labl>Non-réponse ou question non posée</labl>
+        <catStat type="other" otherType="effectif 2022">0</catStat>
+        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = Victime_violence_verbale_rs ; 2025 = VL3b. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="character" schema="other" otherCategory="VARCHAR" />
+      <notes>ODD, cible 4.a : lien thématique. Idem ; violence en ligne, dans ou hors du cadre scolaire.</notes>
+      <notes>ODD, cible 16.1, indicateur 16.1.3 : lien thématique. Idem, en ligne.</notes>
+    </var>
+    <var ID="V_victime_physique" name="victime_physique" files="F1" intrvl="discrete">
+      <labl>Victime de violence physique (12 mois)</labl>
+      <qstn>
+        <qstnLit>VL3c. Au cours des 12 derniers mois, combien de fois as-tu été victime de violence physique (bousculé, frappé…) ?</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : recodé. Idem.</txt>
+      <catgry>
+        <catValu>1 à 2 fois</catValu>
+        <labl>1 à 2 fois</labl>
+        <catStat type="other" otherType="effectif 2022">378</catStat>
+        <catStat type="other" otherType="effectif 2025">397</catStat>
+      </catgry>
+      <catgry>
+        <catValu>3 fois ou plus</catValu>
+        <labl>3 fois ou plus</labl>
+        <catStat type="other" otherType="effectif 2022">330</catStat>
+        <catStat type="other" otherType="effectif 2025">159</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Jamais</catValu>
+        <labl>Jamais</labl>
+        <catStat type="other" otherType="effectif 2022">1773</catStat>
+        <catStat type="other" otherType="effectif 2025">1851</catStat>
+      </catgry>
+      <catgry missing="Y">
+        <catValu />
+        <labl>Non-réponse ou question non posée</labl>
+        <catStat type="other" otherType="effectif 2022">0</catStat>
+        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = Victime_violence_physique ; 2025 = VL3c. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="character" schema="other" otherCategory="VARCHAR" />
+      <notes>ODD, cible 4.a : lien thématique. Idem.</notes>
+      <notes>ODD, cible 16.1, indicateur 16.1.3 : lien contenu proche. Violence physique sur 12 mois ; élèves de 3e et non population générale.</notes>
+    </var>
+    <var ID="V_victime_sexuelle" name="victime_sexuelle" files="F1" intrvl="discrete">
+      <labl>Victime de violence sexuelle (12 mois)</labl>
+      <qstn>
+        <qstnLit>VL3d. Au cours des 12 derniers mois, combien de fois as-tu été victime de violence sexuelle ?</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : recodé. Idem.</txt>
+      <catgry>
+        <catValu>1 à 2 fois</catValu>
+        <labl>1 à 2 fois</labl>
+        <catStat type="other" otherType="effectif 2022">107</catStat>
+        <catStat type="other" otherType="effectif 2025">88</catStat>
+      </catgry>
+      <catgry>
+        <catValu>3 fois ou plus</catValu>
+        <labl>3 fois ou plus</labl>
+        <catStat type="other" otherType="effectif 2022">30</catStat>
+        <catStat type="other" otherType="effectif 2025">50</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Jamais</catValu>
+        <labl>Jamais</labl>
+        <catStat type="other" otherType="effectif 2022">2344</catStat>
+        <catStat type="other" otherType="effectif 2025">2269</catStat>
+      </catgry>
+      <catgry missing="Y">
+        <catValu />
+        <labl>Non-réponse ou question non posée</labl>
+        <catStat type="other" otherType="effectif 2022">0</catStat>
+        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = Victime_violence_sexuelle ; 2025 = VL3d. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="character" schema="other" otherCategory="VARCHAR" />
+      <notes>ODD, cible 16.1, indicateur 16.1.3 : lien contenu proche. Violence sexuelle sur 12 mois ; élèves de 3e et non population générale.</notes>
+      <notes>ODD, cible 5.2, indicateur 5.2.2 : lien contexte. Lecture par genre ; l'indicateur vise les femmes et filles de 15 ans ou plus et exclut le partenaire intime.</notes>
+    </var>
+    <var ID="V_temoin_violence" name="temoin_violence" files="F1" intrvl="discrete">
+      <labl>Témoin de violences (12 mois)</labl>
+      <qstn>
+        <qstnLit>VL3e. Au cours des 12 derniers mois, combien de fois as-tu été témoin d'une ou de plusieurs violences ?</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : recodé. Idem.</txt>
+      <catgry>
+        <catValu>1 à 2 fois</catValu>
+        <labl>1 à 2 fois</labl>
+        <catStat type="other" otherType="effectif 2022">492</catStat>
+        <catStat type="other" otherType="effectif 2025">587</catStat>
+      </catgry>
+      <catgry>
+        <catValu>3 fois ou plus</catValu>
+        <labl>3 fois ou plus</labl>
+        <catStat type="other" otherType="effectif 2022">666</catStat>
+        <catStat type="other" otherType="effectif 2025">379</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Jamais</catValu>
+        <labl>Jamais</labl>
+        <catStat type="other" otherType="effectif 2022">1323</catStat>
+        <catStat type="other" otherType="effectif 2025">1441</catStat>
+      </catgry>
+      <catgry missing="Y">
+        <catValu />
+        <labl>Non-réponse ou question non posée</labl>
+        <catStat type="other" otherType="effectif 2022">0</catStat>
+        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = Temoin_violences ; 2025 = VL3e. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="character" schema="other" otherCategory="VARCHAR" />
+    </var>
+    <var ID="V_auteur_fait_du_mal" name="auteur_fait_du_mal" files="F1" intrvl="discrete">
+      <labl>A fait du mal à quelqu'un (12 mois)</labl>
+      <qstn>
+        <qstnLit>VL4a. Au cours des 12 derniers mois, combien de fois as-tu fait du mal à quelqu'un (agressé, poussé, frappé, humilié, insulté…) ?</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : recodé. Au moins une fois ; classes 2022 non emboîtables au-delà.</txt>
+      <catgry>
+        <catValu>false</catValu>
+        <labl>Non</labl>
+        <catStat type="other" otherType="effectif 2022">1426</catStat>
+        <catStat type="other" otherType="effectif 2025">1570</catStat>
+      </catgry>
+      <catgry>
+        <catValu>true</catValu>
+        <labl>Oui</labl>
+        <catStat type="other" otherType="effectif 2022">1055</catStat>
+        <catStat type="other" otherType="effectif 2025">837</catStat>
+      </catgry>
+      <catgry missing="Y">
+        <catValu />
+        <labl>Non-réponse ou question non posée</labl>
+        <catStat type="other" otherType="effectif 2022">0</catStat>
+        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = Responsable_aggression ; 2025 = VL4a. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
+    </var>
+    <var ID="V_auteur_rapport_force" name="auteur_rapport_force" files="F1" intrvl="discrete">
+      <labl>A forcé quelqu'un à un rapport sexuel (12 mois)</labl>
+      <qstn>
+        <qstnLit>VL4b. Au cours des 12 derniers mois, combien de fois as-tu forcé quelqu'un à avoir un rapport sexuel avec toi ?</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : recodé. Au moins une fois.</txt>
+      <catgry>
+        <catValu>false</catValu>
+        <labl>Non</labl>
+        <catStat type="other" otherType="effectif 2022">2454</catStat>
+        <catStat type="other" otherType="effectif 2025">2361</catStat>
+      </catgry>
+      <catgry>
+        <catValu>true</catValu>
+        <labl>Oui</labl>
+        <catStat type="other" otherType="effectif 2022">27</catStat>
+        <catStat type="other" otherType="effectif 2025">46</catStat>
+      </catgry>
+      <catgry missing="Y">
+        <catValu />
+        <labl>Non-réponse ou question non posée</labl>
+        <catStat type="other" otherType="effectif 2022">0</catStat>
+        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = Responsable_viol ; 2025 = VL4b. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
+    </var>
+    <var ID="V_groupe_harcelement" name="groupe_harcelement" files="F1" intrvl="discrete">
+      <labl>A fait partie d'un groupe qui a harcelé (12 mois)</labl>
+      <qstn>
+        <qstnLit>VL4c. Au cours des 12 derniers mois, combien de fois as-tu fait partie d'un groupe qui a harcelé quelqu'un ?</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : recodé. Au moins une fois.</txt>
+      <catgry>
+        <catValu>false</catValu>
+        <labl>Non</labl>
+        <catStat type="other" otherType="effectif 2022">1984</catStat>
+        <catStat type="other" otherType="effectif 2025">2029</catStat>
+      </catgry>
+      <catgry>
+        <catValu>true</catValu>
+        <labl>Oui</labl>
+        <catStat type="other" otherType="effectif 2022">497</catStat>
+        <catStat type="other" otherType="effectif 2025">378</catStat>
+      </catgry>
+      <catgry missing="Y">
+        <catValu />
+        <labl>Non-réponse ou question non posée</labl>
+        <catStat type="other" otherType="effectif 2022">0</catStat>
+        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = Groupe_aggression ; 2025 = VL4c. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
+      <notes>ODD, cible 4.a : lien contexte. Harcèlement commis, pas subi, sans indicateur mondial correspondant.</notes>
+    </var>
+    <var ID="V_groupe_violence_physique" name="groupe_violence_physique" files="F1" intrvl="discrete">
+      <labl>A fait partie d'un groupe violent (12 mois)</labl>
+      <qstn>
+        <qstnLit>VL4d. Au cours des 12 derniers mois, combien de fois as-tu fait partie d'un groupe qui a fait du mal physiquement à quelqu'un ?</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : recodé. Au moins une fois.</txt>
+      <catgry>
+        <catValu>false</catValu>
+        <labl>Non</labl>
+        <catStat type="other" otherType="effectif 2022">2093</catStat>
+        <catStat type="other" otherType="effectif 2025">2097</catStat>
+      </catgry>
+      <catgry>
+        <catValu>true</catValu>
+        <labl>Oui</labl>
+        <catStat type="other" otherType="effectif 2022">388</catStat>
+        <catStat type="other" otherType="effectif 2025">310</catStat>
+      </catgry>
+      <catgry missing="Y">
+        <catValu />
+        <labl>Non-réponse ou question non posée</labl>
+        <catStat type="other" otherType="effectif 2022">0</catStat>
+        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = Groupe_violence ; 2025 = VL4d. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
+    </var>
+    <var ID="V_partage_contenu_degradant" name="partage_contenu_degradant" files="F1" intrvl="discrete">
+      <labl>A partagé un contenu obscène ou dégradant (12 mois)</labl>
+      <qstn>
+        <qstnLit>VL4e. Au cours des 12 derniers mois, combien de fois as-tu envoyé ou partagé un message/photo obscène/dégradant ?</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : recodé. Au moins une fois.</txt>
+      <catgry>
+        <catValu>false</catValu>
+        <labl>Non</labl>
+        <catStat type="other" otherType="effectif 2022">2190</catStat>
+        <catStat type="other" otherType="effectif 2025">2180</catStat>
+      </catgry>
+      <catgry>
+        <catValu>true</catValu>
+        <labl>Oui</labl>
+        <catStat type="other" otherType="effectif 2022">291</catStat>
+        <catStat type="other" otherType="effectif 2025">227</catStat>
+      </catgry>
+      <catgry missing="Y">
+        <catValu />
+        <labl>Non-réponse ou question non posée</labl>
+        <catStat type="other" otherType="effectif 2022">0</catStat>
+        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = Rs_violence ; 2025 = VL4e. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
+    </var>
+    <var ID="V_vol" name="vol" files="F1" intrvl="discrete">
+      <labl>A volé quelque chose (12 mois)</labl>
+      <qstn>
+        <qstnLit>DL1a. Au cours des 12 derniers mois, combien de fois as-tu volé quelque chose ?</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : recodé. 2022 : échelle de fréquence (Rarement…) ; seul « au moins une fois » est comparable.</txt>
+      <catgry>
+        <catValu>false</catValu>
+        <labl>Non</labl>
+        <catStat type="other" otherType="effectif 2022">1575</catStat>
+        <catStat type="other" otherType="effectif 2025">1550</catStat>
+      </catgry>
+      <catgry>
+        <catValu>true</catValu>
+        <labl>Oui</labl>
+        <catStat type="other" otherType="effectif 2022">906</catStat>
+        <catStat type="other" otherType="effectif 2025">856</catStat>
+      </catgry>
+      <catgry missing="Y">
+        <catValu />
+        <labl>Non-réponse ou question non posée</labl>
+        <catStat type="other" otherType="effectif 2022">0</catStat>
+        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = Vol ; 2025 = DL1a. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
+    </var>
+    <var ID="V_agression_pour_voler" name="agression_pour_voler" files="F1" intrvl="discrete">
+      <labl>A agressé pour voler (12 mois)</labl>
+      <qstn>
+        <qstnLit>DL1b. Au cours des 12 derniers mois, combien de fois as-tu agressé quelqu'un pour voler quelque chose ?</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : recodé. Idem.</txt>
+      <catgry>
+        <catValu>false</catValu>
+        <labl>Non</labl>
+        <catStat type="other" otherType="effectif 2022">2312</catStat>
+        <catStat type="other" otherType="effectif 2025">2194</catStat>
+      </catgry>
+      <catgry>
+        <catValu>true</catValu>
+        <labl>Oui</labl>
+        <catStat type="other" otherType="effectif 2022">169</catStat>
+        <catStat type="other" otherType="effectif 2025">212</catStat>
+      </catgry>
+      <catgry missing="Y">
+        <catValu />
+        <labl>Non-réponse ou question non posée</labl>
+        <catStat type="other" otherType="effectif 2022">0</catStat>
+        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = Agresse_vol ; 2025 = DL1b. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
+    </var>
+    <var ID="V_effraction" name="effraction" files="F1" intrvl="discrete">
+      <labl>Effraction pour voler (12 mois)</labl>
+      <qstn>
+        <qstnLit>DL1c. Au cours des 12 derniers mois, combien de fois es-tu rentré par effraction dans un bâtiment/maison pour voler ?</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : recodé. Idem.</txt>
+      <catgry>
+        <catValu>false</catValu>
+        <labl>Non</labl>
+        <catStat type="other" otherType="effectif 2022">2288</catStat>
+        <catStat type="other" otherType="effectif 2025">2199</catStat>
+      </catgry>
+      <catgry>
+        <catValu>true</catValu>
+        <labl>Oui</labl>
+        <catStat type="other" otherType="effectif 2022">193</catStat>
+        <catStat type="other" otherType="effectif 2025">207</catStat>
+      </catgry>
+      <catgry missing="Y">
+        <catValu />
+        <labl>Non-réponse ou question non posée</labl>
+        <catStat type="other" otherType="effectif 2022">0</catStat>
+        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = Effraction_vol ; 2025 = DL1c. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
+    </var>
+    <var ID="V_vandalisme" name="vandalisme" files="F1" intrvl="discrete">
+      <labl>Vandalisme (12 mois)</labl>
+      <qstn>
+        <qstnLit>DL1d. Au cours des 12 derniers mois, combien de fois as-tu vandalisé, abimé ou tagué quelque chose qui ne t'appartient pas ?</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : recodé. Idem.</txt>
+      <catgry>
+        <catValu>false</catValu>
+        <labl>Non</labl>
+        <catStat type="other" otherType="effectif 2022">1834</catStat>
+        <catStat type="other" otherType="effectif 2025">1908</catStat>
+      </catgry>
+      <catgry>
+        <catValu>true</catValu>
+        <labl>Oui</labl>
+        <catStat type="other" otherType="effectif 2022">647</catStat>
+        <catStat type="other" otherType="effectif 2025">498</catStat>
+      </catgry>
+      <catgry missing="Y">
+        <catValu />
+        <labl>Non-réponse ou question non posée</labl>
+        <catStat type="other" otherType="effectif 2022">0</catStat>
+        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = Vandalisme ; 2025 = DL1d. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
+    </var>
+    <var ID="V_seul_toute_la_soiree_7j" name="seul_toute_la_soiree_7j" files="F1" intrvl="discrete">
+      <labl>Seul toute la soirée (7 derniers jours d'école)</labl>
+      <qstn>
+        <qstnLit>Vf13a. Au cours des 7 derniers jours d'école, combien de fois es-tu resté(e) seul(e) à la maison toute la soirée ?</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : recodé. 2022 : nombre exact regroupé ; le questionnaire 2025 indique « 2 à 6 fois », les données « 4 à 6 fois ».</txt>
+      <catgry>
+        <catValu>1 à 3 fois</catValu>
+        <labl>1 à 3 fois</labl>
+        <catStat type="other" otherType="effectif 2022">929</catStat>
+        <catStat type="other" otherType="effectif 2025">922</catStat>
+      </catgry>
+      <catgry>
+        <catValu>4 à 6 fois</catValu>
+        <labl>4 à 6 fois</labl>
+        <catStat type="other" otherType="effectif 2022">331</catStat>
+        <catStat type="other" otherType="effectif 2025">327</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Jamais</catValu>
+        <labl>Jamais</labl>
+        <catStat type="other" otherType="effectif 2022">1109</catStat>
+        <catStat type="other" otherType="effectif 2025">1014</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Tous les soirs</catValu>
+        <labl>Tous les soirs</labl>
+        <catStat type="other" otherType="effectif 2022">112</catStat>
+        <catStat type="other" otherType="effectif 2025">137</catStat>
+      </catgry>
+      <catgry missing="Y">
+        <catValu />
+        <labl>Non-réponse ou question non posée</labl>
+        <catStat type="other" otherType="effectif 2022">0</catStat>
+        <catStat type="other" otherType="effectif 2025">11</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = Surveil_sem ; 2025 = VF13a. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="character" schema="other" otherCategory="VARCHAR" />
+    </var>
+    <var ID="V_sorti_apres_19h_7j" name="sorti_apres_19h_7j" files="F1" intrvl="discrete">
+      <labl>Sorti sans ses parents après 19h (7 j)</labl>
+      <qstn>
+        <qstnLit>VF13b. Au cours des 7 derniers jours d'école, combien de fois es-tu sorti(e) sans tes parents après 19h ?</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : recodé. Idem.</txt>
+      <catgry>
+        <catValu>1 à 3 fois</catValu>
+        <labl>1 à 3 fois</labl>
+        <catStat type="other" otherType="effectif 2022">591</catStat>
+        <catStat type="other" otherType="effectif 2025">460</catStat>
+      </catgry>
+      <catgry>
+        <catValu>4 à 6 fois</catValu>
+        <labl>4 à 6 fois</labl>
+        <catStat type="other" otherType="effectif 2022">266</catStat>
+        <catStat type="other" otherType="effectif 2025">212</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Jamais</catValu>
+        <labl>Jamais</labl>
+        <catStat type="other" otherType="effectif 2022">1463</catStat>
+        <catStat type="other" otherType="effectif 2025">1563</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Tous les soirs</catValu>
+        <labl>Tous les soirs</labl>
+        <catStat type="other" otherType="effectif 2022">161</catStat>
+        <catStat type="other" otherType="effectif 2025">165</catStat>
+      </catgry>
+      <catgry missing="Y">
+        <catValu />
+        <labl>Non-réponse ou question non posée</labl>
+        <catStat type="other" otherType="effectif 2022">0</catStat>
+        <catStat type="other" otherType="effectif 2025">11</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = Sortie_sem ; 2025 = VF13b. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="character" schema="other" otherCategory="VARCHAR" />
+    </var>
+    <var ID="V_rentre_apres_22h_7j" name="rentre_apres_22h_7j" files="F1" intrvl="discrete">
+      <labl>Rentré sans ses parents après 22h (7 j)</labl>
+      <qstn>
+        <qstnLit>VF13c. Au cours des 7 derniers jours d'école, combien de fois es-tu rentré(e) à la maison, sans tes parents, après 22h ?</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : recodé. Idem.</txt>
+      <catgry>
+        <catValu>1 à 3 fois</catValu>
+        <labl>1 à 3 fois</labl>
+        <catStat type="other" otherType="effectif 2022">444</catStat>
+        <catStat type="other" otherType="effectif 2025">358</catStat>
+      </catgry>
+      <catgry>
+        <catValu>4 à 6 fois</catValu>
+        <labl>4 à 6 fois</labl>
+        <catStat type="other" otherType="effectif 2022">187</catStat>
+        <catStat type="other" otherType="effectif 2025">199</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Jamais</catValu>
+        <labl>Jamais</labl>
+        <catStat type="other" otherType="effectif 2022">1723</catStat>
+        <catStat type="other" otherType="effectif 2025">1695</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Tous les soirs</catValu>
+        <labl>Tous les soirs</labl>
+        <catStat type="other" otherType="effectif 2022">127</catStat>
+        <catStat type="other" otherType="effectif 2025">148</catStat>
+      </catgry>
+      <catgry missing="Y">
+        <catValu />
+        <labl>Non-réponse ou question non posée</labl>
+        <catStat type="other" otherType="effectif 2022">0</catStat>
+        <catStat type="other" otherType="effectif 2025">11</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = Retour_sortie_sem ; 2025 = VF13c. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="character" schema="other" otherCategory="VARCHAR" />
+    </var>
+    <var ID="V_veut_plus_de_temps_parents" name="veut_plus_de_temps_parents" files="F1" intrvl="discrete">
+      <labl>Aimerait passer plus de temps avec ses parents</labl>
+      <qstn>
+        <qstnLit>VF11. Aimerais-tu passer plus de temps avec tes parents/tuteurs ?</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : identique.</txt>
+      <catgry>
+        <catValu>false</catValu>
+        <labl>Non</labl>
+        <catStat type="other" otherType="effectif 2022">755</catStat>
+        <catStat type="other" otherType="effectif 2025">678</catStat>
+      </catgry>
+      <catgry>
+        <catValu>true</catValu>
+        <labl>Oui</labl>
+        <catStat type="other" otherType="effectif 2022">1726</catStat>
+        <catStat type="other" otherType="effectif 2025">1722</catStat>
+      </catgry>
+      <catgry missing="Y">
+        <catValu />
+        <labl>Non-réponse ou question non posée</labl>
+        <catStat type="other" otherType="effectif 2022">0</catStat>
+        <catStat type="other" otherType="effectif 2025">11</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = VF12__Augm_temps_parental ; 2025 = VF11. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
+    </var>
+    <var ID="V_controle_parental" name="controle_parental" files="F1" intrvl="discrete">
+      <labl>Activité en ligne contrôlée par les adultes</labl>
+      <qstn>
+        <qstnLit>SD4. Ton activité sur internet/sur ton téléphone est-elle contrôlée par les adultes de la maison ?</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : identique.</txt>
+      <catgry>
+        <catValu>false</catValu>
+        <labl>Non</labl>
+        <catStat type="other" otherType="effectif 2022">1824</catStat>
+        <catStat type="other" otherType="effectif 2025">1657</catStat>
+      </catgry>
+      <catgry>
+        <catValu>true</catValu>
+        <labl>Oui</labl>
+        <catStat type="other" otherType="effectif 2022">657</catStat>
+        <catStat type="other" otherType="effectif 2025">741</catStat>
+      </catgry>
+      <catgry missing="Y">
+        <catValu />
+        <labl>Non-réponse ou question non posée</labl>
+        <catStat type="other" otherType="effectif 2022">0</catStat>
+        <catStat type="other" otherType="effectif 2025">13</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = SD4__Control_parental ; 2025 = SD4. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
+    </var>
+    <var ID="V_internet_reseaux_sociaux" name="internet_reseaux_sociaux" files="F1" intrvl="discrete">
+      <labl>Sur internet : réseaux sociaux</labl>
+      <qstn>
+        <qstnLit>SD3. Sur internet, le plus souvent, que fais-tu ?</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : identique. 2025 : détail des réseaux demandé à la suite.</txt>
+      <catgry>
+        <catValu>false</catValu>
+        <labl>Non</labl>
+        <catStat type="other" otherType="effectif 2022">214</catStat>
+        <catStat type="other" otherType="effectif 2025">305</catStat>
+      </catgry>
+      <catgry>
+        <catValu>true</catValu>
+        <labl>Oui</labl>
+        <catStat type="other" otherType="effectif 2022">2267</catStat>
+        <catStat type="other" otherType="effectif 2025">2093</catStat>
+      </catgry>
+      <catgry missing="Y">
+        <catValu />
+        <labl>Non-réponse ou question non posée</labl>
+        <catStat type="other" otherType="effectif 2022">0</catStat>
+        <catStat type="other" otherType="effectif 2025">13</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = sd3_rs ; 2025 = SD3. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
+    </var>
+    <var ID="V_internet_streaming" name="internet_streaming" files="F1" intrvl="discrete">
+      <labl>Sur internet : streaming</labl>
+      <qstn>
+        <qstnLit>SD3. Sur internet, le plus souvent, que fais-tu ?</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : identique.</txt>
+      <catgry>
+        <catValu>false</catValu>
+        <labl>Non</labl>
+        <catStat type="other" otherType="effectif 2022">969</catStat>
+        <catStat type="other" otherType="effectif 2025">1131</catStat>
+      </catgry>
+      <catgry>
+        <catValu>true</catValu>
+        <labl>Oui</labl>
+        <catStat type="other" otherType="effectif 2022">1512</catStat>
+        <catStat type="other" otherType="effectif 2025">1267</catStat>
+      </catgry>
+      <catgry missing="Y">
+        <catValu />
+        <labl>Non-réponse ou question non posée</labl>
+        <catStat type="other" otherType="effectif 2022">0</catStat>
+        <catStat type="other" otherType="effectif 2025">13</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = sd3_stream ; 2025 = SD3. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
+    </var>
+    <var ID="V_internet_musique" name="internet_musique" files="F1" intrvl="discrete">
+      <labl>Sur internet : musique</labl>
+      <qstn>
+        <qstnLit>SD3. Sur internet, le plus souvent, que fais-tu ?</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : identique.</txt>
+      <catgry>
+        <catValu>false</catValu>
+        <labl>Non</labl>
+        <catStat type="other" otherType="effectif 2022">1004</catStat>
+        <catStat type="other" otherType="effectif 2025">1037</catStat>
+      </catgry>
+      <catgry>
+        <catValu>true</catValu>
+        <labl>Oui</labl>
+        <catStat type="other" otherType="effectif 2022">1477</catStat>
+        <catStat type="other" otherType="effectif 2025">1361</catStat>
+      </catgry>
+      <catgry missing="Y">
+        <catValu />
+        <labl>Non-réponse ou question non posée</labl>
+        <catStat type="other" otherType="effectif 2022">0</catStat>
+        <catStat type="other" otherType="effectif 2025">13</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = sd3_musique ; 2025 = SD3. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
+    </var>
+    <var ID="V_internet_jeux_video" name="internet_jeux_video" files="F1" intrvl="discrete">
+      <labl>Sur internet : jeux vidéo en ligne</labl>
+      <qstn>
+        <qstnLit>SD3. Sur internet, le plus souvent, que fais-tu ?</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : identique.</txt>
+      <catgry>
+        <catValu>false</catValu>
+        <labl>Non</labl>
+        <catStat type="other" otherType="effectif 2022">1469</catStat>
+        <catStat type="other" otherType="effectif 2025">1309</catStat>
+      </catgry>
+      <catgry>
+        <catValu>true</catValu>
+        <labl>Oui</labl>
+        <catStat type="other" otherType="effectif 2022">1012</catStat>
+        <catStat type="other" otherType="effectif 2025">1089</catStat>
+      </catgry>
+      <catgry missing="Y">
+        <catValu />
+        <labl>Non-réponse ou question non posée</labl>
+        <catStat type="other" otherType="effectif 2022">0</catStat>
+        <catStat type="other" otherType="effectif 2025">13</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = sd3_gaming ; 2025 = SD3. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
+    </var>
+    <var ID="V_heure_reveil" name="heure_reveil" files="F1" intrvl="discrete">
+      <labl>Heure de réveil les jours de cours</labl>
+      <qstn>
+        <qstnLit>RS1. Quand tu as cours, à quelle heure te réveilles-tu le matin ?</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : recodé. 2025 : heure exacte ramenée aux classes 2022 ; 6h00 pile est classé « entre 5h et 6h ».</txt>
+      <catgry>
+        <catValu>Après 6h</catValu>
+        <labl>Après 6h</labl>
+        <catStat type="other" otherType="effectif 2022">501</catStat>
+        <catStat type="other" otherType="effectif 2025">428</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Avant 4h</catValu>
+        <labl>Avant 4h</labl>
+        <catStat type="other" otherType="effectif 2022">116</catStat>
+        <catStat type="other" otherType="effectif 2025">93</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Entre 4h et 5h</catValu>
+        <labl>Entre 4h et 5h</labl>
+        <catStat type="other" otherType="effectif 2022">509</catStat>
+        <catStat type="other" otherType="effectif 2025">503</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Entre 5h et 6h</catValu>
+        <labl>Entre 5h et 6h</labl>
+        <catStat type="other" otherType="effectif 2022">1355</catStat>
+        <catStat type="other" otherType="effectif 2025">1381</catStat>
+      </catgry>
+      <catgry missing="Y">
+        <catValu />
+        <labl>Non-réponse ou question non posée</labl>
+        <catStat type="other" otherType="effectif 2022">0</catStat>
+        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = RS1__Heure_reveil ; 2025 = RS1. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="character" schema="other" otherCategory="VARCHAR" />
+    </var>
+    <var ID="V_heure_coucher" name="heure_coucher" files="F1" intrvl="discrete">
+      <labl>Heure d'endormissement les jours de cours</labl>
+      <qstn>
+        <qstnLit>RS3. Quand tu as cours, à quelle heure t'endors-tu le soir ?</qstnLit>
+      </qstn>
+      <txt>Comparabilité 2022-2025 : recodé. 2025 : heure exacte ramenée aux classes 2022 ; 22h00 pile classé « entre 19h et 22h » ; heures entre 5h et 12h écartées (incohérentes).</txt>
+      <catgry>
+        <catValu>Après minuit</catValu>
+        <labl>Après minuit</labl>
+        <catStat type="other" otherType="effectif 2022">140</catStat>
+        <catStat type="other" otherType="effectif 2025">80</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Avant 19h</catValu>
+        <labl>Avant 19h</labl>
+        <catStat type="other" otherType="effectif 2022">97</catStat>
+        <catStat type="other" otherType="effectif 2025">50</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Entre 19h et 22h</catValu>
+        <labl>Entre 19h et 22h</labl>
+        <catStat type="other" otherType="effectif 2022">1610</catStat>
+        <catStat type="other" otherType="effectif 2025">1716</catStat>
+      </catgry>
+      <catgry>
+        <catValu>Entre 22h et minuit</catValu>
+        <labl>Entre 22h et minuit</labl>
+        <catStat type="other" otherType="effectif 2022">634</catStat>
+        <catStat type="other" otherType="effectif 2025">438</catStat>
+      </catgry>
+      <catgry missing="Y">
+        <catValu />
+        <labl>Non-réponse ou question non posée</labl>
+        <catStat type="other" otherType="effectif 2022">0</catStat>
+        <catStat type="other" otherType="effectif 2025">127</catStat>
+      </catgry>
+      <codInstr>Colonnes sources : 2022 = RS2__Heure_couche ; 2025 = RS3. Recodage dans scripts/build_bdmc.py.</codInstr>
+      <varFormat type="character" schema="other" otherCategory="VARCHAR" />
+    </var>
+  </dataDscr>
+</codeBook>

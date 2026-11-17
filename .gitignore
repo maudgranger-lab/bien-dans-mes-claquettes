@@ -30,4 +30,6 @@ rapport/.quarto/
 rapport/*.pdf
 rapport/*.typ
 !rapport/typst-show.typ
+!rapport/carrousel.typ
 rapport/bdmc_rapport_files/
+rapport/bdmc_exercice_files/
