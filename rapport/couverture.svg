@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" width="1600" height="800">
+  <!-- Visuel de couverture BDMC : page de titre du rapport PDF et bandeau de titre de l'article Kaggle.
+       Claquettes orange (2022) et bleue (2025) sur le sable, lagon en haut, bulles imbriquées de la figure 1.
+       Le côté gauche reste clair : le titre de l'article Kaggle s'y superpose. -->
+  <defs>
+    <linearGradient id="sable" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7f1e4"/>
+      <stop offset="1" stop-color="#efe5d1"/>
+    </linearGradient>
+    <linearGradient id="lagon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a78d6"/>
+      <stop offset="0.55" stop-color="#5d9be3"/>
+      <stop offset="1" stop-color="#9cc4f1"/>
+    </linearGradient>
+    <path id="semelle" d="M -4 -196 C 66 -198 82 -118 74 -44 C 68 14 60 76 60 128 C 60 174 32 194 0 194 C -32 194 -60 174 -60 128 C -60 78 -70 18 -78 -40 C -88 -118 -72 -194 -4 -196 Z"/>
+    <path id="bride" d="M -66 22 C -52 -46 -28 -100 -8 -126 C 14 -100 40 -46 62 22"/>
+  </defs>
+
+  <rect width="1600" height="800" fill="url(#sable)"/>
+
+  <!-- Lagon : bandes ondulées en haut -->
+  <path d="M 0 0 H 1600 V 205 C 1450 250 1330 175 1180 215 C 1030 255 920 190 770 228 C 620 266 520 200 370 236 C 230 270 110 215 0 245 Z" fill="url(#lagon)" opacity="0.92"/>
+  <path d="M 0 245 C 110 215 230 270 370 236 C 520 200 620 266 770 228 C 920 190 1030 255 1180 215 C 1330 175 1450 250 1600 205 V 228 C 1450 272 1330 198 1180 238 C 1030 278 920 214 770 251 C 620 289 520 224 370 259 C 230 293 110 238 0 268 Z" fill="#ffffff" opacity="0.75"/>
+  <path d="M 0 268 C 110 238 230 293 370 259 C 520 224 620 289 770 251 C 920 214 1030 278 1180 238 C 1330 198 1450 272 1600 228 V 246 C 1450 290 1330 218 1180 258 C 1030 298 920 236 770 272 C 620 308 520 246 370 280 C 230 312 110 260 0 288 Z" fill="#86b6ef" opacity="0.25"/>
+  <g fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.45">
+    <path d="M 120 90 q 30 -14 60 0 t 60 0"/>
+    <path d="M 520 140 q 30 -14 60 0 t 60 0"/>
+    <path d="M 980 70 q 30 -14 60 0 t 60 0"/>
+    <path d="M 1340 120 q 30 -14 60 0 t 60 0"/>
+  </g>
+
+  <!-- Bulles imbriquées (motif de la figure 1), discrètes -->
+  <g fill="none" stroke="#a8a69d" stroke-width="2" stroke-dasharray="3 7" opacity="0.7">
+    <circle cx="1440" cy="600" r="120"/>
+    <circle cx="830" cy="690" r="78"/>
+  </g>
+  <g stroke="#fcfcfb" stroke-width="3">
+    <circle cx="1440" cy="660" r="60" fill="#eb6834" opacity="0.85"/>
+    <circle cx="1440" cy="682" r="38" fill="#52514e" opacity="0.8"/>
+    <circle cx="1440" cy="696" r="24" fill="#cfcdc5"/>
+    <circle cx="830" cy="728" r="40" fill="#2a78d6" opacity="0.8"/>
+    <circle cx="830" cy="746" r="22" fill="#9a988f" opacity="0.85"/>
+  </g>
+  <g opacity="0.55">
+    <circle cx="660" cy="470" r="16" fill="#eb6834"/>
+    <circle cx="700" cy="560" r="9" fill="#2a78d6"/>
+    <circle cx="1530" cy="400" r="12" fill="#2a78d6"/>
+    <circle cx="1350" cy="350" r="8" fill="#eb6834"/>
+  </g>
+
+  <!-- Claquette 2022 : orange -->
+  <g transform="translate(1000 500) rotate(-16)">
+    <use href="#semelle" transform="translate(10 14)" fill="#000000" opacity="0.10"/>
+    <use href="#semelle" transform="translate(0 7)" fill="#c4501f"/>
+    <use href="#semelle" fill="#eb6834"/>
+    <use href="#semelle" transform="scale(0.86)" fill="#f2895c"/>
+    <use href="#bride" transform="translate(4 8)" fill="none" stroke="#000000" stroke-opacity="0.12" stroke-width="22" stroke-linecap="round"/>
+    <use href="#bride" fill="none" stroke="#104281" stroke-width="20" stroke-linecap="round"/>
+    <circle cx="-8" cy="-126" r="11" fill="#104281"/>
+  </g>
+
+  <!-- Claquette 2025 : bleue -->
+  <g transform="translate(1210 470) rotate(12) scale(-1 1)">
+    <use href="#semelle" transform="translate(-10 14)" fill="#000000" opacity="0.10"/>
+    <use href="#semelle" transform="translate(0 7)" fill="#104281"/>
+    <use href="#semelle" fill="#2a78d6"/>
+    <use href="#semelle" transform="scale(0.86)" fill="#5d9be3"/>
+    <use href="#bride" transform="translate(-4 8)" fill="none" stroke="#000000" stroke-opacity="0.12" stroke-width="22" stroke-linecap="round"/>
+    <use href="#bride" fill="none" stroke="#eb6834" stroke-width="20" stroke-linecap="round"/>
+    <circle cx="-8" cy="-126" r="11" fill="#eb6834"/>
+  </g>
+</svg>

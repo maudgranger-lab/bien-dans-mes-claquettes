@@ -1,6 +1,29 @@
+# %% [hide-input]
+# Bandeau de titre : même visuel que la page de titre du rapport PDF (rapport/couverture.svg, recopié dans le
+# notebook par scripts/py_to_ipynb.py).
+import base64
+
+from IPython.display import HTML, display
+
+COUVERTURE = """@@inclure:../rapport/couverture.svg@@"""
+fond = "data:image/svg+xml;base64," + base64.b64encode(COUVERTURE.encode("utf-8")).decode("ascii")
+display(HTML(f"""
+<div style="position:relative; aspect-ratio:2/1; max-height:520px; border-radius:6px; overflow:hidden;
+            background:#f7f1e4 url('{fond}') center/cover no-repeat;
+            font-family:system-ui, -apple-system, 'Segoe UI', sans-serif;">
+  <div style="position:absolute; left:0; bottom:0; width:54%; padding:26px 30px 28px;
+              background:linear-gradient(90deg, rgba(252,252,251,0.95) 72%, rgba(252,252,251,0));">
+    <div style="font-size:13px; letter-spacing:0.08em; text-transform:uppercase; font-weight:600; color:#c4501f;">
+      Bien dans mes Claquettes · 2022-2025</div>
+    <h1 style="margin:8px 0 10px; font-size:28px; line-height:1.18; color:#0b0b0b;">
+      Santé, consommations et écrans des élèves de 3ᵉ de la province Sud</h1>
+    <div style="font-size:15px; line-height:1.35; color:#52514e;">
+      situés en France, dans le Pacifique et dans les ODD</div>
+  </div>
+</div>
+"""))
+
 # %% [markdown]
-# # Santé, consommations et écrans des élèves de 3ᵉ de la province Sud
-#
 # L'enquête **« Bien dans mes Claquettes »** (BDMC) interroge tous les élèves de 3ᵉ de la province Sud
 # (Nouvelle-Calédonie) : 2 481 en 2022, 2 411 en 2025. Cet article situe trois de ses thèmes, les consommations,
 # les écrans, et le bien-être avec les violences, par rapport à la France, au Pacifique et aux Objectifs de
@@ -24,10 +47,11 @@
 # questions diffèrent. Les rapprochements entre l'enquête et les autres sources sont des **associations
 # observées**, pas des causes.
 #
-# *Données : ASS-NC pour la province Sud, [2022](https://data.gouv.nc/explore/dataset/bdmc22/) et
-# [2025](https://data.gouv.nc/explore/dataset/bdmc25/), Licence Ouverte v2.0 ; comparateurs publiés (OFDT, BSJ 2025,
-# HBSC 2022, base ODD de l'ONU, UNESCO), sources sous chaque graphique. Les mêmes chiffres alimentent la version PDF
-# de cet article (R, ggplot2). Analyse réalisée avec une équipe d'agents IA, dans le cadre d'un exercice de cours de
+# *Données : enquêtes BDMC 2022 et 2025 de l'ASS-NC pour la province Sud [1, 2], Licence Ouverte v2.0 ; comparateurs
+# publiés : OFDT [3-5], Baromètre Santé Jeune 2025 [6], base ODD de l'ONU [7], HBSC 2022 [8], UNESCO [9], Communauté
+# du Pacifique [10], baromètres de la donnée ouverte [11, 12].*
+#
+# *Les numéros entre crochets renvoient aux références de la section 6. Les mêmes chiffres alimentent la version PDF de cet article (R, ggplot2). Analyse réalisée avec une équipe d'agents IA, dans le cadre d'un exercice de cours de
 # MIAGE.*
 
 # %% [hide-all]
@@ -105,11 +129,12 @@ VICT = ["victime_verbale", "victime_verbale_en_ligne", "victime_physique", "vict
 #
 # *Repères ODD : cibles 3.a (tabac) et 3.5 (alcool, cannabis).*
 #
-# Les consommations sont le seul thème de BDMC qui se compare en 3ᵉ avec d'autres territoires. La
-# [note de l'OFDT sur les élèves de 3ᵉ en 2021](https://en.ofdt.fr/sites/ofdt/files/2023-08/field_media_document-3360-doc_num--explnum_id-32926-.pdf)
-# (enquête EnCLASS) publie quatre indicateurs proches de ceux de BDMC, pour la métropole, La Réunion et la Guyane :
-# même classe, questionnaire rempli en établissement. Aucun chiffre publié ne porte sur la seule 3ᵉ pour les
-# Antilles, la Polynésie française, Wallis-et-Futuna ou les régions françaises.
+# Les consommations sont le seul thème de BDMC qui se compare en 3ᵉ avec d'autres territoires. La note de l'OFDT sur
+# l'enquête EnCLASS 2021 dans les outre-mer [3] publie, pour les élèves de 3ᵉ, quatre indicateurs proches de ceux de
+# BDMC, pour la métropole, La Réunion et la Guyane. Les élèves sont dans la même classe et remplissent le
+# questionnaire en établissement. Pour la Martinique, la note ne donne en 3ᵉ que des expérimentations, sur un
+# échantillon qu'elle juge très peu précis. Aucun chiffre publié ne porte sur la seule 3ᵉ pour la Guadeloupe, la
+# Polynésie française, Wallis-et-Futuna ou les régions françaises.
 
 # %% [markdown]
 # ### 1.1. Face à la métropole, la province Sud est plus haute sur le tabac, le cannabis et la cigarette électronique, proche sur l'alcool
@@ -145,7 +170,7 @@ sub["p"] = sub.k / sub.n
 LIB = {"tabac": "Tabac, 30 jours", "cannabis": "Cannabis, 30 jours",
        "vapotage": "Cigarette électronique,<br>déjà essayée"}  # l'alcool, au même niveau, reste dans le texte
 ps = sub[sub.edition == 2022].assign(territoire="Province Sud 2022")[["territoire", "indicateur", "n", "p"]]
-# Tableau 3 de la note OFDT sur les élèves de 3e en 2021 (valeurs imprimées).
+# Tableau 3, p. 9, de la note OFDT EnCLASS 2021 en outre-mer, référence [3] (valeurs imprimées).
 ofdt = pd.DataFrame({"territoire": ["Métropole 2021", "La Réunion 2021", "Guyane 2021"], "n": [1972, 214, 190],
                      "tabac": [10.2, 7.8, 5.7], "alcool": [31.8, 21.7, 41.2], "cannabis": [3.9, 5.8, 3.1],
                      "vapotage": [34.2, 46.5, 36.9]})
@@ -157,21 +182,24 @@ a1["marge"] = (a1.haut - a1.bas) / 2
 # avec la même échelle pour les trois produits ; le cercle en pointillés vaut 100 %.
 BULLE = {"Province Sud 2022": EDITION[2022], "Métropole 2021": INK2, "La Réunion 2021": "#9a988f", "Guyane 2021": "#cfcdc5"}
 ORANGE_TEXTE = "#c4501f"
-R100, PAS = 10.0, 37.0
+R100, PAS, Y0 = 10.0, 40.0, 30.0
+# Disposition en triangle : tabac et cigarette électronique en haut, cannabis centré en dessous.
+POS = {"tabac": (R100, Y0), "vapotage": (R100 + PAS, Y0), "cannabis": (R100 + PAS / 2, 0.0)}
 fig = go.Figure()
-for i, (ind, lib) in enumerate(LIB.items()):
-    cx = R100 + i * PAS
+for ind, lib in LIB.items():
+    cx, y0 = POS[ind]
     d = a1[a1.indicateur == ind].set_index("territoire")
-    fig.add_shape(type="circle", x0=cx - R100, x1=cx + R100, y0=0, y1=2 * R100, fillcolor="white",
+    fig.add_shape(type="circle", x0=cx - R100, x1=cx + R100, y0=y0, y1=y0 + 2 * R100, fillcolor="white",
                   line=dict(color="#a8a69d", width=1, dash="dot"))
-    fig.add_annotation(x=cx, y=2 * R100 - 1.2, yanchor="top", showarrow=False, text="100 % des élèves de 3ᵉ",
+    fig.add_annotation(x=cx, y=y0 + 2 * R100 - 1.2, yanchor="top", showarrow=False, text="100 % des élèves de 3ᵉ",
                        font=dict(size=11, color=MUTED))
     ordre = d.p.sort_values(ascending=False).index
     for t in ordre:  # la plus grande bulle d'abord, donc derrière
         r = R100 * np.sqrt(d.p[t])
-        fig.add_shape(type="circle", x0=cx - r, x1=cx + r, y0=0, y1=2 * r, fillcolor=BULLE[t], line=dict(color="white", width=1.5))
+        fig.add_shape(type="circle", x0=cx - r, x1=cx + r, y0=y0, y1=y0 + 2 * r, fillcolor=BULLE[t],
+                      line=dict(color="white", width=1.5))
     # Étiquettes à droite, à la hauteur du sommet de chaque bulle, écartées si elles se chevauchent.
-    hauts = [2 * R100 * np.sqrt(d.p[t]) for t in ordre]
+    hauts = [y0 + 2 * R100 * np.sqrt(d.p[t]) for t in ordre]
     ys = hauts[:]
     for j in range(1, len(ys)):
         ys[j] = min(ys[j], ys[j - 1] - 2.3)
@@ -190,22 +218,21 @@ for i, (ind, lib) in enumerate(LIB.items()):
                     customdata=np.stack([[t for t in ordre], [pct(d.p[t]) for t in ordre], [pct(d.marge[t]) for t in ordre],
                                          [f"{int(d.n[t]):,}".replace(",", " ") for t in ordre]], axis=-1),
                     hovertemplate="%{customdata[0]} : %{customdata[1]} (± %{customdata[2]}), %{customdata[3]} élèves<extra></extra>")
-    fig.add_annotation(x=cx - R100, y=2 * R100 + 1.2, xanchor="left", yanchor="bottom", showarrow=False, align="left",
+    fig.add_annotation(x=cx - R100, y=y0 + 2 * R100 + 1.2, xanchor="left", yanchor="bottom", showarrow=False, align="left",
                        text=f"<b>{lib}</b>", font=dict(size=14, color=INK))
     ratio = d.p["Province Sud 2022"] / d.p["Métropole 2021"]
-    fig.add_annotation(x=cx, y=-1.0, yanchor="top", showarrow=False, text=f"<b>{virgule(round(ratio, 1))} fois</b> la métropole",
+    fig.add_annotation(x=cx, y=y0 - 1.0, yanchor="top", showarrow=False, text=f"<b>{virgule(round(ratio, 1))} fois</b> la métropole",
                        font=dict(size=14, color=ORANGE_TEXTE))
-fig.update_xaxes(visible=False, range=[-0.5, 2 * PAS + 2 * R100 + 17])
-fig.update_yaxes(visible=False, range=[-3.5, 2 * R100 + 6], scaleanchor="x", scaleratio=1)
-fig.update_layout(height=330, margin=dict(l=10, r=10, t=10, b=10), showlegend=False)
+fig.update_xaxes(visible=False, range=[-0.5, PAS + 2 * R100 + 17])
+fig.update_yaxes(visible=False, range=[-3.5, Y0 + 2 * R100 + 7], scaleanchor="x", scaleratio=1)
+fig.update_layout(height=640, margin=dict(l=10, r=10, t=10, b=10), showlegend=False)
 fig.show()
 
 # %% [markdown]
 # *Figure 1. – Tabac, cannabis et cigarette électronique chez les élèves de 3ᵉ, province Sud et territoires publiés
 # par l'OFDT.*
 #
-# *Sources : ASS-NC, enquête BDMC 2022 (n = 2 481), [data.gouv.nc](https://data.gouv.nc/explore/dataset/bdmc22/),
-# Licence Ouverte v2.0 ; OFDT, [EnCLASS 2021, note sur les élèves de 3ᵉ](https://en.ofdt.fr/sites/ofdt/files/2023-08/field_media_document-3360-doc_num--explnum_id-32926-.pdf) (n = 1 972, 214, 190). Aire des
+# *Sources : enquête BDMC 2022 [1] (n = 2 481) ; OFDT, EnCLASS 2021 [3], tableau 3, p. 9 (n = 1 972, 214, 190). Aire des
 # bulles proportionnelle à la part d'élèves ; cercle en pointillés = 100 %. Marge d'erreur à 95 % (Wilson) : jusqu'à
 # 7 points à La Réunion et en Guyane, environ 2 points en province Sud et en métropole ; sans doute plus large pour les
 # échantillons en grappes de l'OFDT.*
@@ -218,15 +245,14 @@ sub.assign(p=lambda d: (100 * d.p).round(1))
 # En 2022, la province Sud dépasse nettement la métropole sur le tabac (26,2 % contre 10,2 %), le cannabis (14,4 %
 # contre 3,9 %) et la cigarette électronique (60,3 % contre 34,2 %). Sur l'alcool, les deux niveaux sont proches
 # (32,0 % et 31,8 %). L'écart du cannabis se retrouve en 2025 : 10,1 % en province Sud contre 3,3 % en 3ᵉ dans
-# l'[Hexagone en 2024](https://www.ofdt.fr/sites/ofdt/files/2026-03/note-enclass-2026.pdf) (EnCLASS 2024, étiquette de
-# la figure 9). BDMC interroge les élèves plus tôt dans leur année de 3ᵉ que l'enquête de l'OFDT : si les
+# l'Hexagone en 2024 (EnCLASS 2024 [4], étiquette de la figure 9). BDMC interroge les élèves plus tôt dans leur année de 3ᵉ que l'enquête de l'OFDT : si les
 # consommations augmentent en cours d'année, les niveaux de BDMC pourraient être sous-estimés, sans que l'effet soit
 # chiffrable. Les écarts sur le tabac, le cannabis et la cigarette électronique n'en seraient que plus nets, et
 # l'alcool pourrait être au même niveau ou un peu plus haut qu'en métropole.
 #
-# **Et à 17 ans ?** L'enquête ESCAPAD de l'OFDT est la seule à interroger les jeunes de 17 ans en
+# **Et à 17 ans ?** L'enquête ESCAPAD de l'OFDT [5] est la seule à interroger les jeunes de 17 ans en
 # Nouvelle-Calédonie et dans l'Hexagone, mais pas la même année : 2023 en Nouvelle-Calédonie (360 jeunes), 2022
-# dans l'Hexagone ([note OFDT, tableau 6](https://www.ofdt.fr/sites/ofdt/files/2025-08/note-drom-escapad-2025.pdf)).
+# dans l'Hexagone (tableau 6).
 # L'alcool au cours des 30 derniers jours y vaut 65,1 % en Nouvelle-Calédonie contre 58,6 % dans l'Hexagone, et le
 # cannabis 29,2 % contre 13,9 % ; l'OFDT juge ces deux écarts significatifs. En 3ᵉ, l'alcool n'est pas plus élevé
 # en province Sud ; à 17 ans, il l'est. Cela suggère que l'alcool progresse plus vite entre 14 et 17 ans en
@@ -235,8 +261,7 @@ sub.assign(p=lambda d: (100 * d.p).round(1))
 # mêmes jeunes, ni la même enquête, ni le même territoire (toute la Nouvelle-Calédonie à 17 ans).
 #
 # **Dans le Pacifique français**, le seul tableau publié porte sur des tranches d'âge plus larges, sans la 3ᵉ. Le
-# [rapport du Baromètre Santé Jeune 2025](https://data.gouv.nc/api/explore/v2.1/catalog/datasets/bsj-2025/attachments/barometresantejeune25_1pdf)
-# de l'ASS-NC donne :
+# rapport du Baromètre Santé Jeune 2025 de l'ASS-NC [6] donne :
 #
 # | % | Nouvelle-Calédonie (13-18 ans, 2025) | Polynésie française (13-17 ans, 2024) | Wallis-et-Futuna (13-17 ans, 2023) |
 # |---|---|---|---|
@@ -244,7 +269,7 @@ sub.assign(p=lambda d: (100 * d.p).round(1))
 # | Alcool, 30 jours | 29 | 34 | 47 |
 # | Cannabis, vie entière | 28 | 24 | 7 |
 #
-# *Source : rapport BSJ 2025, p. 56 (tabac), 69 (alcool) et 83 (cannabis), qui reprend les enquêtes GSHS de l'OMS
+# *Source : rapport BSJ 2025 [6], p. 56 (tabac), 69 (alcool) et 83 (cannabis), qui reprend les enquêtes GSHS de l'OMS
 # pour la Polynésie et Wallis.* Ces chiffres situent le contexte et ne se comparent pas directement à la 3ᵉ de la
 # province Sud.
 
@@ -291,7 +316,7 @@ fig.show()
 # %% [markdown]
 # *Figure 2. – Alcool pur consommé par habitant de 15 ans ou plus, 2010-2024 (indicateur ODD 3.5.2).*
 #
-# *Source : ONU, [base mondiale des indicateurs ODD](https://unstats.un.org/SDGAPI/swagger/), indicateur 3.5.2, série `SH_ALC_CONSPT`
+# *Source : ONU, base mondiale des indicateurs ODD [7], indicateur 3.5.2, série `SH_ALC_CONSPT`
 # (estimations modélisées par l'OMS, GISAH), extraite le 8 novembre 2026. Valeurs 2024 identiques à 2023 pour tous
 # ces territoires : estimation reportée probable. Adultes, pas élèves : repère de contexte, pas comparaison.*
 
@@ -367,7 +392,7 @@ fig.show()
 # %% [markdown]
 # *Figure 3. – Temps d'écran déclaré par les élèves de 3ᵉ en 2025, selon le genre.*
 #
-# *Source : ASS-NC, enquête BDMC 2025, questions SD1 et SD2, élèves ayant répondu « fille » ou « garçon »
+# *Source : enquête BDMC 2025 [2], questions SD1 et SD2, élèves ayant répondu « fille » ou « garçon »
 # (effectifs entre parenthèses ; 13 « autre » et 13 non-réponses écartés). Temps déclaré par l'élève, non mesuré.
 # Question non posée en 2022 : aucune évolution n'est mesurable.*
 
@@ -386,8 +411,8 @@ e.pivot_table(index=["question", "classe"], columns="genre", values="p").round(3
 # son intervalle de confiance à 95 % contient 0.
 #
 # BDMC ne mesure pas l'usage problématique des réseaux sociaux. Pour
-# situer la Nouvelle-Calédonie, on passe par le Baromètre Santé Jeune (BSJ) 2025 de l'ASS-NC, qui utilise la même
-# échelle que l'enquête internationale HBSC coordonnée par l'OMS : la *Social Media Disorder Scale*, neuf questions
+# situer la Nouvelle-Calédonie, on passe par le Baromètre Santé Jeune (BSJ) 2025 de l'ASS-NC [6], qui utilise la même
+# échelle que l'enquête internationale HBSC coordonnée par l'OMS [8] : la *Social Media Disorder Scale*, neuf questions
 # en oui ou non, avec un usage dit problématique à partir de six « oui ».
 
 # %% [markdown]
@@ -452,9 +477,9 @@ fig.show()
 # *Figure 4. – Part des jeunes en usage problématique des réseaux sociaux (au moins 6 symptômes sur 9, échelle
 # SMDS).*
 #
-# *Sources : ASS-NC, [Baromètre Santé Jeune 2025, rapport](https://data.gouv.nc/api/explore/v2.1/catalog/datasets/bsj-2025/attachments/barometresantejeune25_1pdf) (10-18 ans, toute la Nouvelle-Calédonie) ;
-# [OMS Europe, HBSC 2021/2022, vol. 6](https://iris.who.int/server/api/core/bitstreams/f787fae6-e564-477c-a0e6-d54f24b38f0b/content), annexe p. 26-27 (élèves de 11, 13 et 15 ans ; moyenne de 44 pays
-# et régions). Valeurs publiées, sans intervalle de confiance.*
+# *Sources : rapport du Baromètre Santé Jeune 2025 [6] (10-18 ans, toute la Nouvelle-Calédonie) ; OMS Europe, HBSC
+# 2021/2022, vol. 6 [8], annexe p. 26-27 (élèves de 11, 13 et 15 ans ; moyenne de 44 pays et régions). Valeurs
+# publiées, sans intervalle de confiance.*
 
 # %% [hide-input]
 s[["territoire", "source", "age", "sexe", "valeur_pct", "precision"]]
@@ -547,7 +572,7 @@ fig.show()
 # *Figure 5. – Estime de soi et envie de se faire du mal selon le nombre de types de violences subies, 2025.*
 #
 # *Types de violences subies en 12 mois : verbale, verbale en ligne, physique, sexuelle. Traits : intervalle de
-# confiance à 95 %. Source : ASS-NC, enquête BDMC 2025, 2 394 filles et garçons. Association observée une seule
+# confiance à 95 %. Source : enquête BDMC 2025 [2], 2 394 filles et garçons. Association observée une seule
 # fois : pas un lien de cause.*
 
 # %% [hide-input]
@@ -564,8 +589,8 @@ bv[["genre", "x", "n_score", "score_moyen", "n_mal_soi", "p", "bas", "haut"]].ro
 #
 # *Pour un élève concerné, en parler à un adulte de confiance ou à l'infirmerie du collège peut aider.*
 #
-# **Situer ces chiffres ?** Aucune autre enquête ne pose les mêmes questions. Le Baromètre Santé Jeune 2025 (BSJ)
-# et les enquêtes de l'OMS en Polynésie française et à Wallis-et-Futuna (GSHS) mesurent les idées suicidaires
+# **Situer ces chiffres ?** Aucune autre enquête ne pose les mêmes questions. Le Baromètre Santé Jeune 2025 (BSJ) [6]
+# et les enquêtes de l'OMS en Polynésie française et à Wallis-et-Futuna (GSHS, citées d'après [6]) mesurent les idées suicidaires
 # sérieuses et les tentatives de suicide au cours des 12 derniers mois, que BDMC ne mesure pas :
 #
 # | % | Nouvelle-Calédonie (13-18 ans, 2025) | Polynésie française (13-17 ans, 2024) | Wallis-et-Futuna (13-17 ans, 2023) |
@@ -573,8 +598,8 @@ bv[["genre", "x", "n_score", "score_moyen", "n_mal_soi", "p", "bas", "haut"]].ro
 # | A sérieusement envisagé de se suicider | 14 | 19 | 25 |
 # | A fait une tentative de suicide | 8 | 19 | 22 |
 #
-# *Source : [rapport du Baromètre Santé Jeune 2025](https://data.gouv.nc/api/explore/v2.1/catalog/datasets/bsj-2025/attachments/barometresantejeune25_1pdf)
-# (ASS-NC), p. 101-102, qui reprend les enquêtes GSHS pour la Polynésie et Wallis.*
+# *Source : rapport du Baromètre Santé Jeune 2025 [6], p. 101-102, qui reprend les enquêtes GSHS pour la Polynésie et
+# Wallis.*
 #
 # Ces chiffres ne se comparent pas aux 29,4 % de BDMC : « envie de me faire du mal » n'est pas une idée suicidaire,
 # et les âges diffèrent. Ils ne permettent pas non plus de classer les trois territoires : les tranches d'âge
@@ -585,7 +610,7 @@ bv[["genre", "x", "n_score", "score_moyen", "n_mal_soi", "p", "bas", "haut"]].ro
 # %% [markdown]
 # ## 4. La Nouvelle-Calédonie dans les données des Nations unies
 #
-# Les ODD sont suivis par une base mondiale d'indicateurs, tenue par la Division de statistique de l'ONU. Que
+# Les ODD sont suivis par une base mondiale d'indicateurs, tenue par la Division de statistique de l'ONU [7]. Que
 # contient-elle sur la Nouvelle-Calédonie, comparée à la France, aux autres outre-mer et à ses voisins du Pacifique ?
 # Le nombre d'observations disponibles par objectif donne une première réponse.
 
@@ -632,8 +657,8 @@ fig.show()
 # %% [markdown]
 # *Figure 6. – Observations disponibles dans la base ODD de l'ONU, par objectif et par territoire.*
 #
-# *Source : nombre d'observations de la base mondiale des indicateurs ODD, par objectif ([API SDG de l'ONU](https://unstats.un.org/SDGAPI/swagger/),
-# `Goal/Data`, 8 novembre 2026). Un compte d'observations, pas d'indicateurs : une série longue pèse plus qu'une
+# *Source : nombre d'observations de la base mondiale des indicateurs ODD [7], par objectif (requête `Goal/Data`,
+# 8 novembre 2026). Un compte d'observations, pas d'indicateurs : une série longue pèse plus qu'une
 # série courte. Échelle des couleurs logarithmique.*
 
 # %% [hide-input]
@@ -653,7 +678,7 @@ m.loc[["New Caledonia", "France", "French Polynesia", "Wallis and Futuna", "Réu
 # Le compte ne dit pas quels indicateurs manquent. Le tableau suivant reprend, pour les indicateurs ONU les plus
 # proches des thèmes de cet article, les années disponibles par territoire.
 #
-# *Tableau 1. – Années disponibles dans la base ODD de l'ONU (et, pour 4.a.2, de l'UNESCO), par territoire.*
+# *Tableau 1. – Années disponibles dans la base ODD de l'ONU [7] (et, pour 4.a.2, de l'UNESCO [9]), par territoire.*
 
 # %% [hide-input]
 couv = pd.read_csv(EXT("couverture_odd.csv"))
@@ -663,12 +688,20 @@ couv.drop(columns="serie").set_index(["theme", "indicateur_onu", "libelle"])
 # Pour la Nouvelle-Calédonie, la base ODD de l'ONU ne contient, sur ces thèmes, que **l'alcool consommé par les
 # adultes** (3.5.2) et les **homicides de 2006 à 2009** (16.1.1). Le tabac (3.a.1), la mortalité par suicide (3.4.2)
 # et les violences subies (16.1.3) n'y figurent ni pour la Nouvelle-Calédonie, ni pour la Polynésie française, ni
-# pour Wallis-et-Futuna. L'indicateur de l'UNESCO sur le harcèlement des élèves (4.a.2) n'a qu'une valeur pour la
+# pour Wallis-et-Futuna. L'indicateur de l'UNESCO sur le harcèlement des élèves (4.a.2) [9] n'a qu'une valeur pour la
 # Polynésie (2015) et aucune pour la Nouvelle-Calédonie. Aucun indicateur ODD ne porte sur les écrans.
 #
-# La [base ODD de la Communauté du Pacifique](https://pacificdata.org/data/dataset/sdg-country-package-for-new-caledonia-dv-sdg-nc)
-# (Pacific Data Hub) suit la Nouvelle-Calédonie de plus près, mais aucune série sur le tabac ou sur les violences
+# La base ODD de la Communauté du Pacifique (Pacific Data Hub) [10] suit la Nouvelle-Calédonie de plus près, mais aucune série sur le tabac ou sur les violences
 # subies (16.1.3) n'y a été repérée pour ce territoire.
+#
+# **Les baromètres de la donnée ouverte couvrent peu le Pacifique.** Le Global Data Barometer [11] (109 pays,
+# enquête de 2021) et l'Open Data Barometer [12] (92 pays, 2016) évaluent l'ouverture des données publiques pays par
+# pays. Aucun État ni territoire insulaire du Pacifique n'y figure : l'Océanie n'y est représentée que par l'Australie
+# et la Nouvelle-Zélande. Aucun des deux n'a examiné BDMC. Selon notre lecture des critères du Global Data Barometer,
+# BDMC est une donnée ouverte au sens strict : gratuite, téléchargeable en entier, lisible par une machine et sous
+# licence ouverte. Seuls 10,63 % des jeux de données examinés par ce baromètre remplissent ces quatre critères. Ces
+# baromètres portent sur les données publiques en général, pas sur la santé
+# des jeunes, et leurs chiffres datent de 2016 et de 2021.
 #
 # **Ce que BDMC apporte, et ce qui manquerait.** BDMC est l'une des rares sources chiffrées sur les adolescents de
 # la province Sud. Elle ne remplace pas les indicateurs officiels, qui visent d'autres populations (les 15 ans ou
@@ -696,19 +729,62 @@ couv.drop(columns="serie").set_index(["theme", "indicateur_onu", "libelle"])
 #   rapports. Le CSV ouvert du BSJ ne reproduit pas exactement les chiffres publiés : seuls ceux-ci sont cités.
 # - **Une base ONU modélisée et datée.** Beaucoup de valeurs sont des estimations de l'OMS ou de l'UNESCO ; les
 #   extractions datent du 8 novembre 2026 et peuvent évoluer.
+# - **Des baromètres de la donnée ouverte anciens.** Ils datent de 2016 et de 2021 et portent sur les données
+#   publiques en général, pas sur la santé.
 
 
 # %% [markdown]
-# ## 6. Sources
+# ## 6. Références
 #
-# - ASS-NC pour la province Sud, enquêtes « Bien dans mes Claquettes » [2022](https://data.gouv.nc/explore/dataset/bdmc22/) et
-#   [2025](https://data.gouv.nc/explore/dataset/bdmc25/), Licence Ouverte v2.0.
-# - OFDT, [EnCLASS 2021, note sur les élèves de 3ᵉ](https://en.ofdt.fr/sites/ofdt/files/2023-08/field_media_document-3360-doc_num--explnum_id-32926-.pdf) ;
-#   [EnCLASS 2024](https://www.ofdt.fr/sites/ofdt/files/2026-03/note-enclass-2026.pdf) ;
-#   [ESCAPAD 2023 dans les outre-mer](https://www.ofdt.fr/sites/ofdt/files/2025-08/note-drom-escapad-2025.pdf).
-# - ASS-NC, [rapport du Baromètre Santé Jeune 2025](https://data.gouv.nc/api/explore/v2.1/catalog/datasets/bsj-2025/attachments/barometresantejeune25_1pdf).
-# - OMS Europe, [HBSC 2021/2022, vol. 6](https://iris.who.int/server/api/core/bitstreams/f787fae6-e564-477c-a0e6-d54f24b38f0b/content), annexe p. 26-27.
-# - UNESCO-ISU, [indicateur 4.a.2](https://api.uis.unesco.org/api/public/data/indicators?indicator=PER.BULLIED.2&geoUnit=FRA) (`PER.BULLIED.2`), extraction du 8 novembre 2026.
-# - Nations unies, [API de la base mondiale des indicateurs ODD](https://unstats.un.org/SDGAPI/swagger/), extraction du 8 novembre 2026.
-# - Détail des comparaisons et de leurs limites : `reports/Propositions article final - comparaisons et ODD.md` dans le
-#   dépôt du projet.
+# Les numéros entre crochets du texte et des sources de figures renvoient à cette liste, dans l'ordre de première
+# citation.
+#
+# **[1]** Agence sanitaire et sociale de la Nouvelle-Calédonie (ASS-NC). *Étude « Bien dans mes Claquettes 2022 »*
+# [jeu de données]. data.gouv.nc, mis à jour le 6 décembre 2024. Licence Ouverte v2.0.
+# <https://data.gouv.nc/explore/dataset/bdmc22/>
+#
+# **[2]** Agence sanitaire et sociale de la Nouvelle-Calédonie (ASS-NC). *Étude « Bien dans mes Claquettes 2025 »*
+# [jeu de données]. data.gouv.nc, mis à jour le 10 juillet 2026. Licence Ouverte v2.0.
+# <https://data.gouv.nc/explore/dataset/bdmc25/>
+#
+# **[3]** Philippon A., Brissot A., Spilka S. *Usages de drogues chez les adolescents en Martinique, en Guyane et à
+# La Réunion*. Paris : OFDT, coll. Notes, juin 2022, 11 p. (enquête EnCLASS 2021 ; tableau 3, p. 9 : élèves de 3ᵉ).
+# <https://en.ofdt.fr/sites/ofdt/files/2023-08/field_media_document-3360-doc_num--explnum_id-32926-.pdf>
+#
+# **[4]** Spilka S., Philippon A., Le Nézet O., Janssen E. *Les usages et perceptions des substances psychoactives
+# chez les collégiens et les lycéens. Résultats EnCLASS 2024*. Paris : OFDT, coll. Notes de résultats, février 2026,
+# 20 p. <https://www.ofdt.fr/sites/ofdt/files/2026-03/note-enclass-2026.pdf>
+#
+# **[5]** Spilka S., Le Nézet O., Janssen E., Philippon A. *Usages de substances psychoactives à 17 ans en outre-mer.
+# Analyse de l'enquête ESCAPAD 2023*. Paris : OFDT, coll. Notes de résultats, juillet 2025, 19 p.
+# <https://www.ofdt.fr/sites/ofdt/files/2025-08/note-drom-escapad-2025.pdf>
+#
+# **[6]** Magnat E., avec la collaboration de Hartmann E. *Baromètre santé jeune 2025. Enquête sur la santé des
+# collégiens et lycéens de Nouvelle-Calédonie (10-18 ans). Résultats descriptifs*. Nouméa : ASS-NC, s. d., 180 p.
+# Reprend les enquêtes GSHS de l'OMS pour la Polynésie française et Wallis-et-Futuna.
+# <https://data.gouv.nc/api/explore/v2.1/catalog/datasets/bsj-2025/attachments/barometresantejeune25_1pdf>
+#
+# **[7]** Nations unies, Division de statistique. *Global SDG Indicators Database* [base de données en ligne, API].
+# New York : ONU. Extraction du 8 novembre 2026. <https://unstats.un.org/SDGAPI/swagger/>
+#
+# **[8]** Boniel-Nissim M., Marino C., Galeotti T., Blinka L., Ozoliņa K., Craig W. *et al.* *A focus on adolescent
+# social media use and gaming in Europe, central Asia and Canada. Health Behaviour in School-aged Children
+# international report from the 2021/2022 survey, volume 6*. Copenhague : Bureau régional de l'OMS pour l'Europe,
+# 2024 (annexe, p. 26-27). <https://iris.who.int/server/api/core/bitstreams/f787fae6-e564-477c-a0e6-d54f24b38f0b/content>
+#
+# **[9]** Institut de statistique de l'UNESCO (ISU). *Indicateur ODD 4.a.2, série `PER.BULLIED.2`* [données en
+# ligne, API]. Montréal : ISU. Extraction du 8 novembre 2026.
+# <https://api.uis.unesco.org/api/public/data/indicators?indicator=PER.BULLIED.2&geoUnit=FRA>
+#
+# **[10]** Communauté du Pacifique (CPS), Statistics for Development Division. *SDG country package for New
+# Caledonia* [jeu de données]. Pacific Data Hub, mis à jour le 5 novembre 2026.
+# <https://pacificdata.org/data/dataset/sdg-country-package-for-new-caledonia-dv-sdg-nc>
+#
+# **[11]** Davies T., Fumega S., avec des contributions de Gray J. *Global Data Barometer. First Edition Report*.
+# Iniciativa Latinoamericana por los Datos Abiertos (ILDA), 2022. DOI : 10.5281/zenodo.6488349. <https://doi.org/10.5281/zenodo.6488349>
+#
+# **[12]** World Wide Web Foundation. *Open Data Barometer. Global Report, Third Edition*. Avril 2016, licence
+# CC BY 4.0. <https://opendatabarometer.org>
+#
+# *Détail des comparaisons et de leurs limites : `reports/Propositions article final - comparaisons et ODD.md` dans le
+# dépôt du projet.*

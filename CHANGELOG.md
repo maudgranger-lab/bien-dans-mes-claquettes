@@ -8,9 +8,19 @@ Refonte visuelle de l'article final, en cours. Aucun chiffre ne change.
 
 Versions Kaggle correspondantes (privées) : article `maudgranger/bdmc-sante-consommations-et-ecrans` **version 5**.
 
+### Ajouté
+
+- Page de titre du rapport PDF avec un visuel (`rapport/couverture.svg` : claquettes orange 2022 et bleue 2025, lagon, bulles de la figure 1) ; le même visuel sert de bandeau de titre à l'article Kaggle. Gabarit `rapport/typst-show.typ` ; `py_to_ipynb.py` accepte `@@inclure:<chemin>@@` pour embarquer le visuel dans le notebook.
+- Section 4 : paragraphe sur les baromètres de la donnée ouverte (Global Data Barometer 2022, Open Data Barometer 2016), qui ne couvrent aucun territoire insulaire du Pacifique.
+
 ### Modifié
 
-- Figure 1 (consommations) en bulles imbriquées, dans l'article Kaggle et le rapport PDF : surface proportionnelle à la part d'élèves, cercle de référence à 100 %, rapport à la métropole écrit sous chaque produit, marge d'erreur dans la légende. L'alcool, au même niveau qu'en métropole, sort du graphique et reste dans le texte.
+- Figure 1 (consommations) en bulles imbriquées, dans l'article Kaggle et le rapport PDF : surface proportionnelle à la part d'élèves, cercle de référence à 100 %, rapport à la métropole écrit sous chaque produit, marge d'erreur dans la légende. L'alcool, au même niveau qu'en métropole, sort du graphique et reste dans le texte. Disposition en triangle (tabac et cigarette électronique en haut, cannabis dessous) pour des étiquettes lisibles.
+- Sources citées par renvois numérotés [1] à [12] dans le texte et sous les figures, avec une section « Références » complète (auteurs, titre, éditeur, date, lien) en fin d'article, identique dans les deux versions.
+
+### Corrigé
+
+- La source de la figure 1 est la note OFDT « Usages de drogues chez les adolescents en Martinique, en Guyane et à La Réunion » (juin 2022, tableau 3, p. 9), et non une note sur les seuls élèves de 3ᵉ. Les chiffres ne changent pas.
 
 ## [0.5.0] – 2026-11-16 – Article final : France, Pacifique et ODD
 
