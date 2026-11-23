@@ -6,7 +6,7 @@ Toutes les versions du projet, de la plus récente à la plus ancienne. Règles 
 
 Refonte visuelle de l'article final, rapport d'exercice et premiers fichiers d'interopérabilité. Aucun chiffre de `harmonise` ne change.
 
-Versions Kaggle correspondantes (privées) : article `maudgranger/bdmc-sante-consommations-et-ecrans` **version 5** (bulles imbriquées), **version 6** (page de titre, triangle, références numérotées).
+Versions Kaggle correspondantes (privées) : article `maudgranger/bdmc-sante-consommations-et-ecrans` **version 5** (bulles imbriquées), **version 6** (page de titre, triangle, références numérotées), **version 7** (remarques du professeur).
 
 ### Ajouté
 
