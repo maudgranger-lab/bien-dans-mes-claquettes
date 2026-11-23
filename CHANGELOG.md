@@ -17,13 +17,17 @@ Versions Kaggle correspondantes (privées) : article `maudgranger/bdmc-sante-con
 - `scripts/marges_exercice.py` : intervalles de confiance (Wilson) des chiffres BDMC cités dans le rapport d'exercice et des rapports à la métropole (Katz).
 - `scripts/validation/` : validation du dictionnaire DDI contre le schéma XSD officiel DDI-Codebook 2.5 (Java, sans dépendance) et de la fiche DCAT contre les contraintes SHACL de DCAT-AP 3.0 (`pyshacl`, dépendance à part dans `requirements-validation.txt`). Les deux fichiers sont valides : 0 erreur XSD, fiche conforme DCAT-AP.
 - Rapport d'exercice : section sur le niveau juridique et la gouvernance de l'interopérabilité (qui publie, jusqu'où, qui fait respecter les standards), cercles numérotés dans la figure de synthèse.
-- Carrousel de 4 images carrées pour les réseaux sociaux et l'équipe pédagogique (`rapport/carrousel.R`, `rapport/carrousel.typ`, images dans `rapport/carrousel/`).
+- Carrousel de 4 images carrées pour les réseaux sociaux (`rapport/carrousel.R`, `rapport/carrousel.typ`, images dans `rapport/carrousel/`).
 - Visuel de couverture : îlot et phare Amédée, carte de la Nouvelle-Calédonie sur la claquette bleue. Gabarit Typst : en-têtes de tableau en gras, liens colorés, page de garde avec résumé quand le document en a un.
 
 ### Modifié
 
 - Figure 1 (consommations) en bulles imbriquées, dans l'article Kaggle et le rapport PDF : surface proportionnelle à la part d'élèves, cercle de référence à 100 %, rapport à la métropole écrit sous chaque produit, marge d'erreur dans la légende. L'alcool, au même niveau qu'en métropole, sort du graphique et reste dans le texte. Disposition en triangle (tabac et cigarette électronique en haut, cannabis dessous) pour des étiquettes lisibles.
 - Sources citées par renvois numérotés [1] à [12] dans le texte et sous les figures, avec une section « Références » complète (auteurs, titre, éditeur, date, lien) en fin d'article, identique dans les deux versions.
+
+- Noms des documents PDF : le rapport d'exercice `rapport/bdmc_exercice.qmd` devient `rapport/bdmc_rapport.qmd`, l'ancien rapport d'analyse `rapport/bdmc_rapport.qmd` devient `rapport/bdmc_article.qmd` (version PDF de l'article Kaggle).
+- Rapport : chapitres et sous-chapitres non numérotés (renvois internes par titre) ; les sept cases des recommandations ont toutes la même hauteur. La métropole n'est plus présentée comme « la seule comparaison solide » (il y en a deux, avec les outre-mer), et l'idée « plus on s'éloigne, moins on compare » est remplacée par « le plus proche n'est pas le plus comparable » (démarche en cercles, synthèse, conclusion).
+- Carrousel réorganisé pour les institutions et le public intéressé par l'open data calédonien : le constat « 2 comparaisons solides sur 17 » dès l'image 1, en image 2 « Presque partout, la comparaison s'arrête » et ses raisons (questions, âges, années), la comparaison avec la métropole en image 3 avec quatre étiquettes de même taille, ce que les institutions peuvent faire en image 4 ; sigles explicités, ratios présentés comme des ordres de grandeur. Chiffres relus par l'agent `relecteur-analyse`.
 
 - Rapport d'analyse et article Kaggle, à la suite des remarques du professeur (23 novembre 2026) : sous-titre qui nomme la Nouvelle-Calédonie, résumé et page de garde du rapport d'exercice, encadré sur la province Sud, ni table des matières ni sections numérotées, figure des consommations en barres (quatre produits, alcool compris), figure des écrans fusionnée sur deux seuils communs (2 h et 6 h), figure bien-être réduite au pourcentage « envie de me faire du mal », HBSC expliqué, section réseaux sociaux raccourcie, synthèse « En résumé », tournures « X, pas Y » reformulées.
 

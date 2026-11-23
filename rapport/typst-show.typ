@@ -1,7 +1,7 @@
-// Gabarit local qui remplace typst-show.typ de Quarto (template-partials dans bdmc_rapport.qmd et bdmc_exercice.qmd).
+// Gabarit local qui remplace typst-show.typ de Quarto (template-partials dans bdmc_article.qmd et bdmc_rapport.qmd).
 // Il ajoute une page de titre (visuel couverture.svg, titre, sous-titre) avant le rapport ; le bloc de titre de
 // Quarto n'est plus affiché. Deux mises en page :
-// - sans `abstract` : autrice et date sous le sous-titre (rapport d'analyse) ;
+// - sans `abstract` : autrice et date sous le sous-titre (article d'analyse) ;
 // - avec `abstract` : autrice, contributeurs (`en-tete`) et date en en-tête de page, puis le résumé, le lien vers
 //   les ODD et les icônes des objectifs utilisés (`odd`, liste de numéros ; fichiers odd/odd_XX.png).
 #set document(title: [$title$], author: "$for(by-author)$$it.name.literal$$sep$, $endfor$")

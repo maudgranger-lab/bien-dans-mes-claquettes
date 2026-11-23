@@ -2,7 +2,7 @@
 # Usage (depuis rapport/) : pixi run Rscript carrousel.R
 # Écrit carrousel/cercles.png et carrousel/metropole.png, puis carrousel.typ compose les 4 images :
 #   pixi run quarto typst compile carrousel.typ "carrousel/carrousel-{p}.png" --ppi 144
-# Chiffres repris du rapport d'exercice (bdmc_exercice.qmd), eux-mêmes vérifiés dans l'article d'analyse.
+# Chiffres repris du rapport d'exercice (bdmc_rapport.qmd), eux-mêmes vérifiés dans l'article d'analyse.
 library(ggplot2)
 library(dplyr)
 library(tibble)

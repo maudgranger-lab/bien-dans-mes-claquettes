@@ -1,4 +1,4 @@
-"""Marges d'erreur des chiffres BDMC cités dans le rapport d'exercice (rapport/bdmc_exercice.qmd).
+"""Marges d'erreur des chiffres BDMC cités dans le rapport d'exercice (rapport/bdmc_rapport.qmd).
 
 Recalcule chaque part avec son intervalle de confiance à 95 % (Wilson, comme l'article), puis les rapports
 province Sud / métropole avec un intervalle sur le log du rapport (méthode de Katz), à partir des effectifs

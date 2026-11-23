@@ -29,7 +29,8 @@ python -I scripts/py_to_ipynb.py notebook/bdmc_article_final.py notebook/bdmc_ar
 BDMC_DB=data/build/bdmc.duckdb BDMC_EXT="research_notes/Article final - comparaisons et ODD" python -I scripts/run_notebook.py notebook/bdmc_article_final.ipynb data/build/final_exec.ipynb data/build/final_sorties.txt
 python -I scripts/couverture_odd.py "research_notes/Article final - comparaisons et ODD"  # tableau de couverture ODD
 python -I scripts/export_rapport.py data/build/bdmc.duckdb data/build/rapport  # tables du rapport PDF
-cd rapport && pixi run quarto render bdmc_rapport.qmd           # rapport/bdmc_rapport.pdf
+cd rapport && pixi run quarto render bdmc_article.qmd           # rapport/bdmc_article.pdf (article)
+cd rapport && pixi run quarto render bdmc_rapport.qmd           # rapport/bdmc_rapport.pdf (rapport)
 ```
 
 Le notebook s'adresse à des analystes : chaque cellule de code porte `# %% [hide-input]` (sortie visible) ou `# %% [hide-all]` (préparation), et chaque graphique est précédé d'une cellule markdown « **Lecture du graphique** ».
