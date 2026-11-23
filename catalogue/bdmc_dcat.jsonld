@@ -4,47 +4,133 @@
     "dct": "http://purl.org/dc/terms/",
     "foaf": "http://xmlns.com/foaf/0.1/",
     "prov": "http://www.w3.org/ns/prov#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
     "xsd": "http://www.w3.org/2001/XMLSchema#"
   },
   "@type": "dcat:Catalog",
-  "dct:title": "Catalogue du projet Bien dans mes Claquettes 2022-2025",
-  "dct:language": "fr",
+  "@id": "urn:bdmc:catalogue",
+  "dct:title": {
+    "@value": "Catalogue du projet Bien dans mes Claquettes 2022-2025",
+    "@language": "fr"
+  },
+  "dct:description": {
+    "@value": "Jeux de données du projet d'exercice MIAGE sur l'enquête « Bien dans mes Claquettes » : base harmonisée et enquêtes sources de l'ASS-NC.",
+    "@language": "fr"
+  },
+  "dct:publisher": {
+    "@id": "urn:bdmc:agent:projet",
+    "@type": "foaf:Agent",
+    "foaf:name": "Maud Granger (cheffe de projet), avec Claude Code"
+  },
+  "dct:language": {
+    "@id": "http://publications.europa.eu/resource/authority/language/FRA",
+    "@type": "dct:LinguisticSystem"
+  },
   "dcat:dataset": [
     {
-      "@id": "#bdmc-2022-2025",
+      "@id": "urn:bdmc:dataset:harmonise-2022-2025",
       "@type": "dcat:Dataset",
-      "dct:title": "Bien dans mes Claquettes 2022-2025 : base harmonisée",
-      "dct:description": "Les deux éditions de l'enquête « Bien dans mes Claquettes » (élèves de 3e de la province Sud, Nouvelle-Calédonie) réunies dans une base DuckDB, avec une table de 49 indicateurs harmonisés et leur niveau de comparabilité.",
-      "dct:creator": {
-        "@type": "foaf:Person",
+      "dct:title": {
+        "@value": "Bien dans mes Claquettes 2022-2025 : base harmonisée",
+        "@language": "fr"
+      },
+      "dct:description": {
+        "@value": "Les deux éditions de l'enquête « Bien dans mes Claquettes » (élèves de 3e de la province Sud, Nouvelle-Calédonie) réunies dans une base DuckDB, avec une table de 49 indicateurs harmonisés et leur niveau de comparabilité.",
+        "@language": "fr"
+      },
+      "dct:publisher": {
+        "@id": "urn:bdmc:agent:projet",
+        "@type": "foaf:Agent",
         "foaf:name": "Maud Granger (cheffe de projet), avec Claude Code"
       },
-      "dct:license": {
-        "@id": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
+      "dct:creator": {
+        "@id": "urn:bdmc:agent:projet",
+        "@type": "foaf:Agent",
+        "foaf:name": "Maud Granger (cheffe de projet), avec Claude Code"
       },
-      "dct:spatial": "Province Sud, Nouvelle-Calédonie",
-      "dct:temporal": [
-        "2022",
-        "2025"
+      "dcat:theme": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/HEAL",
+          "@type": "skos:Concept",
+          "skos:prefLabel": {
+            "@value": "Santé",
+            "@language": "fr"
+          }
+        },
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/SOCI",
+          "@type": "skos:Concept",
+          "skos:prefLabel": {
+            "@value": "Population et société",
+            "@language": "fr"
+          }
+        }
       ],
+      "dct:spatial": {
+        "@id": "http://publications.europa.eu/resource/authority/country/NCL",
+        "@type": "dct:Location",
+        "skos:prefLabel": {
+          "@value": "Nouvelle-Calédonie (province Sud)",
+          "@language": "fr"
+        }
+      },
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": {
+          "@value": "2022",
+          "@type": "xsd:gYear"
+        },
+        "dcat:endDate": {
+          "@value": "2025",
+          "@type": "xsd:gYear"
+        }
+      },
       "dct:modified": {
-        "@value": "2026-11-16T05:31:30+00:00",
-        "@type": "xsd:dateTime"
+        "@value": "2026-11-16",
+        "@type": "xsd:date"
       },
       "dcat:version": "0.5.0",
       "dcat:keyword": [
-        "adolescents",
-        "santé",
-        "consommations",
-        "écrans",
-        "violences",
-        "bien-être",
-        "Nouvelle-Calédonie",
-        "ODD"
+        {
+          "@value": "adolescents",
+          "@language": "fr"
+        },
+        {
+          "@value": "santé",
+          "@language": "fr"
+        },
+        {
+          "@value": "consommations",
+          "@language": "fr"
+        },
+        {
+          "@value": "écrans",
+          "@language": "fr"
+        },
+        {
+          "@value": "violences",
+          "@language": "fr"
+        },
+        {
+          "@value": "bien-être",
+          "@language": "fr"
+        },
+        {
+          "@value": "Nouvelle-Calédonie",
+          "@language": "fr"
+        },
+        {
+          "@value": "ODD",
+          "@language": "fr"
+        }
       ],
+      "dct:language": {
+        "@id": "http://publications.europa.eu/resource/authority/language/FRA",
+        "@type": "dct:LinguisticSystem"
+      },
       "dct:conformsTo": {
-        "@id": "ddi:codebook:2_5",
-        "dct:title": "DDI-Codebook 2.5 (dictionnaire des variables)"
+        "@id": "https://ddialliance.org/Specification/DDI-Codebook/2.5/",
+        "@type": "dct:Standard"
       },
       "prov:wasDerivedFrom": [
         {
@@ -56,60 +142,174 @@
       ],
       "dcat:distribution": [
         {
+          "@id": "urn:bdmc:distribution:bdmc.duckdb",
           "@type": "dcat:Distribution",
-          "dct:title": "Base complète",
-          "dcat:downloadURL": "bdmc.duckdb",
-          "dct:format": "DuckDB (stockage v1.0.0)"
+          "dct:title": {
+            "@value": "Base complète (DuckDB, stockage v1.0.0)",
+            "@language": "fr"
+          },
+          "dcat:accessURL": {
+            "@id": "https://www.kaggle.com/datasets/maudgranger/bien-dans-mes-claquettes"
+          },
+          "dct:license": {
+            "@id": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+            "@type": "dct:LicenseDocument"
+          },
+          "dct:description": {
+            "@value": "Accès par le dataset Kaggle du projet, aujourd'hui privé : adresse à remplacer lors d'une publication.",
+            "@language": "fr"
+          }
         },
         {
+          "@id": "urn:bdmc:distribution:harmonise.parquet",
           "@type": "dcat:Distribution",
-          "dct:title": "Indicateurs harmonisés",
-          "dcat:downloadURL": "harmonise.parquet",
-          "dcat:mediaType": "application/vnd.apache.parquet"
+          "dct:title": {
+            "@value": "Indicateurs harmonisés",
+            "@language": "fr"
+          },
+          "dcat:accessURL": {
+            "@id": "https://www.kaggle.com/datasets/maudgranger/bien-dans-mes-claquettes"
+          },
+          "dct:license": {
+            "@id": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+            "@type": "dct:LicenseDocument"
+          },
+          "dct:description": {
+            "@value": "Accès par le dataset Kaggle du projet, aujourd'hui privé : adresse à remplacer lors d'une publication.",
+            "@language": "fr"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/PARQUET",
+            "@type": "dct:MediaTypeOrExtent"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet",
+            "@type": "dct:MediaType"
+          }
         },
         {
+          "@id": "urn:bdmc:distribution:comparabilite.csv",
           "@type": "dcat:Distribution",
-          "dct:title": "Niveaux de comparabilité",
-          "dcat:downloadURL": "comparabilite.csv",
-          "dcat:mediaType": "text/csv"
+          "dct:title": {
+            "@value": "Niveaux de comparabilité",
+            "@language": "fr"
+          },
+          "dcat:accessURL": {
+            "@id": "https://www.kaggle.com/datasets/maudgranger/bien-dans-mes-claquettes"
+          },
+          "dct:license": {
+            "@id": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+            "@type": "dct:LicenseDocument"
+          },
+          "dct:description": {
+            "@value": "Accès par le dataset Kaggle du projet, aujourd'hui privé : adresse à remplacer lors d'une publication.",
+            "@language": "fr"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/CSV",
+            "@type": "dct:MediaTypeOrExtent"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv",
+            "@type": "dct:MediaType"
+          }
         },
         {
+          "@id": "urn:bdmc:distribution:bdmc_ddi_codebook.xml",
           "@type": "dcat:Distribution",
-          "dct:title": "Dictionnaire des variables (DDI-Codebook 2.5)",
-          "dcat:downloadURL": "bdmc_ddi_codebook.xml",
-          "dcat:mediaType": "application/xml"
+          "dct:title": {
+            "@value": "Dictionnaire des variables (DDI-Codebook 2.5)",
+            "@language": "fr"
+          },
+          "dcat:accessURL": {
+            "@id": "https://www.kaggle.com/datasets/maudgranger/bien-dans-mes-claquettes"
+          },
+          "dct:license": {
+            "@id": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+            "@type": "dct:LicenseDocument"
+          },
+          "dct:description": {
+            "@value": "Accès par le dataset Kaggle du projet, aujourd'hui privé : adresse à remplacer lors d'une publication.",
+            "@language": "fr"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/XML",
+            "@type": "dct:MediaTypeOrExtent"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/xml",
+            "@type": "dct:MediaType"
+          }
         }
       ]
     },
     {
       "@id": "https://data.gouv.nc/explore/dataset/bdmc22/",
       "@type": "dcat:Dataset",
-      "dct:title": "Étude « Bien dans mes Claquettes 2022 »",
+      "dct:title": {
+        "@value": "Étude « Bien dans mes Claquettes 2022 »",
+        "@language": "fr"
+      },
+      "dct:description": {
+        "@value": "Réponses de l'enquête 2022 des élèves de 3e de la province Sud, publiées par l'ASS-NC sur data.gouv.nc.",
+        "@language": "fr"
+      },
       "dct:publisher": {
-        "@type": "foaf:Organization",
+        "@id": "urn:bdmc:agent:ass-nc",
+        "@type": "foaf:Agent",
         "foaf:name": "Agence sanitaire et sociale de la Nouvelle-Calédonie (ASS-NC)"
       },
-      "dct:license": {
-        "@id": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
-      },
       "dcat:landingPage": {
-        "@id": "https://data.gouv.nc/explore/dataset/bdmc22/"
-      }
+        "@id": "https://data.gouv.nc/explore/dataset/bdmc22/",
+        "@type": "foaf:Document"
+      },
+      "dcat:distribution": [
+        {
+          "@id": "urn:bdmc:distribution:source-2022",
+          "@type": "dcat:Distribution",
+          "dcat:accessURL": {
+            "@id": "https://data.gouv.nc/explore/dataset/bdmc22/"
+          },
+          "dct:license": {
+            "@id": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+            "@type": "dct:LicenseDocument"
+          }
+        }
+      ]
     },
     {
       "@id": "https://data.gouv.nc/explore/dataset/bdmc25/",
       "@type": "dcat:Dataset",
-      "dct:title": "Étude « Bien dans mes Claquettes 2025 »",
+      "dct:title": {
+        "@value": "Étude « Bien dans mes Claquettes 2025 »",
+        "@language": "fr"
+      },
+      "dct:description": {
+        "@value": "Réponses de l'enquête 2025 des élèves de 3e de la province Sud, publiées par l'ASS-NC sur data.gouv.nc.",
+        "@language": "fr"
+      },
       "dct:publisher": {
-        "@type": "foaf:Organization",
+        "@id": "urn:bdmc:agent:ass-nc",
+        "@type": "foaf:Agent",
         "foaf:name": "Agence sanitaire et sociale de la Nouvelle-Calédonie (ASS-NC)"
       },
-      "dct:license": {
-        "@id": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
-      },
       "dcat:landingPage": {
-        "@id": "https://data.gouv.nc/explore/dataset/bdmc25/"
-      }
+        "@id": "https://data.gouv.nc/explore/dataset/bdmc25/",
+        "@type": "foaf:Document"
+      },
+      "dcat:distribution": [
+        {
+          "@id": "urn:bdmc:distribution:source-2025",
+          "@type": "dcat:Distribution",
+          "dcat:accessURL": {
+            "@id": "https://data.gouv.nc/explore/dataset/bdmc25/"
+          },
+          "dct:license": {
+            "@id": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+            "@type": "dct:LicenseDocument"
+          }
+        }
+      ]
     }
   ]
 }

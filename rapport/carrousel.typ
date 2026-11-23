@@ -87,7 +87,7 @@
       [#text(size: 17pt, weight: "bold")[#titre] \ #text(size: 12.5pt, fill: ink2)[#detail]])
   ]
   #reco(1)[Poser les mêmes questions][entre enquêtes calédoniennes, d'une édition à l'autre, et comme en France et dans le Pacifique]
-  #reco(2)[Publier le mode d'emploi des données][dictionnaire des variables, taux de participation, pondérations]
+  #reco(2)[Publier le mode d'emploi des données][dictionnaire des variables, taux de participation, pondérations ; #text(fill: rgb("#1b8f63"), weight: "semibold")[fait pour BDMC : dictionnaire DDI et fiche DCAT, validés]]
   #reco(3)[Couvrir les trois provinces][pour savoir si la province Sud est dans la norme]
   #v(0.35cm)
   #block(width: 100%, inset: 10pt, radius: 4pt, fill: rgb("#f3f2ee"))[

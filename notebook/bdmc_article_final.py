@@ -16,43 +16,38 @@ display(HTML(f"""
     <div style="font-size:13px; letter-spacing:0.08em; text-transform:uppercase; font-weight:600; color:#c4501f;">
       Bien dans mes Claquettes · 2022-2025</div>
     <h1 style="margin:8px 0 10px; font-size:28px; line-height:1.18; color:#0b0b0b;">
-      Santé, consommations et écrans des élèves de 3ᵉ de la province Sud</h1>
+      Santé, consommations et écrans des élèves de 3ᵉ de la province Sud de la Nouvelle-Calédonie</h1>
     <div style="font-size:15px; line-height:1.35; color:#52514e;">
-      situés en France, dans le Pacifique et dans les ODD</div>
+      comparés à la France, au Pacifique et aux ODD</div>
   </div>
 </div>
 """))
 
 # %% [markdown]
-# L'enquête **« Bien dans mes Claquettes »** (BDMC) interroge tous les élèves de 3ᵉ de la province Sud
-# (Nouvelle-Calédonie) : 2 481 en 2022, 2 411 en 2025. Cet article situe trois de ses thèmes, les consommations,
-# les écrans, et le bien-être avec les violences, par rapport à la France, au Pacifique et aux Objectifs de
-# développement durable (ODD) de l'ONU. Il se demande aussi ce que les bases internationales savent de la jeunesse
-# calédonienne.
+# **Résumé.** L'enquête « Bien dans mes Claquettes » (BDMC) interroge tous les élèves de 3ᵉ de la province Sud de la
+# Nouvelle-Calédonie, archipel français du Pacifique Sud : 2 481 en 2022, 2 411 en 2025. Cet article compare trois de
+# ses thèmes (consommations, écrans, bien-être et violences) à la France, au Pacifique et aux Objectifs de
+# développement durable (ODD) de l'ONU. Les élèves de la province Sud consomment nettement plus de tabac, de cannabis
+# et de cigarette électronique qu'en métropole, et autant d'alcool. Un sur quatre passe 6 heures ou plus devant un
+# écran un jour de cours. Le mal-être déclaré augmente fortement avec les violences subies. La base ODD de l'ONU,
+# elle, ne contient presque rien sur ces thèmes pour la Nouvelle-Calédonie.
 #
-# **Ce qu'il faut retenir :**
+# > **La province Sud, de quoi parle-t-on ?** La Nouvelle-Calédonie est un archipel du Pacifique Sud, à l'est de
+# > l'Australie, et une collectivité française au statut particulier. Elle est divisée en trois provinces : Nord, îles
+# > Loyauté et Sud. La province Sud, où se trouve Nouméa, la capitale, regroupe 76 % des collégiens et lycéens du
+# > pays ; elle est aussi plus urbaine : un jeune sur dix y vit en tribu, contre deux sur trois en province Nord [6].
+# > Comparer la province Sud à la métropole, à La Réunion ou à la Guyane revient donc à comparer une province à des
+# > territoires entiers, et ses chiffres ne valent pas pour toute la Nouvelle-Calédonie.
 #
-# - **Consommations** : dès la 3ᵉ, la province Sud dépasse nettement la métropole sur le tabac, le cannabis et la
-#   cigarette électronique. Sur l'alcool, elle était au même niveau en 2022.
-# - **Écrans** : en 2025, près d'un quart des élèves déclarent 6 heures d'écran ou plus un jour de cours. Pour
-#   l'usage problématique des réseaux sociaux, les jeunes calédoniens sont dans l'ordre de grandeur de la moyenne des
-#   pays de l'enquête HBSC de l'OMS.
-# - **Bien-être** : 29,4 % des élèves de 2025 sont d'accord avec la phrase « J'ai parfois envie de me faire du mal ».
-#   Cette part est bien plus haute chez les élèves qui cumulent plusieurs types de violences.
-# - **Nations unies** : la base ODD ne contient presque rien sur la Nouvelle-Calédonie pour ces thèmes. On y trouve
-#   l'alcool consommé par les adultes (et des homicides de 2006 à 2009), mais ni le tabac, ni le suicide, ni le harcèlement à l'école, ni les violences
-#   subies. BDMC comble en partie ce manque, sans mesurer les indicateurs officiels.
+# Les comparaisons avec d'autres enquêtes donnent des **ordres de grandeur** : âges, années et questions diffèrent, et
+# on ne peut pas en tirer de classement. Quand l'enquête met deux réponses en relation, il s'agit d'associations
+# observées, qui ne disent pas laquelle est la cause de l'autre. Les chiffres sont calculés à partir de la base du
+# projet ; la version PDF de cet article (R, ggplot2) reprend les mêmes.
 #
-# Les comparaisons avec d'autres enquêtes donnent des **ordres de grandeur**, pas des classements : âges, années et
-# questions diffèrent. Les rapprochements entre l'enquête et les autres sources sont des **associations
-# observées**, pas des causes.
-#
-# *Données : enquêtes BDMC 2022 et 2025 de l'ASS-NC pour la province Sud [1, 2], Licence Ouverte v2.0 ; comparateurs
-# publiés : OFDT [3-5], Baromètre Santé Jeune 2025 [6], base ODD de l'ONU [7], HBSC 2022 [8], UNESCO [9], Communauté
-# du Pacifique [10], baromètres de la donnée ouverte [11, 12].*
-#
-# *Les numéros entre crochets renvoient aux références de la section 6. Les mêmes chiffres alimentent la version PDF de cet article (R, ggplot2). Analyse réalisée avec une équipe d'agents IA, dans le cadre d'un exercice de cours de
-# MIAGE.*
+# *Données : enquêtes BDMC 2022 et 2025 de l'ASS-NC [1, 2], Licence Ouverte v2.0 ; comparateurs publiés : OFDT [3-5],
+# Baromètre Santé Jeune 2025 [6], base ODD de l'ONU [7], HBSC 2022 [8], UNESCO [9], Communauté du Pacifique [10],
+# baromètres de la donnée ouverte [11, 12]. Les numéros entre crochets renvoient aux références en fin d'article.
+# Analyse réalisée avec une équipe d'agents IA, dans le cadre d'un exercice de cours de MIAGE.*
 
 # %% [hide-all]
 import glob
@@ -84,6 +79,7 @@ db = duckdb.connect(DB, read_only=True)
 INK, INK2, MUTED, GRID, AXIS, SURFACE = "#0b0b0b", "#52514e", "#898781", "#e1e0d9", "#c3c2b7", "#fcfcfb"
 EDITION = {2022: "#eb6834", 2025: "#2a78d6"}
 GENRE = {"Fille": "#6250d6", "Garçon": "#1baf7a"}
+SEQ4 = ["#cfe0f8", "#86b6ef", "#2a78d6", "#104281"]  # rampe ordinale (carte de la base ODD)
 
 pio.templates["bdmc"] = go.layout.Template(layout=dict(
     font=dict(family="system-ui, -apple-system, 'Segoe UI', sans-serif", size=13, color=INK2),
@@ -125,7 +121,7 @@ ACCORD = "('Plutôt en accord', 'Tout à fait en accord')"
 VICT = ["victime_verbale", "victime_verbale_en_ligne", "victime_physique", "victime_sexuelle"]
 
 # %% [markdown]
-# ## 1. Consommations
+# ## Consommations
 #
 # *Repères ODD : cibles 3.a (tabac) et 3.5 (alcool, cannabis).*
 #
@@ -137,22 +133,18 @@ VICT = ["victime_verbale", "victime_verbale_en_ligne", "victime_physique", "vict
 # Polynésie française, Wallis-et-Futuna ou les régions françaises.
 
 # %% [markdown]
-# ### 1.1. Face à la métropole, la province Sud est plus haute sur le tabac, le cannabis et la cigarette électronique, proche sur l'alcool
+# ### Face à la métropole, la province Sud est plus haute sur le tabac, le cannabis et la cigarette électronique, proche sur l'alcool
 
 # %% [markdown]
 # **Lecture du graphique**
 #
-# - **Ce qui est mesuré** : la part des élèves de 3ᵉ qui ont fumé du tabac ou consommé du cannabis au cours des
-#   30 derniers jours, ou qui ont déjà essayé la cigarette électronique.
+# - **Ce qui est mesuré** : la part des élèves de 3ᵉ qui ont fumé du tabac, bu de l'alcool ou consommé du cannabis
+#   au cours des 30 derniers jours, ou qui ont déjà essayé la cigarette électronique.
 # - **Sur qui** : 2 481 élèves en province Sud en 2022, 1 972 en métropole, 214 à La Réunion et 190 en Guyane en 2021.
-# - **Comment lire** : le cercle en pointillés représente 100 % des élèves de 3ᵉ. Chaque bulle pleine représente la
-#   part des élèves concernés dans un territoire : sa surface est proportionnelle à cette part. Plus la bulle orange
-#   (province Sud) dépasse les bulles grises, plus l'écart est grand ; le rapport à la métropole est écrit sous chaque
-#   produit.
-# - **À garder en tête** : l'œil sous-estime les écarts de surface, d'où le rapport écrit en clair. Un an sépare les
-#   deux enquêtes, et le tabac de BDMC inclut le tabac roulé et le cigare. La marge d'erreur atteint 7 points à
-#   La Réunion et en Guyane (environ 200 élèves chacune), environ 2 points en province Sud et en métropole. L'alcool,
-#   au même niveau dans les deux territoires, n'est pas représenté.
+# - **Comment lire** : chaque barre donne la part des élèves concernés ; la province Sud est en orange, et le titre
+#   de chaque produit indique combien de fois elle dépasse la métropole.
+# - **À garder en tête** : un an sépare les deux enquêtes, et le tabac de BDMC inclut le tabac roulé et le cigare. La
+#   marge d'erreur est d'environ 2 points en province Sud et en métropole, jusqu'à 7 points à La Réunion et en Guyane.
 
 # %% [hide-input]
 sub = q("""
@@ -168,74 +160,44 @@ ORDER BY edition, indicateur
 """)
 sub["p"] = sub.k / sub.n
 LIB = {"tabac": "Tabac, 30 jours", "cannabis": "Cannabis, 30 jours",
-       "vapotage": "Cigarette électronique,<br>déjà essayée"}  # l'alcool, au même niveau, reste dans le texte
-ps = sub[sub.edition == 2022].assign(territoire="Province Sud 2022")[["territoire", "indicateur", "n", "p"]]
+       "vapotage": "Cigarette électronique, déjà essayée", "alcool": "Alcool, 30 jours"}
+ps = sub[sub.edition == 2022].assign(territoire="Province Sud")[["territoire", "indicateur", "n", "p"]]
 # Tableau 3, p. 9, de la note OFDT EnCLASS 2021 en outre-mer, référence [3] (valeurs imprimées).
-ofdt = pd.DataFrame({"territoire": ["Métropole 2021", "La Réunion 2021", "Guyane 2021"], "n": [1972, 214, 190],
+ofdt = pd.DataFrame({"territoire": ["Métropole", "La Réunion", "Guyane"], "n": [1972, 214, 190],
                      "tabac": [10.2, 7.8, 5.7], "alcool": [31.8, 21.7, 41.2], "cannabis": [3.9, 5.8, 3.1],
                      "vapotage": [34.2, 46.5, 36.9]})
 ofdt = ofdt.melt(["territoire", "n"], var_name="indicateur", value_name="v").assign(p=lambda d: d.v / 100).drop(columns="v")
 a1 = pd.concat([ps, ofdt], ignore_index=True)
 a1["bas"], a1["haut"] = wilson(a1.p * a1.n, a1.n)
 a1["marge"] = (a1.haut - a1.bas) / 2
-# Bulles imbriquées : l'aire de chaque bulle est proportionnelle à la part d'élèves (rayon = racine de la part),
-# avec la même échelle pour les trois produits ; le cercle en pointillés vaut 100 %.
-BULLE = {"Province Sud 2022": EDITION[2022], "Métropole 2021": INK2, "La Réunion 2021": "#9a988f", "Guyane 2021": "#cfcdc5"}
+COUL = {"Province Sud": EDITION[2022], "Métropole": INK2, "La Réunion": "#9a988f", "Guyane": "#c3c2b7"}
+ORDRE = ["Guyane", "La Réunion", "Métropole", "Province Sud"]  # de bas en haut
 ORANGE_TEXTE = "#c4501f"
-R100, PAS, Y0 = 10.0, 40.0, 30.0
-# Disposition en triangle : tabac et cigarette électronique en haut, cannabis centré en dessous.
-POS = {"tabac": (R100, Y0), "vapotage": (R100 + PAS, Y0), "cannabis": (R100 + PAS / 2, 0.0)}
-fig = go.Figure()
-for ind, lib in LIB.items():
-    cx, y0 = POS[ind]
-    d = a1[a1.indicateur == ind].set_index("territoire")
-    fig.add_shape(type="circle", x0=cx - R100, x1=cx + R100, y0=y0, y1=y0 + 2 * R100, fillcolor="white",
-                  line=dict(color="#a8a69d", width=1, dash="dot"))
-    fig.add_annotation(x=cx, y=y0 + 2 * R100 - 1.2, yanchor="top", showarrow=False, text="100 % des élèves de 3ᵉ",
-                       font=dict(size=11, color=MUTED))
-    ordre = d.p.sort_values(ascending=False).index
-    for t in ordre:  # la plus grande bulle d'abord, donc derrière
-        r = R100 * np.sqrt(d.p[t])
-        fig.add_shape(type="circle", x0=cx - r, x1=cx + r, y0=y0, y1=y0 + 2 * r, fillcolor=BULLE[t],
-                      line=dict(color="white", width=1.5))
-    # Étiquettes à droite, à la hauteur du sommet de chaque bulle, écartées si elles se chevauchent.
-    hauts = [y0 + 2 * R100 * np.sqrt(d.p[t]) for t in ordre]
-    ys = hauts[:]
-    for j in range(1, len(ys)):
-        ys[j] = min(ys[j], ys[j - 1] - 2.3)
-    xe = cx + R100 + 0.6
-    for t, h, y in zip(ordre, hauts, ys):
-        nom = t.rsplit(" ", 1)[0]
-        fig.add_shape(type="line", x0=cx, x1=xe, y0=h, y1=h, line=dict(color=BULLE[t] if t != "Guyane 2021" else "#a8a69d", width=1))
-        if abs(y - h) > 0.01:
-            fig.add_shape(type="line", x0=xe, x1=xe + 0.4, y0=h, y1=y, line=dict(color=AXIS, width=1))
-        sud = t.startswith("Province")
-        fig.add_annotation(x=xe + 0.5, y=y, xanchor="left", showarrow=False,
-                           text=f"<b>{nom} {pct(d.p[t])}</b>" if sud else f"{nom} {pct(d.p[t])}",
-                           font=dict(size=12, color=ORANGE_TEXTE if sud else INK2))
-    # Survol : un point invisible au sommet de chaque bulle donne la valeur, la marge et l'effectif.
-    fig.add_scatter(x=[cx] * len(ordre), y=hauts, mode="markers", marker=dict(size=14, opacity=0), showlegend=False,
-                    customdata=np.stack([[t for t in ordre], [pct(d.p[t]) for t in ordre], [pct(d.marge[t]) for t in ordre],
-                                         [f"{int(d.n[t]):,}".replace(",", " ") for t in ordre]], axis=-1),
-                    hovertemplate="%{customdata[0]} : %{customdata[1]} (± %{customdata[2]}), %{customdata[3]} élèves<extra></extra>")
-    fig.add_annotation(x=cx - R100, y=y0 + 2 * R100 + 1.2, xanchor="left", yanchor="bottom", showarrow=False, align="left",
-                       text=f"<b>{lib}</b>", font=dict(size=14, color=INK))
-    ratio = d.p["Province Sud 2022"] / d.p["Métropole 2021"]
-    fig.add_annotation(x=cx, y=y0 - 1.0, yanchor="top", showarrow=False, text=f"<b>{virgule(round(ratio, 1))} fois</b> la métropole",
-                       font=dict(size=14, color=ORANGE_TEXTE))
-fig.update_xaxes(visible=False, range=[-0.5, PAS + 2 * R100 + 17])
-fig.update_yaxes(visible=False, range=[-3.5, Y0 + 2 * R100 + 7], scaleanchor="x", scaleratio=1)
-fig.update_layout(height=640, margin=dict(l=10, r=10, t=10, b=10), showlegend=False)
+part = a1.set_index(["indicateur", "territoire"]).p
+fig = make_subplots(rows=2, cols=2, horizontal_spacing=0.17, vertical_spacing=0.2, subplot_titles=[
+    f"<b>{lib}</b><br>{part[ind, 'Province Sud'] / part[ind, 'Métropole']:.1f} fois la métropole".replace(".", ",")
+    for ind, lib in LIB.items()])
+for k, ind in enumerate(LIB):
+    d = a1[a1.indicateur == ind].set_index("territoire").loc[ORDRE]
+    sud = [t == "Province Sud" for t in ORDRE]
+    fig.add_bar(x=d.p, y=ORDRE, orientation="h", marker_color=[COUL[t] for t in ORDRE], showlegend=False,
+                text=[f"<b>{pct(v)}</b>" if s else pct(v) for v, s in zip(d.p, sud)], textposition="outside",
+                cliponaxis=False, textfont=dict(size=12, color=[ORANGE_TEXTE if s else INK2 for s in sud]),
+                customdata=np.stack([[pct(m) for m in d.marge], [f"{int(n):,}".replace(",", " ") for n in d.n]], axis=-1),
+                hovertemplate="%{y} : %{x:.1%} (± %{customdata[0]}), %{customdata[1]} élèves<extra></extra>",
+                row=k // 2 + 1, col=k % 2 + 1)
+fig.update_xaxes(range=[0, 0.78], visible=False)
+fig.update_yaxes(showgrid=False, tickfont=dict(color=INK))
+fig.update_annotations(font=dict(size=13, color=INK))
+fig.update_layout(height=560, margin=dict(t=70, l=10, r=30, b=20))
 fig.show()
 
 # %% [markdown]
-# *Figure 1. – Tabac, cannabis et cigarette électronique chez les élèves de 3ᵉ, province Sud et territoires publiés
-# par l'OFDT.*
+# *Figure 1. – Consommations des élèves de 3ᵉ : province Sud (2022) et territoires publiés par l'OFDT (2021).*
 #
-# *Sources : enquête BDMC 2022 [1] (n = 2 481) ; OFDT, EnCLASS 2021 [3], tableau 3, p. 9 (n = 1 972, 214, 190). Aire des
-# bulles proportionnelle à la part d'élèves ; cercle en pointillés = 100 %. Marge d'erreur à 95 % (Wilson) : jusqu'à
-# 7 points à La Réunion et en Guyane, environ 2 points en province Sud et en métropole ; sans doute plus large pour les
-# échantillons en grappes de l'OFDT.*
+# *Sources : enquête BDMC 2022 [1] (n = 2 481) ; OFDT, EnCLASS 2021 [3], tableau 3, p. 9 (n = 1 972, 214, 190). Marge
+# d'erreur à 95 % (Wilson) : environ 2 points en province Sud et en métropole, jusqu'à 7 points à La Réunion et en
+# Guyane ; sans doute plus large pour les échantillons en grappes de l'OFDT.*
 
 # %% [hide-input]
 display(a1.assign(p=lambda d: (100 * d.p).round(1), marge=lambda d: (100 * d.marge).round(1))[["territoire", "indicateur", "n", "p", "marge"]])
@@ -254,34 +216,34 @@ sub.assign(p=lambda d: (100 * d.p).round(1))
 # Nouvelle-Calédonie et dans l'Hexagone, mais pas la même année : 2023 en Nouvelle-Calédonie (360 jeunes), 2022
 # dans l'Hexagone (tableau 6).
 # L'alcool au cours des 30 derniers jours y vaut 65,1 % en Nouvelle-Calédonie contre 58,6 % dans l'Hexagone, et le
-# cannabis 29,2 % contre 13,9 % ; l'OFDT juge ces deux écarts significatifs. En 3ᵉ, l'alcool n'est pas plus élevé
-# en province Sud ; à 17 ans, il l'est. Cela suggère que l'alcool progresse plus vite entre 14 et 17 ans en
+# cannabis 29,2 % contre 13,9 % ; l'OFDT juge ces deux écarts significatifs. En 3ᵉ, l'alcool se situe au niveau de la métropole ; à 17 ans, il est plus élevé en Nouvelle-Calédonie. Cela suggère que l'alcool progresse plus vite entre 14 et 17 ans en
 # Nouvelle-Calédonie, à moins que le calendrier scolaire n'explique l'écart en 3ᵉ ou que l'année d'écart entre les
 # deux collectes n'explique celui à 17 ans. Ce n'est qu'une hypothèse : ce ne sont ni les
 # mêmes jeunes, ni la même enquête, ni le même territoire (toute la Nouvelle-Calédonie à 17 ans).
 #
-# **Dans le Pacifique français**, le seul tableau publié porte sur des tranches d'âge plus larges, sans la 3ᵉ. Le
+# **Dans le Pacifique français**, on change d'échelle : le seul tableau publié porte sur **toute la
+# Nouvelle-Calédonie**, au-delà de la seule province Sud, et sur des tranches d'âge plus larges que la 3ᵉ. Le
 # rapport du Baromètre Santé Jeune 2025 de l'ASS-NC [6] donne :
 #
-# | % | Nouvelle-Calédonie (13-18 ans, 2025) | Polynésie française (13-17 ans, 2024) | Wallis-et-Futuna (13-17 ans, 2023) |
+# | % | Nouvelle-Calédonie entière (13-18 ans, 2025) | Polynésie française (13-17 ans, 2024) | Wallis-et-Futuna (13-17 ans, 2023) |
 # |---|---|---|---|
 # | Tabac, 30 jours | 24 | 14 | 44 |
 # | Alcool, 30 jours | 29 | 34 | 47 |
 # | Cannabis, vie entière | 28 | 24 | 7 |
 #
 # *Source : rapport BSJ 2025 [6], p. 56 (tabac), 69 (alcool) et 83 (cannabis), qui reprend les enquêtes GSHS de l'OMS
-# pour la Polynésie et Wallis.* Ces chiffres situent le contexte et ne se comparent pas directement à la 3ᵉ de la
-# province Sud.
+# pour la Polynésie et Wallis.* Ces chiffres situent un contexte ; ils ne se comparent pas directement à la 3ᵉ de
+# la province Sud.
 
 # %% [markdown]
-# ### 1.2. Repère ONU : l'alcool consommé par les adultes (cible 3.5)
+# ### Repère ONU : l'alcool consommé par les adultes (cible 3.5)
 
 # %% [markdown]
 # **Lecture du graphique**
 #
 # - **Ce qui est mesuré** : l'indicateur ODD 3.5.2, les litres d'alcool pur consommés par an et par habitant de
 #   15 ans ou plus, de 2010 à 2024.
-# - **Sur qui** : toute la population adulte de chaque territoire, pas les élèves.
+# - **Sur qui** : les adultes de chaque territoire ; ces chiffres ne se comparent donc pas à ceux des élèves.
 # - **Comment lire** : la courbe bleue est la Nouvelle-Calédonie, les courbes grises les territoires de comparaison.
 # - **À garder en tête** : ce sont des estimations modélisées par l'OMS. Les valeurs 2024 sont identiques à celles de
 #   2023 pour tous ces territoires, ce qui suggère une estimation reportée.
@@ -318,7 +280,8 @@ fig.show()
 #
 # *Source : ONU, base mondiale des indicateurs ODD [7], indicateur 3.5.2, série `SH_ALC_CONSPT`
 # (estimations modélisées par l'OMS, GISAH), extraite le 8 novembre 2026. Valeurs 2024 identiques à 2023 pour tous
-# ces territoires : estimation reportée probable. Adultes, pas élèves : repère de contexte, pas comparaison.*
+# ces territoires : estimation reportée probable. Chiffres sur les adultes : un repère de contexte, qui ne se compare
+# pas aux élèves.*
 
 # %% [hide-input]
 display(alc[alc.zone == "Nouvelle-Calédonie"][["annee", "valeur"]].T)
@@ -326,13 +289,12 @@ fin[["zone", "annee", "valeur"]].sort_values("valeur", ascending=False)
 
 # %% [markdown]
 # Selon ces estimations, la Nouvelle-Calédonie compte 8,19 litres d'alcool pur par adulte en 2024, contre 11,19 en
-# France et 10,55 à La Réunion ; elle était de 10,32 litres en 2010. Cela va dans le sens du constat en 3ᵉ, où l'alcool n'est pas plus
-# élevé qu'en métropole, mais ne dit rien des élèves : populations, mesures et années diffèrent. C'est le seul
-# indicateur ODD de la base de l'ONU qui touche aux consommations pour la Nouvelle-Calédonie (voir la section 4).
+# France et 10,55 à La Réunion ; elle était de 10,32 litres en 2010. Cela va dans le sens du constat en 3ᵉ, où l'alcool est au niveau de la métropole, mais ne dit rien des élèves : populations, mesures et années diffèrent. C'est le seul
+# indicateur ODD de la base de l'ONU qui touche aux consommations pour la Nouvelle-Calédonie (voir la partie sur les Nations unies).
 
 
 # %% [markdown]
-# ## 2. Écrans
+# ## Écrans
 #
 # *Repère ODD : aucun indicateur ODD ne porte sur les écrans. Le thème ne se rattache qu'à la santé mentale
 # (cible 3.4), comme contexte.*
@@ -341,17 +303,17 @@ fin[["zone", "annee", "valeur"]].sort_values("valeur", ascending=False)
 # un jour de week-end ou de vacances (SD2). Elles n'existent pas en 2022 : aucune évolution n'est mesurable.
 
 # %% [markdown]
-# ### 2.1. Près d'un quart des élèves déclarent 6 heures ou plus d'écran un jour de cours
+# ### Près d'un quart des élèves déclarent 6 heures ou plus d'écran un jour de cours
 
 # %% [markdown]
 # **Lecture du graphique**
 #
-# - **Ce qui est mesuré** : le temps d'écran quotidien déclaré par l'élève, tous usages confondus.
-# - **Sur qui** : les filles et les garçons de 2025 (effectifs entre parenthèses) ; les 13 élèves ayant répondu
-#   « Autre » et les non-réponses sont écartés.
-# - **Comment lire** : chaque barre totalise 100 %. Plus la couleur est foncée, plus le temps d'écran est long.
-# - **À garder en tête** : les classes n'ont pas la même largeur dans les deux panneaux. C'est un temps déclaré, pas
-#   mesuré.
+# - **Ce qui est mesuré** : la part des élèves qui déclarent au moins 2 heures, puis au moins 6 heures d'écran
+#   par jour, tous usages confondus, un jour de cours et un jour de week-end ou de vacances.
+# - **Sur qui** : les 2 385 filles et garçons de 2025 ; les élèves ayant répondu « Autre » et les non-réponses sont
+#   écartés.
+# - **Comment lire** : les deux questions n'ont pas les mêmes tranches horaires, mais elles partagent ces deux seuils.
+# - **À garder en tête** : c'est un temps déclaré par l'élève, et la question n'existe pas en 2022.
 
 # %% [hide-input]
 ecr = q("""
@@ -362,61 +324,65 @@ JOIN harmonise h USING (id_eleve)
 WHERE q.modalite IS NOT NULL AND h.genre IN ('Fille', 'Garçon')
 GROUP BY 1, 2, 3 ORDER BY 1, 2, 3
 """)
-# Réponses ponctuelles du questionnaire (« Moins d'1h », « 1h », « 2h »…) : les classes reprennent ces réponses.
-CLASSES = {"SD1": {"Moins d'1h": "Moins d'1 h ou 1 h", "1h": "Moins d'1 h ou 1 h", "2h": "2 h ou 3 h",
-                   "3h": "2 h ou 3 h", "4h": "4 h ou 5 h", "5h": "4 h ou 5 h", "6h ou plus": "6 h ou plus"},
-           "SD2": {"Moins de 2h": "Moins de 4 h", "2h à 4h": "Moins de 4 h", "4h à 6h": "4 à 8 h", "6h à 8h": "4 à 8 h",
-                   "8h à 10h": "8 à 10 h", "Plus de 10h": "Plus de 10 h"}}
-SEQ4 = ["#cfe0f8", "#86b6ef", "#2a78d6", "#104281"]
-ecr["classe"] = [CLASSES[qq][m] for qq, m in zip(ecr.question, ecr.modalite)]
-e = ecr.groupby(["question", "genre", "classe"], as_index=False).n.sum()
-e["tot"] = e.groupby(["question", "genre"]).n.transform("sum")
-e["p"] = e.n / e.tot
-TITRES = {"SD1": "Jours de cours : temps d'écran par jour", "SD2": "Week-end et vacances : temps d'écran par jour"}
-fig = make_subplots(rows=2, cols=1, subplot_titles=list(TITRES.values()), vertical_spacing=0.28)
-for r, qq in enumerate(TITRES, 1):
-    for i, cl in enumerate(dict.fromkeys(CLASSES[qq].values())):
-        d = e[(e.question == qq) & (e.classe == cl)].sort_values("genre", ascending=False)
-        fig.add_bar(x=d.p, y=[f"{g}s ({t:,})".replace(",", " ") for g, t in zip(d.genre, d.tot)], orientation="h",
-                    name=cl, legendgroup=qq, legendgrouptitle_text=None, showlegend=True,
-                    marker=dict(color=SEQ4[i], line=dict(color=SURFACE, width=1.5)),
-                    text=[pct(p) if p >= 0.06 else "" for p in d.p], textposition="inside", insidetextanchor="middle",
-                    textfont=dict(size=11, color=INK if i < 2 else "white"),
-                    hovertemplate=cl + " : %{x:.1%}<extra></extra>", row=r, col=1)
-fig.update_layout(barmode="stack", height=520, legend=dict(orientation="h", y=-0.08, yanchor="top", x=0, xanchor="left", traceorder="grouped"),
-                  margin=dict(t=50, b=90))
-fig.update_xaxes(tickformat=".0%", range=[0, 1], showgrid=False)
-fig.update_annotations(font=dict(size=13, color=INK), x=0, xanchor="left")
+# Les deux questions n'ont pas les mêmes tranches horaires ; elles partagent deux seuils : 2 heures et 6 heures.
+SEUILS = {"SD1": ({"Moins d'1h", "1h"}, {"6h ou plus"}),
+          "SD2": ({"Moins de 2h"}, {"6h à 8h", "8h à 10h", "Plus de 10h"})}
+JOURS = {"SD1": "Un jour de cours", "SD2": "Un jour de week-end<br>ou de vacances"}
+lignes = []
+for (qq, g), d in ecr.groupby(["question", "genre"]):
+    n, (sous_2h, plus_6h) = d.n.sum(), SEUILS[qq]
+    lignes += [dict(question=qq, genre=g, seuil="2 heures ou plus", p=d[~d.modalite.isin(sous_2h)].n.sum() / n, tot=n),
+               dict(question=qq, genre=g, seuil="6 heures ou plus", p=d[d.modalite.isin(plus_6h)].n.sum() / n, tot=n)]
+e = pd.DataFrame(lignes)
+fig = make_subplots(rows=1, cols=2, shared_yaxes=True, horizontal_spacing=0.06,
+                    subplot_titles=["2 heures ou plus", "6 heures ou plus"])
+for c, seuil in enumerate(["2 heures ou plus", "6 heures ou plus"], 1):
+    for g, coul in GENRE.items():
+        d = e[(e.seuil == seuil) & (e.genre == g)].set_index("question").loc[["SD2", "SD1"]]
+        fig.add_bar(x=d.p, y=[JOURS[x] for x in d.index], orientation="h", name=g + "s", legendgroup=g,
+                    showlegend=(c == 1), marker_color=coul, text=[pct(v, 0) for v in d.p], textposition="outside",
+                    cliponaxis=False, textfont=dict(size=11, color=INK2),
+                    hovertemplate=g + "s, %{y} : %{x:.1%}<extra></extra>", row=1, col=c)
+fig.update_layout(barmode="group", height=340, margin=dict(t=100, l=10, r=30))
+fig.update_xaxes(range=[0, 1.12], visible=False)
+fig.update_yaxes(showgrid=False, tickfont=dict(color=INK))
+fig.update_annotations(font=dict(size=13, color=INK))
 fig.show()
 
 # %% [markdown]
-# *Figure 3. – Temps d'écran déclaré par les élèves de 3ᵉ en 2025, selon le genre.*
+# *Figure 3. – Temps d'écran déclaré par les élèves de 3ᵉ en 2025, un jour de cours et un jour de week-end, selon
+# le genre.*
 #
-# *Source : enquête BDMC 2025 [2], questions SD1 et SD2, élèves ayant répondu « fille » ou « garçon »
-# (effectifs entre parenthèses ; 13 « autre » et 13 non-réponses écartés). Temps déclaré par l'élève, non mesuré.
-# Question non posée en 2022 : aucune évolution n'est mesurable.*
+# *Source : enquête BDMC 2025 [2], questions SD1 et SD2, 2 385 élèves ayant répondu « fille » ou « garçon ». Temps
+# déclaré par l'élève. Question non posée en 2022 : aucune évolution mesurable.*
 
 # %% [hide-input]
-tous = q("SELECT count(SD1) AS n, avg((SD1 = '6h ou plus')::INT) AS six_h_ou_plus, avg((SD1 NOT IN ('Moins d''1h', '1h'))::INT) AS deux_h_ou_plus FROM reponse_2025")
+tous = q("""SELECT count(SD1) AS n, avg((SD1 = '6h ou plus')::INT) AS six_h_cours,
+                 avg((SD1 NOT IN ('Moins d''1h', '1h'))::INT) AS deux_h_cours,
+                 avg((SD2 IN ('6h à 8h', '8h à 10h', 'Plus de 10h'))::INT) AS six_h_week_end,
+                 avg((SD2 <> 'Moins de 2h')::INT) AS deux_h_week_end FROM reponse_2025""")
 display(tous)
-six = e[(e.question == "SD1") & (e.classe == "6 h ou plus")].set_index("genre")
-ecart = six.p["Fille"] - six.p["Garçon"]
-se = np.sqrt(sum(six.p[g] * (1 - six.p[g]) / six.tot[g] for g in GENRE))
-print(f"6 h ou plus, filles - garçons : {ecart:.3f} [{ecart - 1.96 * se:.3f} ; {ecart + 1.96 * se:.3f}]")
-e.pivot_table(index=["question", "classe"], columns="genre", values="p").round(3)
+for (qq, seuil), d in e.groupby(["question", "seuil"]):  # écart filles - garçons et IC à 95 % (normal)
+    d = d.set_index("genre")
+    ecart = d.p["Fille"] - d.p["Garçon"]
+    se = np.sqrt(sum(d.p[g] * (1 - d.p[g]) / d.tot[g] for g in GENRE))
+    print(f"{qq} {seuil}, filles - garçons : {ecart:.3f} [{ecart - 1.96 * se:.3f} ; {ecart + 1.96 * se:.3f}]")
+e.pivot_table(index=["question", "seuil"], columns="genre", values="p").round(3)
 
 # %% [markdown]
-# Sur l'ensemble des répondants de 2025, 24,2 % déclarent 6 heures d'écran ou plus un jour de cours, et 78,5 % au
-# moins 2 heures. L'écart entre filles et garçons sur la classe « 6 h ou plus » (25 % contre 23 %) n'est pas significatif :
-# son intervalle de confiance à 95 % contient 0.
+# **Lecture rapide.** Sur les 2 398 répondants, un élève sur quatre passe 6 heures ou plus devant un écran un jour de cours (24,2 %) ; le
+# week-end, c'est un sur deux (51,8 %). Presque tous dépassent 2 heures le week-end (88,6 %, contre 78,5 % un jour de
+# cours). Les filles déclarent un peu plus d'écran que les garçons à 2 heures ou plus (3 à 4 points, écart significatif). À 6 heures ou plus, l'écart est de 2 à 3 points et n'est significatif ni un jour de cours ni le week-end.
 #
 # BDMC ne mesure pas l'usage problématique des réseaux sociaux. Pour
 # situer la Nouvelle-Calédonie, on passe par le Baromètre Santé Jeune (BSJ) 2025 de l'ASS-NC [6], qui utilise la même
 # échelle que l'enquête internationale HBSC coordonnée par l'OMS [8] : la *Social Media Disorder Scale*, neuf questions
-# en oui ou non, avec un usage dit problématique à partir de six « oui ».
+# en oui ou non, avec un usage dit problématique à partir de six « oui ». HBSC (*Health Behaviour in School-aged
+# Children*) interroge tous les quatre ans des élèves de 11, 13 et 15 ans ; son édition 2021/2022 couvre 44 pays et
+# régions d'Europe, d'Asie centrale et le Canada, dont la France.
 
 # %% [markdown]
-# ### 2.2. Usage problématique des réseaux sociaux : proche de la moyenne des pays HBSC
+# ### Usage problématique des réseaux sociaux : proche de la moyenne des pays HBSC
 
 # %% [markdown]
 # **Lecture du graphique**
@@ -427,7 +393,7 @@ e.pivot_table(index=["question", "classe"], columns="genre", values="p").round(3
 # - **Comment lire** : chaque ligne est un groupe d'âge ; les points violets sont les filles, les verts les garçons,
 #   les losanges l'ensemble.
 # - **À garder en tête** : même échelle, mais ni les mêmes âges ni la même année (2025 contre 2022). Ce sont des valeurs
-#   publiées, sans intervalle de confiance : un ordre de grandeur, pas un classement.
+#   publiées, sans intervalle de confiance, qui donnent des ordres de grandeur.
 
 # %% [hide-input]
 s = pd.read_csv(EXT("smds_comparaison.csv"))
@@ -485,24 +451,13 @@ fig.show()
 s[["territoire", "source", "age", "sexe", "valeur_pct", "precision"]]
 
 # %% [markdown]
-# Chez les 13-15 ans calédoniens, 14 % sont en usage problématique, un peu au-dessus de la moyenne HBSC à 13 ans
-# (12 %) et à 15 ans (11 %) : un écart de 2 à 3 points, non testable sans intervalles. À 13 ans, la France compte
-# 14 % des filles et 8 % des garçons. Pour les 10-18 ans calédoniens, les valeurs des filles et des garçons sont
-# proches (13 % et 12 % ; 12,5 % pour l'ensemble d'après une figure du rapport, 12 % dans son texte), alors que
-# HBSC publie un écart net à 13 et 15 ans (16 % contre 9 %, 14 % contre 8 % en moyenne). Les tranches d'âge
-# n'étant pas les mêmes, on ne peut pas dire que l'écart entre filles et garçons est plus faible en Nouvelle-
-# Calédonie.
-#
-# Les deux enquêtes interrogent des élèves en classe, en 2025 pour le BSJ et en 2022 pour HBSC. Aucun des deux
-# rapports ne précise si le pourcentage porte sur tous les élèves ou sur les seuls utilisateurs de réseaux
-# sociaux. Les 16-18 ans calédoniens n'ont pas d'équivalent HBSC. Les élèves de 3ᵉ de la province Sud (14-15 ans)
-# tombent dans la tranche 13-15 ans du BSJ, mais celle-ci couvre toute la Nouvelle-Calédonie et d'autres classes :
-# le rattachement reste indicatif, et BDMC ne pose pas ces questions. Le CSV ouvert du BSJ ne reproduit pas
-# exactement les chiffres publiés : seuls ceux-ci sont repris.
-
+# Chez les 13-15 ans de toute la Nouvelle-Calédonie, 14 % sont en usage problématique des réseaux sociaux, un peu
+# au-dessus de la moyenne des pays HBSC (12 % à 13 ans, 11 % à 15 ans). En France, à 13 ans, c'est 14 % des filles et
+# 8 % des garçons. Les élèves de 3ᵉ de la province Sud appartiennent à cette tranche d'âge, mais BDMC ne pose pas ces
+# questions : le chiffre vaut pour tout le pays. Les autres réserves sont détaillées dans les limites.
 
 # %% [markdown]
-# ## 3. Bien-être et violences
+# ## Bien-être et violences
 #
 # *Repères ODD : cible 3.4 (santé mentale) pour le bien-être ; cibles 4.a (cadre scolaire sûr) et 16.1 (réduire
 # les violences) pour les violences.*
@@ -514,19 +469,18 @@ s[["territoire", "source", "age", "sexe", "valeur_pct", "precision"]]
 # sens quand on les croise avec les violences subies.
 
 # %% [markdown]
-# ### 3.1. Le bien-être est plus bas quand les violences se cumulent
+# ### Le bien-être est plus bas quand les violences se cumulent
 
 # %% [markdown]
 # **Lecture du graphique**
 #
-# - **Ce qui est mesuré** : le score moyen d'estime de soi (Rosenberg, de 10 à 40) et la part d'élèves d'accord avec
-#   la phrase « J'ai parfois envie de me faire du mal », selon le nombre de types de violences subies en 12 mois
-#   (verbale, verbale en ligne, physique, sexuelle).
+# - **Ce qui est mesuré** : la part d'élèves d'accord avec la phrase « J'ai parfois envie de me faire du mal », selon
+#   le nombre de types de violences subies en 12 mois (verbale, verbale en ligne, physique, sexuelle).
 # - **Sur qui** : les 2 394 filles et garçons de 2025 qui ont répondu à ces questions.
-# - **Comment lire** : chaque point est une moyenne ou une part, avec son intervalle de confiance à 95 %. Un bien-être
-#   plus bas se lit par un score qui baisse (panneau de gauche) et une part d'accord qui monte (panneau de droite).
+# - **Comment lire** : chaque point est une part, avec son intervalle de confiance à 95 % ; plus la ligne monte, plus
+#   les élèves concernés sont nombreux.
 # - **À garder en tête** : quatre types de violences sont comptés, sans tenir compte de leur fréquence. L'enquête
-#   observe une seule fois chaque élève : c'est une association, pas un lien de cause.
+#   observe chaque élève une seule fois : elle ne dit pas ce qui vient en premier.
 
 # %% [hide-input]
 nb = " + ".join(f"coalesce(h.{v} <> 'Jamais', true)::INT" for v in VICT)
@@ -548,32 +502,28 @@ bv["x"] = bv.nb_violences.map({0: "Aucune", 1: "1 type", 2: "2 types", 3: "3 ou 
 bv["se"] = 1.96 * bv.score_et / np.sqrt(bv.n_score)
 bv["p"] = bv.k_mal_soi / bv.n_mal_soi
 bv["bas"], bv["haut"] = wilson(bv.k_mal_soi, bv.n_mal_soi)
-fig = make_subplots(rows=1, cols=2, horizontal_spacing=0.12,
-                    subplot_titles=["Score moyen d'estime de soi (10 à 40)", "« J'ai parfois envie de me faire du mal »"])
+fig = go.Figure()
 for genre, c in GENRE.items():
     s = bv[bv.genre == genre]
-    fig.add_scatter(x=s.x, y=s.score_moyen, name=genre + "s", mode="lines+markers", legendgroup=genre,
-                    line=dict(color=c, width=2), marker=dict(size=9, color=c, line=dict(color=SURFACE, width=2)),
-                    error_y=dict(type="data", array=s.se, color=c, thickness=1.25, width=0), customdata=s.n_score,
-                    hovertemplate=genre + "s, %{x} : score moyen %{y:.1f}, %{customdata} élèves<extra></extra>", row=1, col=1)
-    fig.add_scatter(x=s.x, y=s.p, name=genre + "s", mode="lines+markers", legendgroup=genre, showlegend=False,
-                    line=dict(color=c, width=2), marker=dict(size=9, color=c, line=dict(color=SURFACE, width=2)),
+    fig.add_scatter(x=s.x, y=s.p, name=genre + "s", mode="lines+markers+text", line=dict(color=c, width=2.5),
+                    marker=dict(size=10, color=c, line=dict(color=SURFACE, width=2)),
                     error_y=dict(type="data", array=s.haut - s.p, arrayminus=s.p - s.bas, color=c, thickness=1.25, width=0),
-                    customdata=s.n_mal_soi,
-                    hovertemplate=genre + "s, %{x} : %{y:.1%}, %{customdata} élèves<extra></extra>", row=1, col=2)
+                    text=[pct(v, 0) for v in s.p], textposition="top left" if genre == "Fille" else "bottom right",
+                    textfont=dict(size=12, color=c), customdata=np.stack([s.n_mal_soi, s.score_moyen.round(1)], axis=-1),
+                    hovertemplate=genre + "s, %{x} : %{y:.1%}<br>%{customdata[0]} élèves ; estime de soi moyenne "
+                                  "%{customdata[1]}<extra></extra>")
 fig.update_xaxes(title="types de violences subies en 12 mois")
-fig.update_yaxes(range=[20, 32], col=1)
-fig.update_yaxes(tickformat=".0%", rangemode="tozero", col=2)
-fig.update_annotations(font=dict(size=13, color=INK))
-fig.update_layout(height=430, margin=dict(t=70))
+fig.update_yaxes(tickformat=".0%", range=[0, 0.85])
+fig.update_layout(height=420, margin=dict(t=70))
 fig.show()
 
 # %% [markdown]
-# *Figure 5. – Estime de soi et envie de se faire du mal selon le nombre de types de violences subies, 2025.*
+# *Figure 5. – Part des élèves d'accord avec « J'ai parfois envie de me faire du mal », selon le nombre de types de
+# violences subies, 2025.*
 #
-# *Types de violences subies en 12 mois : verbale, verbale en ligne, physique, sexuelle. Traits : intervalle de
-# confiance à 95 %. Source : enquête BDMC 2025 [2], 2 394 filles et garçons. Association observée une seule
-# fois : pas un lien de cause.*
+# *Violences comptées : verbale, verbale en ligne, physique, sexuelle. Traits : intervalle de confiance à 95 %.
+# Source : enquête BDMC 2025 [2], 2 394 filles et garçons. Association observée à une seule date : elle ne dit pas ce
+# qui vient en premier.*
 
 # %% [hide-input]
 bv[["genre", "x", "n_score", "score_moyen", "n_mal_soi", "p", "bas", "haut"]].round(3)
@@ -581,9 +531,8 @@ bv[["genre", "x", "n_score", "score_moyen", "n_mal_soi", "p", "bas", "haut"]].ro
 # %% [markdown]
 # Chez les filles, 27,7 % de celles qui ne déclarent aucune violence sont d'accord avec « J'ai parfois envie de me
 # faire du mal », contre 71,0 % de celles qui en déclarent 3 ou 4 types. Chez les garçons, ces parts sont de 13,8 %
-# et 42,3 %. Chez les filles, le score d'estime de soi baisse globalement avec le nombre de violences, mais l'écart
-# entre 1 et 2 types n'est pas significatif ; la part d'envie de se faire du mal, elle, augmente nettement à chaque
-# palier. Chez les garçons, rien ne change entre 1 et 2 types, et seul le palier « 3 ou 4 types » se détache. L'axe du score est resserré entre 20 et 32.
+# et 42,3 %. L'estime de soi suit la même pente en sens inverse : chez les filles, le score moyen (de 10 à 40) baisse
+# globalement avec le nombre de violences ; chez les garçons, seul le palier « 3 ou 4 types » se détache.
 # L'enquête ne dit pas ce qui vient en premier : une violence peut abîmer le bien-être, et un mal-être peut aussi
 # exposer davantage ou faire déclarer davantage.
 #
@@ -593,7 +542,7 @@ bv[["genre", "x", "n_score", "score_moyen", "n_mal_soi", "p", "bas", "haut"]].ro
 # et les enquêtes de l'OMS en Polynésie française et à Wallis-et-Futuna (GSHS, citées d'après [6]) mesurent les idées suicidaires
 # sérieuses et les tentatives de suicide au cours des 12 derniers mois, que BDMC ne mesure pas :
 #
-# | % | Nouvelle-Calédonie (13-18 ans, 2025) | Polynésie française (13-17 ans, 2024) | Wallis-et-Futuna (13-17 ans, 2023) |
+# | % | Nouvelle-Calédonie entière (13-18 ans, 2025) | Polynésie française (13-17 ans, 2024) | Wallis-et-Futuna (13-17 ans, 2023) |
 # |---|---|---|---|
 # | A sérieusement envisagé de se suicider | 14 | 19 | 25 |
 # | A fait une tentative de suicide | 8 | 19 | 22 |
@@ -608,14 +557,14 @@ bv[["genre", "x", "n_score", "score_moyen", "n_mal_soi", "p", "bas", "haut"]].ro
 # que les jeunes de l'Hexagone : aucune question commune ne le permet.
 
 # %% [markdown]
-# ## 4. La Nouvelle-Calédonie dans les données des Nations unies
+# ## La Nouvelle-Calédonie dans les données des Nations unies
 #
 # Les ODD sont suivis par une base mondiale d'indicateurs, tenue par la Division de statistique de l'ONU [7]. Que
 # contient-elle sur la Nouvelle-Calédonie, comparée à la France, aux autres outre-mer et à ses voisins du Pacifique ?
 # Le nombre d'observations disponibles par objectif donne une première réponse.
 
 # %% [markdown]
-# ### 4.1. Ce que la base ODD de l'ONU contient sur chaque territoire
+# ### Ce que la base ODD de l'ONU contient sur chaque territoire
 
 # %% [markdown]
 # **Lecture du graphique**
@@ -625,8 +574,7 @@ bv[["genre", "x", "n_score", "score_moyen", "n_mal_soi", "p", "bas", "haut"]].ro
 # - **Sur qui** : la Nouvelle-Calédonie, les autres outre-mer français, la France et quatre pays du Pacifique.
 # - **Comment lire** : plus la case est foncée, plus la base contient de valeurs. L'échelle des couleurs est
 #   logarithmique.
-# - **À garder en tête** : c'est un compte d'observations, pas d'indicateurs : une série longue pèse plus qu'une
-#   série courte.
+# - **À garder en tête** : le graphique compte des observations : une série longue pèse plus qu'une série courte.
 
 # %% [hide-input]
 dispo = pd.read_csv(EXT("onu_sdg_disponibilite.csv"))
@@ -658,8 +606,7 @@ fig.show()
 # *Figure 6. – Observations disponibles dans la base ODD de l'ONU, par objectif et par territoire.*
 #
 # *Source : nombre d'observations de la base mondiale des indicateurs ODD [7], par objectif (requête `Goal/Data`,
-# 8 novembre 2026). Un compte d'observations, pas d'indicateurs : une série longue pèse plus qu'une
-# série courte. Échelle des couleurs logarithmique.*
+# 8 novembre 2026). Le graphique compte des observations : une série longue pèse plus qu'une série courte. Échelle des couleurs logarithmique.*
 
 # %% [hide-input]
 m.loc[["New Caledonia", "France", "French Polynesia", "Wallis and Futuna", "Réunion", "Fiji", "Vanuatu"], [3, 4, 5, 16]]
@@ -673,7 +620,7 @@ m.loc[["New Caledonia", "France", "French Polynesia", "Wallis and Futuna", "Réu
 # l'éducation, mais ce n'est qu'une coïncidence : elles viennent de séries différentes (vérifié le 16 novembre 2026).
 
 # %% [markdown]
-# ### 4.2. Ce qui manque : les indicateurs proches des thèmes de cet article
+# ### Ce qui manque : les indicateurs proches des thèmes de cet article
 #
 # Le compte ne dit pas quels indicateurs manquent. Le tableau suivant reprend, pour les indicateurs ONU les plus
 # proches des thèmes de cet article, les années disponibles par territoire.
@@ -700,8 +647,8 @@ couv.drop(columns="serie").set_index(["theme", "indicateur_onu", "libelle"])
 # et la Nouvelle-Zélande. Aucun des deux n'a examiné BDMC. Selon notre lecture des critères du Global Data Barometer,
 # BDMC est une donnée ouverte au sens strict : gratuite, téléchargeable en entier, lisible par une machine et sous
 # licence ouverte. Seuls 10,63 % des jeux de données examinés par ce baromètre remplissent ces quatre critères. Ces
-# baromètres portent sur les données publiques en général, pas sur la santé
-# des jeunes, et leurs chiffres datent de 2016 et de 2021.
+# baromètres traitent des données publiques en général, sans s'intéresser à la santé des jeunes, et leurs
+# chiffres datent de 2016 et de 2021.
 #
 # **Ce que BDMC apporte, et ce qui manquerait.** BDMC est l'une des rares sources chiffrées sur les adolescents de
 # la province Sud. Elle ne remplace pas les indicateurs officiels, qui visent d'autres populations (les 15 ans ou
@@ -715,26 +662,44 @@ couv.drop(columns="serie").set_index(["theme", "indicateur_onu", "libelle"])
 # - publier le taux de participation, pour savoir quelle part des élèves de 3ᵉ les chiffres représentent.
 
 # %% [markdown]
-# ## 5. Limites
+# ## En résumé
+#
+# - **Consommations.** En 3ᵉ, la province Sud dépasse nettement la métropole : 2,6 fois plus de tabac, 3,7 fois plus
+#   de cannabis, 1,8 fois plus de cigarette électronique. L'alcool est au même niveau. C'est la seule comparaison
+#   directe que permettent les données publiées.
+# - **Écrans.** Un élève sur quatre passe 6 heures ou plus devant un écran un jour de cours, un sur deux le week-end.
+#   Pour l'usage problématique des réseaux sociaux, les 13-15 ans de toute la Nouvelle-Calédonie se situent un peu au-dessus de la moyenne des pays HBSC (14 % contre 11 à 12 %), un écart qu'on ne peut pas tester.
+# - **Bien-être et violences.** Près de trois élèves sur dix disent avoir parfois envie de se faire du mal ; chez les
+#   filles exposées à trois ou quatre types de violences, c'est sept sur dix.
+# - **Nations unies.** La base ODD ne dit presque rien des adolescents calédoniens. BDMC documente des sujets absents
+#   de cette base, sans en mesurer les indicateurs officiels.
+#
+# Pour aller plus loin, il faudrait poser les mêmes questions que les autres enquêtes, en Nouvelle-Calédonie comme
+# ailleurs : c'est la condition pour comparer davantage.
+
+# %% [markdown]
+# ## Limites
 #
 # - **Aucun comparateur n'est BDMC.** Seules les consommations ont un comparateur en 3ᵉ. Ailleurs, les tranches d'âge
-#   (10-18, 13-17, 11-15 ans, 15 ans ou plus), les périodes et les questions diffèrent : on situe un ordre de
-#   grandeur, on ne classe pas.
+#   (10-18, 13-17, 11-15 ans, 15 ans ou plus), les périodes et les questions diffèrent : on ne peut situer qu'un
+#   ordre de grandeur.
 # - **Deux éditions qui ne se comparent pas toujours.** Le temps d'écran, l'estime de soi et le bien-être ne sont
 #   mesurés qu'en 2025.
 # - **Des réponses déclarées**, et une participation non établie : les absents le jour de l'enquête manquent,
 #   peut-être les élèves les plus concernés.
 # - **Des intervalles sans doute trop étroits.** Ni pondération ni prise en compte des élèves d'une même classe.
 # - **Des valeurs publiées sans intervalle.** Les chiffres du BSJ, de HBSC et des enquêtes GSHS sont repris des
-#   rapports. Le CSV ouvert du BSJ ne reproduit pas exactement les chiffres publiés : seuls ceux-ci sont cités.
+#   rapports. Le CSV ouvert du BSJ ne reproduit pas exactement les chiffres publiés : seuls ceux-ci sont cités. Pour
+#   les réseaux sociaux, aucun des deux rapports ne précise si le pourcentage porte sur tous les élèves ou sur les
+#   seuls utilisateurs, et les 16-18 ans calédoniens n'ont pas d'équivalent HBSC.
 # - **Une base ONU modélisée et datée.** Beaucoup de valeurs sont des estimations de l'OMS ou de l'UNESCO ; les
 #   extractions datent du 8 novembre 2026 et peuvent évoluer.
-# - **Des baromètres de la donnée ouverte anciens.** Ils datent de 2016 et de 2021 et portent sur les données
-#   publiques en général, pas sur la santé.
+# - **Des baromètres de la donnée ouverte anciens.** Ils datent de 2016 et de 2021 et traitent des données
+#   publiques en général, sans aborder la santé.
 
 
 # %% [markdown]
-# ## 6. Références
+# ## Références
 #
 # Les numéros entre crochets du texte et des sources de figures renvoient à cette liste, dans l'ordre de première
 # citation.

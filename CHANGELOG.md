@@ -15,6 +15,8 @@ Versions Kaggle correspondantes (privées) : article `maudgranger/bdmc-sante-con
 - Rapport d'exercice `rapport/bdmc_exercice.qmd` (« Des données ouvertes, mais parcellaires ») : démarche humain et IA, six cercles de comparaison (2 comparaisons solides sur 17 explorées, avec test de sensibilité), travaux existants (Sénat, Chambre territoriale des comptes, CESE, CESAP, Communauté du Pacifique), lecture par le cadre européen d'interopérabilité, architecture cible, sept recommandations, trois relectures par des IA en annexe, références cliquables. Page de garde avec résumé et icônes ODD (Wikimedia Commons, domaine public).
 - `scripts/catalogue_bdmc.py` : dictionnaire des variables au format DDI-Codebook 2.5 et fiche de catalogue DCAT (JSON-LD), générés depuis `bdmc.duckdb` dans `catalogue/` ; effectifs inférieurs à 10 affichés « < 10 ».
 - `scripts/marges_exercice.py` : intervalles de confiance (Wilson) des chiffres BDMC cités dans le rapport d'exercice et des rapports à la métropole (Katz).
+- `scripts/validation/` : validation du dictionnaire DDI contre le schéma XSD officiel DDI-Codebook 2.5 (Java, sans dépendance) et de la fiche DCAT contre les contraintes SHACL de DCAT-AP 3.0 (`pyshacl`, dépendance à part dans `requirements-validation.txt`). Les deux fichiers sont valides : 0 erreur XSD, fiche conforme DCAT-AP.
+- Rapport d'exercice : section sur le niveau juridique et la gouvernance de l'interopérabilité (qui publie, jusqu'où, qui fait respecter les standards), cercles numérotés dans la figure de synthèse.
 - Carrousel de 4 images carrées pour les réseaux sociaux et l'équipe pédagogique (`rapport/carrousel.R`, `rapport/carrousel.typ`, images dans `rapport/carrousel/`).
 - Visuel de couverture : îlot et phare Amédée, carte de la Nouvelle-Calédonie sur la claquette bleue. Gabarit Typst : en-têtes de tableau en gras, liens colorés, page de garde avec résumé quand le document en a un.
 
@@ -23,8 +25,13 @@ Versions Kaggle correspondantes (privées) : article `maudgranger/bdmc-sante-con
 - Figure 1 (consommations) en bulles imbriquées, dans l'article Kaggle et le rapport PDF : surface proportionnelle à la part d'élèves, cercle de référence à 100 %, rapport à la métropole écrit sous chaque produit, marge d'erreur dans la légende. L'alcool, au même niveau qu'en métropole, sort du graphique et reste dans le texte. Disposition en triangle (tabac et cigarette électronique en haut, cannabis dessous) pour des étiquettes lisibles.
 - Sources citées par renvois numérotés [1] à [12] dans le texte et sous les figures, avec une section « Références » complète (auteurs, titre, éditeur, date, lien) en fin d'article, identique dans les deux versions.
 
+- Rapport d'analyse et article Kaggle, à la suite des remarques du professeur (23 novembre 2026) : sous-titre qui nomme la Nouvelle-Calédonie, résumé et page de garde du rapport d'exercice, encadré sur la province Sud, ni table des matières ni sections numérotées, figure des consommations en barres (quatre produits, alcool compris), figure des écrans fusionnée sur deux seuils communs (2 h et 6 h), figure bien-être réduite au pourcentage « envie de me faire du mal », HBSC expliqué, section réseaux sociaux raccourcie, synthèse « En résumé », tournures « X, pas Y » reformulées.
+
 ### Corrigé
 
+- Écrans : les écarts filles-garçons sont significatifs à 2 heures ou plus, pas à 6 heures ou plus (jour de cours comme week-end) ; l'article calcule désormais les quatre intervalles.
+- Dictionnaire DDI : attribut `otherType` sans espace (`effectif_2022`), qui provoquait 732 erreurs de validation XSD.
+- Fiche DCAT alignée sur DCAT-AP 3.0 : vocabulaires d'autorité de l'UE (pays, langue, thèmes, types de fichiers), période datée, standard DDI identifié par son adresse, identifiants `urn:bdmc:`, mention de l'adresse d'accès Kaggle privée.
 - La source de la figure 1 est la note OFDT « Usages de drogues chez les adolescents en Martinique, en Guyane et à La Réunion » (juin 2022, tableau 3, p. 9), et non une note sur les seuls élèves de 3ᵉ. Les chiffres ne changent pas.
 
 ## [0.5.0] – 2026-11-16 – Article final : France, Pacifique et ODD

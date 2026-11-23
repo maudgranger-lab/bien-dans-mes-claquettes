@@ -588,8 +588,8 @@ La @fig-synthese résume ce que chaque cercle permet, pour chacun des trois thè
 niveaux <- c("Notre source (BDMC)", "Comparable en 3ᵉ", "Ordre de grandeur", "Contexte seulement",
              "Non exploité ici", "Rien d'utilisable")
 couleurs <- c("#eb6834", "#2a78d6", "#86b6ef", "#cfe0f8", "#ffffff", "#ecebe6")
-cercles <- c("Province Sud (BDMC)", "Nouvelle-Calédonie entière", "Polynésie fr., Wallis-et-Futuna",
-             "Outre-mer (DOM)", "France hexagonale", "International", "Base ODD de l'ONU")
+cercles <- c("1 · Province Sud (BDMC)", "2 · Nouvelle-Calédonie entière", "3 · Polynésie fr., Wallis-et-Futuna",
+             "4 · Outre-mer (DOM)", "5 · France hexagonale", "6 · International (enquêtes)", "6 · Base ODD de l'ONU")
 themes <- c("Consommations", "Écrans", "Bien-être et violences")
 m <- tribble(
   ~cercle, ~theme, ~niveau, ~etiquette,
@@ -625,7 +625,8 @@ ggplot(m, aes(theme, cercle, fill = niveau)) +
   scale_x_discrete(position = "top") +
   guides(fill = guide_legend(nrow = 2, byrow = TRUE)) +
   labs(x = NULL, y = NULL,
-       caption = src("Du plus proche au plus lointain : chaque ligne est un « cercle » de comparaison. « Comparable » : ",
+       caption = src("Du plus proche au plus lointain : les six cercles de la figure 3, le sixième étant découpé en ",
+                     "deux lignes (enquêtes internationales et base ODD de l'ONU). « Comparable » : ",
                      "même classe et questions proches ; « ordre de grandeur » : même mesure, autres âges ; « contexte » : ",
                      "autre mesure ou autre population. Pour les écrans, la comparaison passe par le Baromètre Santé ",
                      "Jeune (usage problématique des réseaux sociaux), pas par BDMC. Sources : article d'analyse [3] et ",
@@ -654,7 +655,7 @@ grandeur, on atteint 5 sur 17 ; en ajoutant le simple contexte, 10 sur 17. Même
 #| label: fig-sensibilite
 #| fig-cap: "Comparaisons possibles sur 17 explorées, selon la sévérité du critère"
 #| fig-height: 2.1
-cumul <- function(niv) sum(m$niveau %in% niv & m$cercle != "Province Sud (BDMC)")
+cumul <- function(niv) sum(m$niveau %in% niv & m$cercle != cercles[1])
 sens <- tibble(
   critere = c("Strict : même classe, mêmes questions, même année", "Retenu : même classe, questions proches",
               "Plus large : avec les ordres de grandeur", "Le plus large : avec le simple contexte"),
@@ -736,6 +737,26 @@ Le projet a lui-même rencontré une friction technique : le paquet R qui lit le
 Windows, si bien que les tables passent par des fichiers CSV entre la base et le rapport en R. Même au sein d'un seul
 projet, il faut un format pivot pour que deux outils se comprennent.
 
+## Le niveau juridique et la gouvernance
+
+Trois questions juridiques conditionnent le partage. Ce rapport peut en poser les termes, pas les trancher.
+
+- **Qui décide de publier ?** L'ASS-NC produit BDMC et le Baromètre Santé Jeune : elle choisit ce qu'elle publie, à
+  quel niveau de détail et sous quelle licence. Le Sénat rappelle que les collectivités du Pacifique ont des statuts
+  variés en matière de compétence statistique, et leurs propres instituts, comme l'Isee en Nouvelle-Calédonie
+  \[[9](#src-9)\] : le partage dépend donc de décisions locales autant que nationales.
+- **Jusqu'où publier ?** Les fichiers de BDMC ne contiennent pas le nom des élèves. Mais celui de 2022 indique la
+  commune du collège, et les plus petites ne comptent que 27 répondants (Île des Pins, Thio) : croisée avec le genre
+  et l'âge, cette information peut isoler quelques élèves. Le fichier 2025, lui, ne publie plus que cinq zones,
+  dont la plus petite compte 213 élèves. C'est exactement le type de règle de diffusion que vise la
+  recommandation 7. Le cadre juridique précis applicable en Nouvelle-Calédonie (secret statistique, protection des
+  données personnelles) reste à établir avec les producteurs : nous ne l'avons pas étudié.
+- **Qui fait respecter les standards ?** Le cadre européen ne s'arrête pas aux quatre niveaux : il prévoit une
+  gouvernance de l'interopérabilité, c'est-à-dire une instance qui choisit les standards communs et veille à leur
+  application \[[17](#src-17)\]. Pour les enquêtes sur la jeunesse calédonienne, un comité réunissant l'ASS-NC, les
+  trois provinces, l'Isee et la Communauté du Pacifique pourrait jouer ce rôle. C'est une proposition, pas un
+  dispositif existant.
+
 ## Des standards appliqués à BDMC
 
 Plutôt que de seulement citer ces standards, nous les avons appliqués à notre propre base. Le script
@@ -758,8 +779,8 @@ avons dû reconstituer à la main : quelle question, quelles colonnes sources, q
   <qstn><qstnLit>TB1. Dans les 30 derniers jours, as-tu fumé du tabac ou une cigarette ?</qstnLit></qstn>
   <txt>Comparabilité 2022-2025 : identique.</txt>
   <catgry><catValu>true</catValu><labl>Oui</labl>
-    <catStat type="other" otherType="effectif 2022">651</catStat>
-    <catStat type="other" otherType="effectif 2025">507</catStat></catgry>
+    <catStat type="other" otherType="effectif_2022">651</catStat>
+    <catStat type="other" otherType="effectif_2025">507</catStat></catgry>
   <!-- … modalités « Non » et « Non-réponse » … -->
   <codInstr>Colonnes sources : 2022 = TB1_conso_recente ; 2025 = TB1.</codInstr>
   <notes>ODD, cible 3.a, indicateur 3.a.1 : lien thématique.</notes>
@@ -772,17 +793,34 @@ abrégé) :
 ```json
 { "@type": "dcat:Dataset",
   "dct:title": "Bien dans mes Claquettes 2022-2025 : base harmonisée",
-  "dct:license": { "@id": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/" },
-  "dct:spatial": "Province Sud, Nouvelle-Calédonie",  "dct:temporal": ["2022", "2025"],
-  "dct:conformsTo": { "@id": "ddi:codebook:2_5" },
+  "dct:spatial": { "@id": "http://publications.europa.eu/resource/authority/country/NCL",
+                   "@type": "dct:Location" },
+  "dct:temporal": { "@type": "dct:PeriodOfTime", "dcat:startDate": "2022", "dcat:endDate": "2025" },
+  "dcat:theme": [ { "@id": "http://publications.europa.eu/resource/authority/data-theme/HEAL" } ],
+  "dct:conformsTo": { "@id": "https://ddialliance.org/Specification/DDI-Codebook/2.5/",
+                      "@type": "dct:Standard" },
   "prov:wasDerivedFrom": [ { "@id": "https://data.gouv.nc/explore/dataset/bdmc22/" },
                            { "@id": "https://data.gouv.nc/explore/dataset/bdmc25/" } ],
-  "dcat:distribution": [ { "dcat:downloadURL": "harmonise.parquet" },
-                         { "dcat:downloadURL": "comparabilite.csv" }, … ] }
+  "dcat:distribution": [ { "dct:title": "Indicateurs harmonisés",
+      "dct:format": { "@id": "http://publications.europa.eu/resource/authority/file-type/PARQUET" } }, … ] }
 ```
 
-Deux précautions. Les fichiers suivent la structure des deux standards, mais n'ont pas été validés contre leurs
-schémas officiels. Et, dans l'esprit de la recommandation 7, les effectifs inférieurs à 10 y sont affichés
+Les deux fichiers ont été **validés** contre les standards officiels. Ces contrôles portent sur leur structure ;
+l'exactitude du contenu, elle, repose sur la base et sur le script qui les produit :
+
+- le dictionnaire passe la validation contre le **schéma XSD officiel DDI-Codebook 2.5** de la DDI Alliance, avec
+  0 erreur. La première version en comptait 732, toutes dues à un attribut mal formé (`otherType` ne doit pas
+  contenir d'espace) ;
+- la fiche de catalogue est **conforme au profil européen DCAT-AP 3.0**, d'après les contraintes SHACL officielles
+  publiées par la Commission européenne (programme SEMIC). Il a fallu passer du texte libre aux vocabulaires
+  d'autorité de l'Union européenne : pays (NCL), langue, thèmes « Santé » et « Population et société », types de
+  fichiers, période datée, standard DDI identifié par son adresse.
+
+Les outils de validation et leur mode d'emploi sont dans `scripts/validation/` : un validateur Java sans dépendance
+pour le XSD et un script Python (`pyshacl`, installé à part) pour DCAT-AP. Les adresses d'accès de la fiche pointent
+vers le dataset Kaggle du projet, aujourd'hui privé : elles seraient à remplacer lors d'une publication.
+
+Enfin, dans l'esprit de la recommandation 7, les effectifs inférieurs à 10 y sont affichés
 « < 10 ». Ce masquage reste partiel : l'effectif total permet de retrouver une cellule isolée. Ici, les 25 cellules
 masquées sont 24 non-réponses et une modalité d'âge (« 17 ans ou plus » en 2025), sans risque d'identification ; un partage de microdonnées sensibles demanderait de masquer ou
 de regrouper aussi une seconde cellule.

@@ -142,7 +142,7 @@ for nom, type_sql in harmonise:
             E(cat, "labl", lib)
             for ed in (2022, 2025):
                 n = par_ed.get(ed, 0)
-                E(cat, "catStat", n if n == 0 or n >= SEUIL else f"< {SEUIL}", type="other", otherType=f"effectif {ed}")
+                E(cat, "catStat", n if n == 0 or n >= SEUIL else f"< {SEUIL}", type="other", otherType=f"effectif_{ed}")
     s22 = sources[2022].get(nom, [])
     E(var, "codInstr", "Colonnes sources : 2022 = " + (", ".join(s22) or "aucune") + " ; 2025 = "
       + (", ".join(s25) or "aucune") + ". Recodage dans scripts/build_bdmc.py.")
@@ -160,50 +160,88 @@ ddi_path = out_dir / "bdmc_ddi_codebook.xml"
 ET.ElementTree(cb).write(ddi_path, encoding="utf-8", xml_declaration=True)
 
 # ---------- DCAT (JSON-LD) ----------
-licence = "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
-ass_nc = {"@type": "foaf:Organization", "foaf:name": "Agence sanitaire et sociale de la Nouvelle-Calédonie (ASS-NC)"}
+# Profil européen DCAT-AP 3 : URI des vocabulaires d'autorité de l'Office des publications de l'UE (pays, langue,
+# thème, type de fichier), types de médias IANA, classes attendues pour la licence, le lieu et la période.
+EU = "http://publications.europa.eu/resource/authority/"
+IANA = "https://www.iana.org/assignments/media-types/"
+ACCES = "https://www.kaggle.com/datasets/maudgranger/bien-dans-mes-claquettes"  # distribution du projet (privée)
+licence = {"@id": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/", "@type": "dct:LicenseDocument"}
+source_22, source_25 = info["source_2022"].split(" ")[0], info["source_2025"].split(" ")[0]
+ass_nc = {"@id": "urn:bdmc:agent:ass-nc", "@type": "foaf:Agent",
+          "foaf:name": "Agence sanitaire et sociale de la Nouvelle-Calédonie (ASS-NC)"}
+projet = {"@id": "urn:bdmc:agent:projet", "@type": "foaf:Agent",
+          "foaf:name": "Maud Granger (cheffe de projet), avec Claude Code"}
+
+
+def distribution(fichier, titre, format_ue, media):
+    d = {"@id": f"urn:bdmc:distribution:{fichier}", "@type": "dcat:Distribution",
+         "dct:title": {"@value": titre, "@language": "fr"}, "dcat:accessURL": {"@id": ACCES}, "dct:license": licence,
+         "dct:description": {"@value": ("Accès par le dataset Kaggle du projet, aujourd'hui privé : adresse à remplacer "
+                                        "lors d'une publication."), "@language": "fr"}}
+    if format_ue:
+        d["dct:format"] = {"@id": EU + "file-type/" + format_ue, "@type": "dct:MediaTypeOrExtent"}
+    if media:
+        d["dcat:mediaType"] = {"@id": IANA + media, "@type": "dct:MediaType"}
+    return d
+
+
+def source(url, titre, annee):
+    return {"@id": url, "@type": "dcat:Dataset", "dct:title": {"@value": titre, "@language": "fr"},
+            "dct:description": {"@value": f"Réponses de l'enquête {annee} des élèves de 3e de la province Sud, publiées "
+                                          "par l'ASS-NC sur data.gouv.nc.", "@language": "fr"},
+            "dct:publisher": ass_nc, "dcat:landingPage": {"@id": url, "@type": "foaf:Document"},
+            "dcat:distribution": [{"@id": f"urn:bdmc:distribution:source-{annee}", "@type": "dcat:Distribution",
+                                   "dcat:accessURL": {"@id": url}, "dct:license": licence}]}
+
+
 dcat = {
     "@context": {"dcat": "http://www.w3.org/ns/dcat#", "dct": "http://purl.org/dc/terms/",
                  "foaf": "http://xmlns.com/foaf/0.1/", "prov": "http://www.w3.org/ns/prov#",
-                 "xsd": "http://www.w3.org/2001/XMLSchema#"},
+                 "skos": "http://www.w3.org/2004/02/skos/core#", "xsd": "http://www.w3.org/2001/XMLSchema#"},
     "@type": "dcat:Catalog",
-    "dct:title": "Catalogue du projet Bien dans mes Claquettes 2022-2025",
-    "dct:language": "fr",
+    "@id": "urn:bdmc:catalogue",
+    "dct:title": {"@value": "Catalogue du projet Bien dans mes Claquettes 2022-2025", "@language": "fr"},
+    "dct:description": {"@value": ("Jeux de données du projet d'exercice MIAGE sur l'enquête « Bien dans mes "
+                                   "Claquettes » : base harmonisée et enquêtes sources de l'ASS-NC."), "@language": "fr"},
+    "dct:publisher": projet,
+    "dct:language": {"@id": EU + "language/FRA", "@type": "dct:LinguisticSystem"},
     "dcat:dataset": [
         {
-            "@id": "#bdmc-2022-2025",
+            "@id": "urn:bdmc:dataset:harmonise-2022-2025",
             "@type": "dcat:Dataset",
-            "dct:title": "Bien dans mes Claquettes 2022-2025 : base harmonisée",
-            "dct:description": ("Les deux éditions de l'enquête « Bien dans mes Claquettes » (élèves de 3e de la province "
-                                "Sud, Nouvelle-Calédonie) réunies dans une base DuckDB, avec une table de "
-                                f"{len(comp)} indicateurs harmonisés et leur niveau de comparabilité."),
-            "dct:creator": {"@type": "foaf:Person", "foaf:name": "Maud Granger (cheffe de projet), avec Claude Code"},
-            "dct:license": {"@id": licence},
-            "dct:spatial": "Province Sud, Nouvelle-Calédonie",
-            "dct:temporal": ["2022", "2025"],
-            "dct:modified": {"@value": info["construit_le"], "@type": "xsd:dateTime"},
+            "dct:title": {"@value": "Bien dans mes Claquettes 2022-2025 : base harmonisée", "@language": "fr"},
+            "dct:description": {"@value": ("Les deux éditions de l'enquête « Bien dans mes Claquettes » (élèves de 3e "
+                                           "de la province Sud, Nouvelle-Calédonie) réunies dans une base DuckDB, avec "
+                                           f"une table de {len(comp)} indicateurs harmonisés et leur niveau de "
+                                           "comparabilité."), "@language": "fr"},
+            "dct:publisher": projet,
+            "dct:creator": projet,
+            "dcat:theme": [{"@id": EU + "data-theme/HEAL", "@type": "skos:Concept",
+                            "skos:prefLabel": {"@value": "Santé", "@language": "fr"}},
+                           {"@id": EU + "data-theme/SOCI", "@type": "skos:Concept",
+                            "skos:prefLabel": {"@value": "Population et société", "@language": "fr"}}],
+            "dct:spatial": {"@id": EU + "country/NCL", "@type": "dct:Location",
+                            "skos:prefLabel": {"@value": "Nouvelle-Calédonie (province Sud)", "@language": "fr"}},
+            "dct:temporal": {"@type": "dct:PeriodOfTime",
+                             "dcat:startDate": {"@value": "2022", "@type": "xsd:gYear"},
+                             "dcat:endDate": {"@value": "2025", "@type": "xsd:gYear"}},
+            "dct:modified": {"@value": info["construit_le"][:10], "@type": "xsd:date"},
             "dcat:version": info["version"],
-            "dcat:keyword": ["adolescents", "santé", "consommations", "écrans", "violences", "bien-être",
-                             "Nouvelle-Calédonie", "ODD"],
-            "dct:conformsTo": {"@id": "ddi:codebook:2_5", "dct:title": "DDI-Codebook 2.5 (dictionnaire des variables)"},
-            "prov:wasDerivedFrom": [{"@id": info["source_2022"].split(" ")[0]}, {"@id": info["source_2025"].split(" ")[0]}],
+            "dcat:keyword": [{"@value": k, "@language": "fr"} for k in
+                             ("adolescents", "santé", "consommations", "écrans", "violences", "bien-être",
+                              "Nouvelle-Calédonie", "ODD")],
+            "dct:language": {"@id": EU + "language/FRA", "@type": "dct:LinguisticSystem"},
+            "dct:conformsTo": {"@id": "https://ddialliance.org/Specification/DDI-Codebook/2.5/", "@type": "dct:Standard"},
+            "prov:wasDerivedFrom": [{"@id": source_22}, {"@id": source_25}],
             "dcat:distribution": [
-                {"@type": "dcat:Distribution", "dct:title": "Base complète", "dcat:downloadURL": "bdmc.duckdb",
-                 "dct:format": "DuckDB (stockage v1.0.0)"},
-                {"@type": "dcat:Distribution", "dct:title": "Indicateurs harmonisés",
-                 "dcat:downloadURL": "harmonise.parquet", "dcat:mediaType": "application/vnd.apache.parquet"},
-                {"@type": "dcat:Distribution", "dct:title": "Niveaux de comparabilité",
-                 "dcat:downloadURL": "comparabilite.csv", "dcat:mediaType": "text/csv"},
-                {"@type": "dcat:Distribution", "dct:title": "Dictionnaire des variables (DDI-Codebook 2.5)",
-                 "dcat:downloadURL": ddi_path.name, "dcat:mediaType": "application/xml"},
+                distribution("bdmc.duckdb", "Base complète (DuckDB, stockage v1.0.0)", None, None),
+                distribution("harmonise.parquet", "Indicateurs harmonisés", "PARQUET", "application/vnd.apache.parquet"),
+                distribution("comparabilite.csv", "Niveaux de comparabilité", "CSV", "text/csv"),
+                distribution(ddi_path.name, "Dictionnaire des variables (DDI-Codebook 2.5)", "XML", "application/xml"),
             ],
         },
-        {"@id": info["source_2022"].split(" ")[0], "@type": "dcat:Dataset",
-         "dct:title": "Étude « Bien dans mes Claquettes 2022 »", "dct:publisher": ass_nc,
-         "dct:license": {"@id": licence}, "dcat:landingPage": {"@id": info["source_2022"].split(" ")[0]}},
-        {"@id": info["source_2025"].split(" ")[0], "@type": "dcat:Dataset",
-         "dct:title": "Étude « Bien dans mes Claquettes 2025 »", "dct:publisher": ass_nc,
-         "dct:license": {"@id": licence}, "dcat:landingPage": {"@id": info["source_2025"].split(" ")[0]}},
+        source(source_22, "Étude « Bien dans mes Claquettes 2022 »", "2022"),
+        source(source_25, "Étude « Bien dans mes Claquettes 2025 »", "2025"),
     ],
 }
 dcat_path = out_dir / "bdmc_dcat.jsonld"

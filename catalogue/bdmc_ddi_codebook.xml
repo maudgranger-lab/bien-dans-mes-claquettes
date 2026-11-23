@@ -91,14 +91,14 @@
       <catgry>
         <catValu>2022</catValu>
         <labl>2022</labl>
-        <catStat type="other" otherType="effectif 2022">2481</catStat>
-        <catStat type="other" otherType="effectif 2025">0</catStat>
+        <catStat type="other" otherType="effectif_2022">2481</catStat>
+        <catStat type="other" otherType="effectif_2025">0</catStat>
       </catgry>
       <catgry>
         <catValu>2025</catValu>
         <labl>2025</labl>
-        <catStat type="other" otherType="effectif 2022">0</catStat>
-        <catStat type="other" otherType="effectif 2025">2411</catStat>
+        <catStat type="other" otherType="effectif_2022">0</catStat>
+        <catStat type="other" otherType="effectif_2025">2411</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = aucune ; 2025 = aucune. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="numeric" schema="other" otherCategory="INTEGER" />
@@ -121,20 +121,20 @@
       <catgry>
         <catValu>Autre</catValu>
         <labl>Autre</labl>
-        <catStat type="other" otherType="effectif 2022">22</catStat>
-        <catStat type="other" otherType="effectif 2025">13</catStat>
+        <catStat type="other" otherType="effectif_2022">22</catStat>
+        <catStat type="other" otherType="effectif_2025">13</catStat>
       </catgry>
       <catgry>
         <catValu>Fille</catValu>
         <labl>Fille</labl>
-        <catStat type="other" otherType="effectif 2022">1244</catStat>
-        <catStat type="other" otherType="effectif 2025">1194</catStat>
+        <catStat type="other" otherType="effectif_2022">1244</catStat>
+        <catStat type="other" otherType="effectif_2025">1194</catStat>
       </catgry>
       <catgry>
         <catValu>Garçon</catValu>
         <labl>Garçon</labl>
-        <catStat type="other" otherType="effectif 2022">1215</catStat>
-        <catStat type="other" otherType="effectif 2025">1204</catStat>
+        <catStat type="other" otherType="effectif_2022">1215</catStat>
+        <catStat type="other" otherType="effectif_2025">1204</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = cs1_genre ; 2025 = CS1. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="character" schema="other" otherCategory="VARCHAR" />
@@ -148,32 +148,32 @@
       <catgry>
         <catValu>13 ans ou moins</catValu>
         <labl>13 ans ou moins</labl>
-        <catStat type="other" otherType="effectif 2022">62</catStat>
-        <catStat type="other" otherType="effectif 2025">190</catStat>
+        <catStat type="other" otherType="effectif_2022">62</catStat>
+        <catStat type="other" otherType="effectif_2025">190</catStat>
       </catgry>
       <catgry>
         <catValu>14 ans</catValu>
         <labl>14 ans</labl>
-        <catStat type="other" otherType="effectif 2022">1613</catStat>
-        <catStat type="other" otherType="effectif 2025">1701</catStat>
+        <catStat type="other" otherType="effectif_2022">1613</catStat>
+        <catStat type="other" otherType="effectif_2025">1701</catStat>
       </catgry>
       <catgry>
         <catValu>15 ans</catValu>
         <labl>15 ans</labl>
-        <catStat type="other" otherType="effectif 2022">722</catStat>
-        <catStat type="other" otherType="effectif 2025">481</catStat>
+        <catStat type="other" otherType="effectif_2022">722</catStat>
+        <catStat type="other" otherType="effectif_2025">481</catStat>
       </catgry>
       <catgry>
         <catValu>16 ans</catValu>
         <labl>16 ans</labl>
-        <catStat type="other" otherType="effectif 2022">68</catStat>
-        <catStat type="other" otherType="effectif 2025">35</catStat>
+        <catStat type="other" otherType="effectif_2022">68</catStat>
+        <catStat type="other" otherType="effectif_2025">35</catStat>
       </catgry>
       <catgry>
         <catValu>17 ans ou plus</catValu>
         <labl>17 ans ou plus</labl>
-        <catStat type="other" otherType="effectif 2022">16</catStat>
-        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+        <catStat type="other" otherType="effectif_2022">16</catStat>
+        <catStat type="other" otherType="effectif_2025">&lt; 10</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = cs2_age ; 2025 = CS2. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="character" schema="other" otherCategory="VARCHAR" />
@@ -187,32 +187,32 @@
       <catgry>
         <catValu>Bourail / La Foa / Thio</catValu>
         <labl>Bourail / La Foa / Thio</labl>
-        <catStat type="other" otherType="effectif 2022">237</catStat>
-        <catStat type="other" otherType="effectif 2025">213</catStat>
+        <catStat type="other" otherType="effectif_2022">237</catStat>
+        <catStat type="other" otherType="effectif_2025">213</catStat>
       </catgry>
       <catgry>
         <catValu>Dumbéa</catValu>
         <labl>Dumbéa</labl>
-        <catStat type="other" otherType="effectif 2022">511</catStat>
-        <catStat type="other" otherType="effectif 2025">516</catStat>
+        <catStat type="other" otherType="effectif_2022">511</catStat>
+        <catStat type="other" otherType="effectif_2025">516</catStat>
       </catgry>
       <catgry>
         <catValu>Mont-Dore / Yaté / Île des Pins</catValu>
         <labl>Mont-Dore / Yaté / Île des Pins</labl>
-        <catStat type="other" otherType="effectif 2022">303</catStat>
-        <catStat type="other" otherType="effectif 2025">322</catStat>
+        <catStat type="other" otherType="effectif_2022">303</catStat>
+        <catStat type="other" otherType="effectif_2025">322</catStat>
       </catgry>
       <catgry>
         <catValu>Nouméa</catValu>
         <labl>Nouméa</labl>
-        <catStat type="other" otherType="effectif 2022">1134</catStat>
-        <catStat type="other" otherType="effectif 2025">1076</catStat>
+        <catStat type="other" otherType="effectif_2022">1134</catStat>
+        <catStat type="other" otherType="effectif_2025">1076</catStat>
       </catgry>
       <catgry>
         <catValu>Paita</catValu>
         <labl>Paita</labl>
-        <catStat type="other" otherType="effectif 2022">296</catStat>
-        <catStat type="other" otherType="effectif 2025">284</catStat>
+        <catStat type="other" otherType="effectif_2022">296</catStat>
+        <catStat type="other" otherType="effectif_2025">284</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = CS4_Commune ; 2025 = COMMUNE_COLLEGE. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="character" schema="other" otherCategory="VARCHAR" />
@@ -223,62 +223,62 @@
       <catgry>
         <catValu>Bourail</catValu>
         <labl>Bourail</labl>
-        <catStat type="other" otherType="effectif 2022">90</catStat>
-        <catStat type="other" otherType="effectif 2025">0</catStat>
+        <catStat type="other" otherType="effectif_2022">90</catStat>
+        <catStat type="other" otherType="effectif_2025">0</catStat>
       </catgry>
       <catgry>
         <catValu>Dumbéa</catValu>
         <labl>Dumbéa</labl>
-        <catStat type="other" otherType="effectif 2022">511</catStat>
-        <catStat type="other" otherType="effectif 2025">0</catStat>
+        <catStat type="other" otherType="effectif_2022">511</catStat>
+        <catStat type="other" otherType="effectif_2025">0</catStat>
       </catgry>
       <catgry>
         <catValu>Ile des Pins</catValu>
         <labl>Ile des Pins</labl>
-        <catStat type="other" otherType="effectif 2022">27</catStat>
-        <catStat type="other" otherType="effectif 2025">0</catStat>
+        <catStat type="other" otherType="effectif_2022">27</catStat>
+        <catStat type="other" otherType="effectif_2025">0</catStat>
       </catgry>
       <catgry>
         <catValu>La Foa</catValu>
         <labl>La Foa</labl>
-        <catStat type="other" otherType="effectif 2022">120</catStat>
-        <catStat type="other" otherType="effectif 2025">0</catStat>
+        <catStat type="other" otherType="effectif_2022">120</catStat>
+        <catStat type="other" otherType="effectif_2025">0</catStat>
       </catgry>
       <catgry>
         <catValu>Mont-Dore</catValu>
         <labl>Mont-Dore</labl>
-        <catStat type="other" otherType="effectif 2022">247</catStat>
-        <catStat type="other" otherType="effectif 2025">0</catStat>
+        <catStat type="other" otherType="effectif_2022">247</catStat>
+        <catStat type="other" otherType="effectif_2025">0</catStat>
       </catgry>
       <catgry>
         <catValu>Nouméa</catValu>
         <labl>Nouméa</labl>
-        <catStat type="other" otherType="effectif 2022">1134</catStat>
-        <catStat type="other" otherType="effectif 2025">0</catStat>
+        <catStat type="other" otherType="effectif_2022">1134</catStat>
+        <catStat type="other" otherType="effectif_2025">0</catStat>
       </catgry>
       <catgry>
         <catValu>Paita</catValu>
         <labl>Paita</labl>
-        <catStat type="other" otherType="effectif 2022">296</catStat>
-        <catStat type="other" otherType="effectif 2025">0</catStat>
+        <catStat type="other" otherType="effectif_2022">296</catStat>
+        <catStat type="other" otherType="effectif_2025">0</catStat>
       </catgry>
       <catgry>
         <catValu>Thio</catValu>
         <labl>Thio</labl>
-        <catStat type="other" otherType="effectif 2022">27</catStat>
-        <catStat type="other" otherType="effectif 2025">0</catStat>
+        <catStat type="other" otherType="effectif_2022">27</catStat>
+        <catStat type="other" otherType="effectif_2025">0</catStat>
       </catgry>
       <catgry>
         <catValu>Yaté</catValu>
         <labl>Yaté</labl>
-        <catStat type="other" otherType="effectif 2022">29</catStat>
-        <catStat type="other" otherType="effectif 2025">0</catStat>
+        <catStat type="other" otherType="effectif_2022">29</catStat>
+        <catStat type="other" otherType="effectif_2025">0</catStat>
       </catgry>
       <catgry missing="Y">
         <catValu />
         <labl>Non-réponse ou question non posée</labl>
-        <catStat type="other" otherType="effectif 2022">0</catStat>
-        <catStat type="other" otherType="effectif 2025">2411</catStat>
+        <catStat type="other" otherType="effectif_2022">0</catStat>
+        <catStat type="other" otherType="effectif_2025">2411</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = CS4_Commune ; 2025 = aucune. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="character" schema="other" otherCategory="VARCHAR" />
@@ -292,20 +292,20 @@
       <catgry>
         <catValu>Privé</catValu>
         <labl>Privé</labl>
-        <catStat type="other" otherType="effectif 2022">0</catStat>
-        <catStat type="other" otherType="effectif 2025">467</catStat>
+        <catStat type="other" otherType="effectif_2022">0</catStat>
+        <catStat type="other" otherType="effectif_2025">467</catStat>
       </catgry>
       <catgry>
         <catValu>Public</catValu>
         <labl>Public</labl>
-        <catStat type="other" otherType="effectif 2022">0</catStat>
-        <catStat type="other" otherType="effectif 2025">1944</catStat>
+        <catStat type="other" otherType="effectif_2022">0</catStat>
+        <catStat type="other" otherType="effectif_2025">1944</catStat>
       </catgry>
       <catgry missing="Y">
         <catValu />
         <labl>Non-réponse ou question non posée</labl>
-        <catStat type="other" otherType="effectif 2022">2481</catStat>
-        <catStat type="other" otherType="effectif 2025">0</catStat>
+        <catStat type="other" otherType="effectif_2022">2481</catStat>
+        <catStat type="other" otherType="effectif_2025">0</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = aucune ; 2025 = TYPE_COLLEGE. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="character" schema="other" otherCategory="VARCHAR" />
@@ -319,32 +319,32 @@
       <catgry>
         <catValu>Autre membre de la famille</catValu>
         <labl>Autre membre de la famille</labl>
-        <catStat type="other" otherType="effectif 2022">313</catStat>
-        <catStat type="other" otherType="effectif 2025">285</catStat>
+        <catStat type="other" otherType="effectif_2022">313</catStat>
+        <catStat type="other" otherType="effectif_2025">285</catStat>
       </catgry>
       <catgry>
         <catValu>Avec ses 2 parents</catValu>
         <labl>Avec ses 2 parents</labl>
-        <catStat type="other" otherType="effectif 2022">1514</catStat>
-        <catStat type="other" otherType="effectif 2025">1478</catStat>
+        <catStat type="other" otherType="effectif_2022">1514</catStat>
+        <catStat type="other" otherType="effectif_2025">1478</catStat>
       </catgry>
       <catgry>
         <catValu>Avec un seul parent</catValu>
         <labl>Avec un seul parent</labl>
-        <catStat type="other" otherType="effectif 2022">432</catStat>
-        <catStat type="other" otherType="effectif 2025">385</catStat>
+        <catStat type="other" otherType="effectif_2022">432</catStat>
+        <catStat type="other" otherType="effectif_2025">385</catStat>
       </catgry>
       <catgry>
         <catValu>Foyer / famille d'accueil</catValu>
         <labl>Foyer / famille d'accueil</labl>
-        <catStat type="other" otherType="effectif 2022">21</catStat>
-        <catStat type="other" otherType="effectif 2025">23</catStat>
+        <catStat type="other" otherType="effectif_2022">21</catStat>
+        <catStat type="other" otherType="effectif_2025">23</catStat>
       </catgry>
       <catgry>
         <catValu>Garde alternée</catValu>
         <labl>Garde alternée</labl>
-        <catStat type="other" otherType="effectif 2022">201</catStat>
-        <catStat type="other" otherType="effectif 2025">240</catStat>
+        <catStat type="other" otherType="effectif_2022">201</catStat>
+        <catStat type="other" otherType="effectif_2025">240</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = VF1_Adulte_maison ; 2025 = VF1. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="character" schema="other" otherCategory="VARCHAR" />
@@ -358,20 +358,20 @@
       <catgry>
         <catValu>Demi-pensionnaire</catValu>
         <labl>Demi-pensionnaire</labl>
-        <catStat type="other" otherType="effectif 2022">2267</catStat>
-        <catStat type="other" otherType="effectif 2025">2188</catStat>
+        <catStat type="other" otherType="effectif_2022">2267</catStat>
+        <catStat type="other" otherType="effectif_2025">2188</catStat>
       </catgry>
       <catgry>
         <catValu>Externe</catValu>
         <labl>Externe</labl>
-        <catStat type="other" otherType="effectif 2022">143</catStat>
-        <catStat type="other" otherType="effectif 2025">156</catStat>
+        <catStat type="other" otherType="effectif_2022">143</catStat>
+        <catStat type="other" otherType="effectif_2025">156</catStat>
       </catgry>
       <catgry>
         <catValu>Interne</catValu>
         <labl>Interne</labl>
-        <catStat type="other" otherType="effectif 2022">71</catStat>
-        <catStat type="other" otherType="effectif 2025">67</catStat>
+        <catStat type="other" otherType="effectif_2022">71</catStat>
+        <catStat type="other" otherType="effectif_2025">67</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = VF2_pension ; 2025 = VF2. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="character" schema="other" otherCategory="VARCHAR" />
@@ -385,26 +385,26 @@
       <catgry>
         <catValu>En squat</catValu>
         <labl>En squat</labl>
-        <catStat type="other" otherType="effectif 2022">54</catStat>
-        <catStat type="other" otherType="effectif 2025">58</catStat>
+        <catStat type="other" otherType="effectif_2022">54</catStat>
+        <catStat type="other" otherType="effectif_2025">58</catStat>
       </catgry>
       <catgry>
         <catValu>En tribu</catValu>
         <labl>En tribu</labl>
-        <catStat type="other" otherType="effectif 2022">165</catStat>
-        <catStat type="other" otherType="effectif 2025">265</catStat>
+        <catStat type="other" otherType="effectif_2022">165</catStat>
+        <catStat type="other" otherType="effectif_2025">265</catStat>
       </catgry>
       <catgry>
         <catValu>En ville / au village</catValu>
         <labl>En ville / au village</labl>
-        <catStat type="other" otherType="effectif 2022">2163</catStat>
-        <catStat type="other" otherType="effectif 2025">1976</catStat>
+        <catStat type="other" otherType="effectif_2022">2163</catStat>
+        <catStat type="other" otherType="effectif_2025">1976</catStat>
       </catgry>
       <catgry>
         <catValu>Propriété agricole / station</catValu>
         <labl>Propriété agricole / station</labl>
-        <catStat type="other" otherType="effectif 2022">99</catStat>
-        <catStat type="other" otherType="effectif 2025">112</catStat>
+        <catStat type="other" otherType="effectif_2022">99</catStat>
+        <catStat type="other" otherType="effectif_2025">112</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = VF3_lieu_de_vie ; 2025 = VF3. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="character" schema="other" otherCategory="VARCHAR" />
@@ -418,20 +418,20 @@
       <catgry>
         <catValu>Je ne sais pas</catValu>
         <labl>Je ne sais pas</labl>
-        <catStat type="other" otherType="effectif 2022">404</catStat>
-        <catStat type="other" otherType="effectif 2025">353</catStat>
+        <catStat type="other" otherType="effectif_2022">404</catStat>
+        <catStat type="other" otherType="effectif_2025">353</catStat>
       </catgry>
       <catgry>
         <catValu>Plutôt faux</catValu>
         <labl>Plutôt faux</labl>
-        <catStat type="other" otherType="effectif 2022">142</catStat>
-        <catStat type="other" otherType="effectif 2025">159</catStat>
+        <catStat type="other" otherType="effectif_2022">142</catStat>
+        <catStat type="other" otherType="effectif_2025">159</catStat>
       </catgry>
       <catgry>
         <catValu>Plutôt vrai</catValu>
         <labl>Plutôt vrai</labl>
-        <catStat type="other" otherType="effectif 2022">1935</catStat>
-        <catStat type="other" otherType="effectif 2025">1899</catStat>
+        <catStat type="other" otherType="effectif_2022">1935</catStat>
+        <catStat type="other" otherType="effectif_2025">1899</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = VF4_ aisancefinanciere ; 2025 = VF4a. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="character" schema="other" otherCategory="VARCHAR" />
@@ -445,20 +445,20 @@
       <catgry>
         <catValu>Je ne sais pas</catValu>
         <labl>Je ne sais pas</labl>
-        <catStat type="other" otherType="effectif 2022">330</catStat>
-        <catStat type="other" otherType="effectif 2025">270</catStat>
+        <catStat type="other" otherType="effectif_2022">330</catStat>
+        <catStat type="other" otherType="effectif_2025">270</catStat>
       </catgry>
       <catgry>
         <catValu>Plutôt faux</catValu>
         <labl>Plutôt faux</labl>
-        <catStat type="other" otherType="effectif 2022">296</catStat>
-        <catStat type="other" otherType="effectif 2025">375</catStat>
+        <catStat type="other" otherType="effectif_2022">296</catStat>
+        <catStat type="other" otherType="effectif_2025">375</catStat>
       </catgry>
       <catgry>
         <catValu>Plutôt vrai</catValu>
         <labl>Plutôt vrai</labl>
-        <catStat type="other" otherType="effectif 2022">1855</catStat>
-        <catStat type="other" otherType="effectif 2025">1766</catStat>
+        <catStat type="other" otherType="effectif_2022">1855</catStat>
+        <catStat type="other" otherType="effectif_2025">1766</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = VF4_payent_act ; 2025 = VF4b. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="character" schema="other" otherCategory="VARCHAR" />
@@ -472,14 +472,14 @@
       <catgry>
         <catValu>false</catValu>
         <labl>Non</labl>
-        <catStat type="other" otherType="effectif 2022">1501</catStat>
-        <catStat type="other" otherType="effectif 2025">1228</catStat>
+        <catStat type="other" otherType="effectif_2022">1501</catStat>
+        <catStat type="other" otherType="effectif_2025">1228</catStat>
       </catgry>
       <catgry>
         <catValu>true</catValu>
         <labl>Oui</labl>
-        <catStat type="other" otherType="effectif 2022">980</catStat>
-        <catStat type="other" otherType="effectif 2025">1183</catStat>
+        <catStat type="other" otherType="effectif_2022">980</catStat>
+        <catStat type="other" otherType="effectif_2025">1183</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = VF7__Langue ; 2025 = VF6. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
@@ -493,38 +493,38 @@
       <catgry>
         <catValu>Bon</catValu>
         <labl>Bon</labl>
-        <catStat type="other" otherType="effectif 2022">1042</catStat>
-        <catStat type="other" otherType="effectif 2025">950</catStat>
+        <catStat type="other" otherType="effectif_2022">1042</catStat>
+        <catStat type="other" otherType="effectif_2025">950</catStat>
       </catgry>
       <catgry>
         <catValu>Je ne souhaite pas répondre</catValu>
         <labl>Je ne souhaite pas répondre</labl>
-        <catStat type="other" otherType="effectif 2022">143</catStat>
-        <catStat type="other" otherType="effectif 2025">117</catStat>
+        <catStat type="other" otherType="effectif_2022">143</catStat>
+        <catStat type="other" otherType="effectif_2025">117</catStat>
       </catgry>
       <catgry>
         <catValu>Mauvais</catValu>
         <labl>Mauvais</labl>
-        <catStat type="other" otherType="effectif 2022">77</catStat>
-        <catStat type="other" otherType="effectif 2025">107</catStat>
+        <catStat type="other" otherType="effectif_2022">77</catStat>
+        <catStat type="other" otherType="effectif_2025">107</catStat>
       </catgry>
       <catgry>
         <catValu>Moyen</catValu>
         <labl>Moyen</labl>
-        <catStat type="other" otherType="effectif 2022">930</catStat>
-        <catStat type="other" otherType="effectif 2025">899</catStat>
+        <catStat type="other" otherType="effectif_2022">930</catStat>
+        <catStat type="other" otherType="effectif_2025">899</catStat>
       </catgry>
       <catgry>
         <catValu>Très bon</catValu>
         <labl>Très bon</labl>
-        <catStat type="other" otherType="effectif 2022">270</catStat>
-        <catStat type="other" otherType="effectif 2025">299</catStat>
+        <catStat type="other" otherType="effectif_2022">270</catStat>
+        <catStat type="other" otherType="effectif_2025">299</catStat>
       </catgry>
       <catgry>
         <catValu>Très mauvais</catValu>
         <labl>Très mauvais</labl>
-        <catStat type="other" otherType="effectif 2022">19</catStat>
-        <catStat type="other" otherType="effectif 2025">39</catStat>
+        <catStat type="other" otherType="effectif_2022">19</catStat>
+        <catStat type="other" otherType="effectif_2025">39</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = VSC1__Perception_perf_scolaire ; 2025 = VSC2. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="character" schema="other" otherCategory="VARCHAR" />
@@ -538,26 +538,26 @@
       <catgry>
         <catValu>0 demi-journée</catValu>
         <labl>0 demi-journée</labl>
-        <catStat type="other" otherType="effectif 2022">1576</catStat>
-        <catStat type="other" otherType="effectif 2025">1879</catStat>
+        <catStat type="other" otherType="effectif_2022">1576</catStat>
+        <catStat type="other" otherType="effectif_2025">1879</catStat>
       </catgry>
       <catgry>
         <catValu>1 à 4 demi-journées</catValu>
         <labl>1 à 4 demi-journées</labl>
-        <catStat type="other" otherType="effectif 2022">612</catStat>
-        <catStat type="other" otherType="effectif 2025">392</catStat>
+        <catStat type="other" otherType="effectif_2022">612</catStat>
+        <catStat type="other" otherType="effectif_2025">392</catStat>
       </catgry>
       <catgry>
         <catValu>10 demi-journées ou plus</catValu>
         <labl>10 demi-journées ou plus</labl>
-        <catStat type="other" otherType="effectif 2022">119</catStat>
-        <catStat type="other" otherType="effectif 2025">76</catStat>
+        <catStat type="other" otherType="effectif_2022">119</catStat>
+        <catStat type="other" otherType="effectif_2025">76</catStat>
       </catgry>
       <catgry>
         <catValu>5 à 9 demi-journées</catValu>
         <labl>5 à 9 demi-journées</labl>
-        <catStat type="other" otherType="effectif 2022">174</catStat>
-        <catStat type="other" otherType="effectif 2025">64</catStat>
+        <catStat type="other" otherType="effectif_2022">174</catStat>
+        <catStat type="other" otherType="effectif_2025">64</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = VSC4__Abs_col ; 2025 = VSC5. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="character" schema="other" otherCategory="VARCHAR" />
@@ -571,14 +571,14 @@
       <catgry>
         <catValu>false</catValu>
         <labl>Non</labl>
-        <catStat type="other" otherType="effectif 2022">1418</catStat>
-        <catStat type="other" otherType="effectif 2025">1349</catStat>
+        <catStat type="other" otherType="effectif_2022">1418</catStat>
+        <catStat type="other" otherType="effectif_2025">1349</catStat>
       </catgry>
       <catgry>
         <catValu>true</catValu>
         <labl>Oui</labl>
-        <catStat type="other" otherType="effectif 2022">1063</catStat>
-        <catStat type="other" otherType="effectif 2025">1062</catStat>
+        <catStat type="other" otherType="effectif_2022">1063</catStat>
+        <catStat type="other" otherType="effectif_2025">1062</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = VS2__Participation_act_quartier ; 2025 = VS2. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
@@ -592,14 +592,14 @@
       <catgry>
         <catValu>false</catValu>
         <labl>Non</labl>
-        <catStat type="other" otherType="effectif 2022">774</catStat>
-        <catStat type="other" otherType="effectif 2025">767</catStat>
+        <catStat type="other" otherType="effectif_2022">774</catStat>
+        <catStat type="other" otherType="effectif_2025">767</catStat>
       </catgry>
       <catgry>
         <catValu>true</catValu>
         <labl>Oui</labl>
-        <catStat type="other" otherType="effectif 2022">1707</catStat>
-        <catStat type="other" otherType="effectif 2025">1644</catStat>
+        <catStat type="other" otherType="effectif_2022">1707</catStat>
+        <catStat type="other" otherType="effectif_2025">1644</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = VS5__Pratique_aa_ap ; 2025 = VS5. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
@@ -613,26 +613,26 @@
       <catgry>
         <catValu>Non, pas du tout</catValu>
         <labl>Non, pas du tout</labl>
-        <catStat type="other" otherType="effectif 2022">987</catStat>
-        <catStat type="other" otherType="effectif 2025">863</catStat>
+        <catStat type="other" otherType="effectif_2022">987</catStat>
+        <catStat type="other" otherType="effectif_2025">863</catStat>
       </catgry>
       <catgry>
         <catValu>Non, ça ne va pas forcément plus me motiver</catValu>
         <labl>Non, ça ne va pas forcément plus me motiver</labl>
-        <catStat type="other" otherType="effectif 2022">559</catStat>
-        <catStat type="other" otherType="effectif 2025">522</catStat>
+        <catStat type="other" otherType="effectif_2022">559</catStat>
+        <catStat type="other" otherType="effectif_2025">522</catStat>
       </catgry>
       <catgry>
         <catValu>Oui, carrément</catValu>
         <labl>Oui, carrément</labl>
-        <catStat type="other" otherType="effectif 2022">266</catStat>
-        <catStat type="other" otherType="effectif 2025">264</catStat>
+        <catStat type="other" otherType="effectif_2022">266</catStat>
+        <catStat type="other" otherType="effectif_2025">264</catStat>
       </catgry>
       <catgry>
         <catValu>Oui, pourquoi pas</catValu>
         <labl>Oui, pourquoi pas</labl>
-        <catStat type="other" otherType="effectif 2022">669</catStat>
-        <catStat type="other" otherType="effectif 2025">762</catStat>
+        <catStat type="other" otherType="effectif_2022">669</catStat>
+        <catStat type="other" otherType="effectif_2025">762</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = A3__Prix_transport ; 2025 = A2. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="character" schema="other" otherCategory="VARCHAR" />
@@ -646,20 +646,20 @@
       <catgry>
         <catValu>false</catValu>
         <labl>Non</labl>
-        <catStat type="other" otherType="effectif 2022">1830</catStat>
-        <catStat type="other" otherType="effectif 2025">1899</catStat>
+        <catStat type="other" otherType="effectif_2022">1830</catStat>
+        <catStat type="other" otherType="effectif_2025">1899</catStat>
       </catgry>
       <catgry>
         <catValu>true</catValu>
         <labl>Oui</labl>
-        <catStat type="other" otherType="effectif 2022">651</catStat>
-        <catStat type="other" otherType="effectif 2025">507</catStat>
+        <catStat type="other" otherType="effectif_2022">651</catStat>
+        <catStat type="other" otherType="effectif_2025">507</catStat>
       </catgry>
       <catgry missing="Y">
         <catValu />
         <labl>Non-réponse ou question non posée</labl>
-        <catStat type="other" otherType="effectif 2022">0</catStat>
-        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+        <catStat type="other" otherType="effectif_2022">0</catStat>
+        <catStat type="other" otherType="effectif_2025">&lt; 10</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = TB1_conso_recente ; 2025 = TB1. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
@@ -674,20 +674,20 @@
       <catgry>
         <catValu>false</catValu>
         <labl>Non</labl>
-        <catStat type="other" otherType="effectif 2022">1686</catStat>
-        <catStat type="other" otherType="effectif 2025">1835</catStat>
+        <catStat type="other" otherType="effectif_2022">1686</catStat>
+        <catStat type="other" otherType="effectif_2025">1835</catStat>
       </catgry>
       <catgry>
         <catValu>true</catValu>
         <labl>Oui</labl>
-        <catStat type="other" otherType="effectif 2022">795</catStat>
-        <catStat type="other" otherType="effectif 2025">570</catStat>
+        <catStat type="other" otherType="effectif_2022">795</catStat>
+        <catStat type="other" otherType="effectif_2025">570</catStat>
       </catgry>
       <catgry missing="Y">
         <catValu />
         <labl>Non-réponse ou question non posée</labl>
-        <catStat type="other" otherType="effectif 2022">0</catStat>
-        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+        <catStat type="other" otherType="effectif_2022">0</catStat>
+        <catStat type="other" otherType="effectif_2025">&lt; 10</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = AO1__Conso_recente ; 2025 = AO1. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
@@ -702,20 +702,20 @@
       <catgry>
         <catValu>false</catValu>
         <labl>Non</labl>
-        <catStat type="other" otherType="effectif 2022">2124</catStat>
-        <catStat type="other" otherType="effectif 2025">2162</catStat>
+        <catStat type="other" otherType="effectif_2022">2124</catStat>
+        <catStat type="other" otherType="effectif_2025">2162</catStat>
       </catgry>
       <catgry>
         <catValu>true</catValu>
         <labl>Oui</labl>
-        <catStat type="other" otherType="effectif 2022">357</catStat>
-        <catStat type="other" otherType="effectif 2025">243</catStat>
+        <catStat type="other" otherType="effectif_2022">357</catStat>
+        <catStat type="other" otherType="effectif_2025">243</catStat>
       </catgry>
       <catgry missing="Y">
         <catValu />
         <labl>Non-réponse ou question non posée</labl>
-        <catStat type="other" otherType="effectif 2022">0</catStat>
-        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+        <catStat type="other" otherType="effectif_2022">0</catStat>
+        <catStat type="other" otherType="effectif_2025">&lt; 10</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = CN1_Conso_recente ; 2025 = CN1. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
@@ -730,20 +730,20 @@
       <catgry>
         <catValu>false</catValu>
         <labl>Non</labl>
-        <catStat type="other" otherType="effectif 2022">986</catStat>
-        <catStat type="other" otherType="effectif 2025">1203</catStat>
+        <catStat type="other" otherType="effectif_2022">986</catStat>
+        <catStat type="other" otherType="effectif_2025">1203</catStat>
       </catgry>
       <catgry>
         <catValu>true</catValu>
         <labl>Oui</labl>
-        <catStat type="other" otherType="effectif 2022">1495</catStat>
-        <catStat type="other" otherType="effectif 2025">1202</catStat>
+        <catStat type="other" otherType="effectif_2022">1495</catStat>
+        <catStat type="other" otherType="effectif_2025">1202</catStat>
       </catgry>
       <catgry missing="Y">
         <catValu />
         <labl>Non-réponse ou question non posée</labl>
-        <catStat type="other" otherType="effectif 2022">0</catStat>
-        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+        <catStat type="other" otherType="effectif_2022">0</catStat>
+        <catStat type="other" otherType="effectif_2025">&lt; 10</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = CE1_Conso ; 2025 = CE1. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
@@ -758,20 +758,20 @@
       <catgry>
         <catValu>false</catValu>
         <labl>Non</labl>
-        <catStat type="other" otherType="effectif 2022">464</catStat>
-        <catStat type="other" otherType="effectif 2025">467</catStat>
+        <catStat type="other" otherType="effectif_2022">464</catStat>
+        <catStat type="other" otherType="effectif_2025">467</catStat>
       </catgry>
       <catgry>
         <catValu>true</catValu>
         <labl>Oui</labl>
-        <catStat type="other" otherType="effectif 2022">2017</catStat>
-        <catStat type="other" otherType="effectif 2025">1938</catStat>
+        <catStat type="other" otherType="effectif_2022">2017</catStat>
+        <catStat type="other" otherType="effectif_2025">1938</catStat>
       </catgry>
       <catgry missing="Y">
         <catValu />
         <labl>Non-réponse ou question non posée</labl>
-        <catStat type="other" otherType="effectif 2022">0</catStat>
-        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+        <catStat type="other" otherType="effectif_2022">0</catStat>
+        <catStat type="other" otherType="effectif_2025">&lt; 10</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = TB4__Entourage ; 2025 = TB3. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
@@ -785,20 +785,20 @@
       <catgry>
         <catValu>false</catValu>
         <labl>Non</labl>
-        <catStat type="other" otherType="effectif 2022">733</catStat>
-        <catStat type="other" otherType="effectif 2025">486</catStat>
+        <catStat type="other" otherType="effectif_2022">733</catStat>
+        <catStat type="other" otherType="effectif_2025">486</catStat>
       </catgry>
       <catgry>
         <catValu>true</catValu>
         <labl>Oui</labl>
-        <catStat type="other" otherType="effectif 2022">1748</catStat>
-        <catStat type="other" otherType="effectif 2025">1919</catStat>
+        <catStat type="other" otherType="effectif_2022">1748</catStat>
+        <catStat type="other" otherType="effectif_2025">1919</catStat>
       </catgry>
       <catgry missing="Y">
         <catValu />
         <labl>Non-réponse ou question non posée</labl>
-        <catStat type="other" otherType="effectif 2022">0</catStat>
-        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+        <catStat type="other" otherType="effectif_2022">0</catStat>
+        <catStat type="other" otherType="effectif_2025">&lt; 10</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = CE6__Entourage ; 2025 = CE3. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
@@ -812,20 +812,20 @@
       <catgry>
         <catValu>false</catValu>
         <labl>Non</labl>
-        <catStat type="other" otherType="effectif 2022">263</catStat>
-        <catStat type="other" otherType="effectif 2025">250</catStat>
+        <catStat type="other" otherType="effectif_2022">263</catStat>
+        <catStat type="other" otherType="effectif_2025">250</catStat>
       </catgry>
       <catgry>
         <catValu>true</catValu>
         <labl>Oui</labl>
-        <catStat type="other" otherType="effectif 2022">2218</catStat>
-        <catStat type="other" otherType="effectif 2025">2155</catStat>
+        <catStat type="other" otherType="effectif_2022">2218</catStat>
+        <catStat type="other" otherType="effectif_2025">2155</catStat>
       </catgry>
       <catgry missing="Y">
         <catValu />
         <labl>Non-réponse ou question non posée</labl>
-        <catStat type="other" otherType="effectif 2022">0</catStat>
-        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+        <catStat type="other" otherType="effectif_2022">0</catStat>
+        <catStat type="other" otherType="effectif_2025">&lt; 10</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = AO4__Entourage ; 2025 = AO3. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
@@ -839,20 +839,20 @@
       <catgry>
         <catValu>false</catValu>
         <labl>Non</labl>
-        <catStat type="other" otherType="effectif 2022">1302</catStat>
-        <catStat type="other" otherType="effectif 2025">1206</catStat>
+        <catStat type="other" otherType="effectif_2022">1302</catStat>
+        <catStat type="other" otherType="effectif_2025">1206</catStat>
       </catgry>
       <catgry>
         <catValu>true</catValu>
         <labl>Oui</labl>
-        <catStat type="other" otherType="effectif 2022">1179</catStat>
-        <catStat type="other" otherType="effectif 2025">1198</catStat>
+        <catStat type="other" otherType="effectif_2022">1179</catStat>
+        <catStat type="other" otherType="effectif_2025">1198</catStat>
       </catgry>
       <catgry missing="Y">
         <catValu />
         <labl>Non-réponse ou question non posée</labl>
-        <catStat type="other" otherType="effectif 2022">0</catStat>
-        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+        <catStat type="other" otherType="effectif_2022">0</catStat>
+        <catStat type="other" otherType="effectif_2025">&lt; 10</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = CN4_Entourage ; 2025 = CN3. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
@@ -866,20 +866,20 @@
       <catgry>
         <catValu>false</catValu>
         <labl>Non</labl>
-        <catStat type="other" otherType="effectif 2022">1636</catStat>
-        <catStat type="other" otherType="effectif 2025">1612</catStat>
+        <catStat type="other" otherType="effectif_2022">1636</catStat>
+        <catStat type="other" otherType="effectif_2025">1612</catStat>
       </catgry>
       <catgry>
         <catValu>true</catValu>
         <labl>Oui</labl>
-        <catStat type="other" otherType="effectif 2022">845</catStat>
-        <catStat type="other" otherType="effectif 2025">795</catStat>
+        <catStat type="other" otherType="effectif_2022">845</catStat>
+        <catStat type="other" otherType="effectif_2025">795</catStat>
       </catgry>
       <catgry missing="Y">
         <catValu />
         <labl>Non-réponse ou question non posée</labl>
-        <catStat type="other" otherType="effectif 2022">0</catStat>
-        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+        <catStat type="other" otherType="effectif_2022">0</catStat>
+        <catStat type="other" otherType="effectif_2025">&lt; 10</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = VL2__Violence_rs ; 2025 = VL2. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
@@ -893,26 +893,26 @@
       <catgry>
         <catValu>1 à 2 fois</catValu>
         <labl>1 à 2 fois</labl>
-        <catStat type="other" otherType="effectif 2022">400</catStat>
-        <catStat type="other" otherType="effectif 2025">593</catStat>
+        <catStat type="other" otherType="effectif_2022">400</catStat>
+        <catStat type="other" otherType="effectif_2025">593</catStat>
       </catgry>
       <catgry>
         <catValu>3 fois ou plus</catValu>
         <labl>3 fois ou plus</labl>
-        <catStat type="other" otherType="effectif 2022">740</catStat>
-        <catStat type="other" otherType="effectif 2025">423</catStat>
+        <catStat type="other" otherType="effectif_2022">740</catStat>
+        <catStat type="other" otherType="effectif_2025">423</catStat>
       </catgry>
       <catgry>
         <catValu>Jamais</catValu>
         <labl>Jamais</labl>
-        <catStat type="other" otherType="effectif 2022">1341</catStat>
-        <catStat type="other" otherType="effectif 2025">1391</catStat>
+        <catStat type="other" otherType="effectif_2022">1341</catStat>
+        <catStat type="other" otherType="effectif_2025">1391</catStat>
       </catgry>
       <catgry missing="Y">
         <catValu />
         <labl>Non-réponse ou question non posée</labl>
-        <catStat type="other" otherType="effectif 2022">0</catStat>
-        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+        <catStat type="other" otherType="effectif_2022">0</catStat>
+        <catStat type="other" otherType="effectif_2025">&lt; 10</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = Victime_violence_verbale ; 2025 = VL3a. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="character" schema="other" otherCategory="VARCHAR" />
@@ -928,26 +928,26 @@
       <catgry>
         <catValu>1 à 2 fois</catValu>
         <labl>1 à 2 fois</labl>
-        <catStat type="other" otherType="effectif 2022">297</catStat>
-        <catStat type="other" otherType="effectif 2025">275</catStat>
+        <catStat type="other" otherType="effectif_2022">297</catStat>
+        <catStat type="other" otherType="effectif_2025">275</catStat>
       </catgry>
       <catgry>
         <catValu>3 fois ou plus</catValu>
         <labl>3 fois ou plus</labl>
-        <catStat type="other" otherType="effectif 2022">248</catStat>
-        <catStat type="other" otherType="effectif 2025">167</catStat>
+        <catStat type="other" otherType="effectif_2022">248</catStat>
+        <catStat type="other" otherType="effectif_2025">167</catStat>
       </catgry>
       <catgry>
         <catValu>Jamais</catValu>
         <labl>Jamais</labl>
-        <catStat type="other" otherType="effectif 2022">1936</catStat>
-        <catStat type="other" otherType="effectif 2025">1965</catStat>
+        <catStat type="other" otherType="effectif_2022">1936</catStat>
+        <catStat type="other" otherType="effectif_2025">1965</catStat>
       </catgry>
       <catgry missing="Y">
         <catValu />
         <labl>Non-réponse ou question non posée</labl>
-        <catStat type="other" otherType="effectif 2022">0</catStat>
-        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+        <catStat type="other" otherType="effectif_2022">0</catStat>
+        <catStat type="other" otherType="effectif_2025">&lt; 10</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = Victime_violence_verbale_rs ; 2025 = VL3b. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="character" schema="other" otherCategory="VARCHAR" />
@@ -963,26 +963,26 @@
       <catgry>
         <catValu>1 à 2 fois</catValu>
         <labl>1 à 2 fois</labl>
-        <catStat type="other" otherType="effectif 2022">378</catStat>
-        <catStat type="other" otherType="effectif 2025">397</catStat>
+        <catStat type="other" otherType="effectif_2022">378</catStat>
+        <catStat type="other" otherType="effectif_2025">397</catStat>
       </catgry>
       <catgry>
         <catValu>3 fois ou plus</catValu>
         <labl>3 fois ou plus</labl>
-        <catStat type="other" otherType="effectif 2022">330</catStat>
-        <catStat type="other" otherType="effectif 2025">159</catStat>
+        <catStat type="other" otherType="effectif_2022">330</catStat>
+        <catStat type="other" otherType="effectif_2025">159</catStat>
       </catgry>
       <catgry>
         <catValu>Jamais</catValu>
         <labl>Jamais</labl>
-        <catStat type="other" otherType="effectif 2022">1773</catStat>
-        <catStat type="other" otherType="effectif 2025">1851</catStat>
+        <catStat type="other" otherType="effectif_2022">1773</catStat>
+        <catStat type="other" otherType="effectif_2025">1851</catStat>
       </catgry>
       <catgry missing="Y">
         <catValu />
         <labl>Non-réponse ou question non posée</labl>
-        <catStat type="other" otherType="effectif 2022">0</catStat>
-        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+        <catStat type="other" otherType="effectif_2022">0</catStat>
+        <catStat type="other" otherType="effectif_2025">&lt; 10</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = Victime_violence_physique ; 2025 = VL3c. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="character" schema="other" otherCategory="VARCHAR" />
@@ -998,26 +998,26 @@
       <catgry>
         <catValu>1 à 2 fois</catValu>
         <labl>1 à 2 fois</labl>
-        <catStat type="other" otherType="effectif 2022">107</catStat>
-        <catStat type="other" otherType="effectif 2025">88</catStat>
+        <catStat type="other" otherType="effectif_2022">107</catStat>
+        <catStat type="other" otherType="effectif_2025">88</catStat>
       </catgry>
       <catgry>
         <catValu>3 fois ou plus</catValu>
         <labl>3 fois ou plus</labl>
-        <catStat type="other" otherType="effectif 2022">30</catStat>
-        <catStat type="other" otherType="effectif 2025">50</catStat>
+        <catStat type="other" otherType="effectif_2022">30</catStat>
+        <catStat type="other" otherType="effectif_2025">50</catStat>
       </catgry>
       <catgry>
         <catValu>Jamais</catValu>
         <labl>Jamais</labl>
-        <catStat type="other" otherType="effectif 2022">2344</catStat>
-        <catStat type="other" otherType="effectif 2025">2269</catStat>
+        <catStat type="other" otherType="effectif_2022">2344</catStat>
+        <catStat type="other" otherType="effectif_2025">2269</catStat>
       </catgry>
       <catgry missing="Y">
         <catValu />
         <labl>Non-réponse ou question non posée</labl>
-        <catStat type="other" otherType="effectif 2022">0</catStat>
-        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+        <catStat type="other" otherType="effectif_2022">0</catStat>
+        <catStat type="other" otherType="effectif_2025">&lt; 10</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = Victime_violence_sexuelle ; 2025 = VL3d. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="character" schema="other" otherCategory="VARCHAR" />
@@ -1033,26 +1033,26 @@
       <catgry>
         <catValu>1 à 2 fois</catValu>
         <labl>1 à 2 fois</labl>
-        <catStat type="other" otherType="effectif 2022">492</catStat>
-        <catStat type="other" otherType="effectif 2025">587</catStat>
+        <catStat type="other" otherType="effectif_2022">492</catStat>
+        <catStat type="other" otherType="effectif_2025">587</catStat>
       </catgry>
       <catgry>
         <catValu>3 fois ou plus</catValu>
         <labl>3 fois ou plus</labl>
-        <catStat type="other" otherType="effectif 2022">666</catStat>
-        <catStat type="other" otherType="effectif 2025">379</catStat>
+        <catStat type="other" otherType="effectif_2022">666</catStat>
+        <catStat type="other" otherType="effectif_2025">379</catStat>
       </catgry>
       <catgry>
         <catValu>Jamais</catValu>
         <labl>Jamais</labl>
-        <catStat type="other" otherType="effectif 2022">1323</catStat>
-        <catStat type="other" otherType="effectif 2025">1441</catStat>
+        <catStat type="other" otherType="effectif_2022">1323</catStat>
+        <catStat type="other" otherType="effectif_2025">1441</catStat>
       </catgry>
       <catgry missing="Y">
         <catValu />
         <labl>Non-réponse ou question non posée</labl>
-        <catStat type="other" otherType="effectif 2022">0</catStat>
-        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+        <catStat type="other" otherType="effectif_2022">0</catStat>
+        <catStat type="other" otherType="effectif_2025">&lt; 10</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = Temoin_violences ; 2025 = VL3e. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="character" schema="other" otherCategory="VARCHAR" />
@@ -1066,20 +1066,20 @@
       <catgry>
         <catValu>false</catValu>
         <labl>Non</labl>
-        <catStat type="other" otherType="effectif 2022">1426</catStat>
-        <catStat type="other" otherType="effectif 2025">1570</catStat>
+        <catStat type="other" otherType="effectif_2022">1426</catStat>
+        <catStat type="other" otherType="effectif_2025">1570</catStat>
       </catgry>
       <catgry>
         <catValu>true</catValu>
         <labl>Oui</labl>
-        <catStat type="other" otherType="effectif 2022">1055</catStat>
-        <catStat type="other" otherType="effectif 2025">837</catStat>
+        <catStat type="other" otherType="effectif_2022">1055</catStat>
+        <catStat type="other" otherType="effectif_2025">837</catStat>
       </catgry>
       <catgry missing="Y">
         <catValu />
         <labl>Non-réponse ou question non posée</labl>
-        <catStat type="other" otherType="effectif 2022">0</catStat>
-        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+        <catStat type="other" otherType="effectif_2022">0</catStat>
+        <catStat type="other" otherType="effectif_2025">&lt; 10</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = Responsable_aggression ; 2025 = VL4a. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
@@ -1093,20 +1093,20 @@
       <catgry>
         <catValu>false</catValu>
         <labl>Non</labl>
-        <catStat type="other" otherType="effectif 2022">2454</catStat>
-        <catStat type="other" otherType="effectif 2025">2361</catStat>
+        <catStat type="other" otherType="effectif_2022">2454</catStat>
+        <catStat type="other" otherType="effectif_2025">2361</catStat>
       </catgry>
       <catgry>
         <catValu>true</catValu>
         <labl>Oui</labl>
-        <catStat type="other" otherType="effectif 2022">27</catStat>
-        <catStat type="other" otherType="effectif 2025">46</catStat>
+        <catStat type="other" otherType="effectif_2022">27</catStat>
+        <catStat type="other" otherType="effectif_2025">46</catStat>
       </catgry>
       <catgry missing="Y">
         <catValu />
         <labl>Non-réponse ou question non posée</labl>
-        <catStat type="other" otherType="effectif 2022">0</catStat>
-        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+        <catStat type="other" otherType="effectif_2022">0</catStat>
+        <catStat type="other" otherType="effectif_2025">&lt; 10</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = Responsable_viol ; 2025 = VL4b. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
@@ -1120,20 +1120,20 @@
       <catgry>
         <catValu>false</catValu>
         <labl>Non</labl>
-        <catStat type="other" otherType="effectif 2022">1984</catStat>
-        <catStat type="other" otherType="effectif 2025">2029</catStat>
+        <catStat type="other" otherType="effectif_2022">1984</catStat>
+        <catStat type="other" otherType="effectif_2025">2029</catStat>
       </catgry>
       <catgry>
         <catValu>true</catValu>
         <labl>Oui</labl>
-        <catStat type="other" otherType="effectif 2022">497</catStat>
-        <catStat type="other" otherType="effectif 2025">378</catStat>
+        <catStat type="other" otherType="effectif_2022">497</catStat>
+        <catStat type="other" otherType="effectif_2025">378</catStat>
       </catgry>
       <catgry missing="Y">
         <catValu />
         <labl>Non-réponse ou question non posée</labl>
-        <catStat type="other" otherType="effectif 2022">0</catStat>
-        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+        <catStat type="other" otherType="effectif_2022">0</catStat>
+        <catStat type="other" otherType="effectif_2025">&lt; 10</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = Groupe_aggression ; 2025 = VL4c. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
@@ -1148,20 +1148,20 @@
       <catgry>
         <catValu>false</catValu>
         <labl>Non</labl>
-        <catStat type="other" otherType="effectif 2022">2093</catStat>
-        <catStat type="other" otherType="effectif 2025">2097</catStat>
+        <catStat type="other" otherType="effectif_2022">2093</catStat>
+        <catStat type="other" otherType="effectif_2025">2097</catStat>
       </catgry>
       <catgry>
         <catValu>true</catValu>
         <labl>Oui</labl>
-        <catStat type="other" otherType="effectif 2022">388</catStat>
-        <catStat type="other" otherType="effectif 2025">310</catStat>
+        <catStat type="other" otherType="effectif_2022">388</catStat>
+        <catStat type="other" otherType="effectif_2025">310</catStat>
       </catgry>
       <catgry missing="Y">
         <catValu />
         <labl>Non-réponse ou question non posée</labl>
-        <catStat type="other" otherType="effectif 2022">0</catStat>
-        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+        <catStat type="other" otherType="effectif_2022">0</catStat>
+        <catStat type="other" otherType="effectif_2025">&lt; 10</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = Groupe_violence ; 2025 = VL4d. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
@@ -1175,20 +1175,20 @@
       <catgry>
         <catValu>false</catValu>
         <labl>Non</labl>
-        <catStat type="other" otherType="effectif 2022">2190</catStat>
-        <catStat type="other" otherType="effectif 2025">2180</catStat>
+        <catStat type="other" otherType="effectif_2022">2190</catStat>
+        <catStat type="other" otherType="effectif_2025">2180</catStat>
       </catgry>
       <catgry>
         <catValu>true</catValu>
         <labl>Oui</labl>
-        <catStat type="other" otherType="effectif 2022">291</catStat>
-        <catStat type="other" otherType="effectif 2025">227</catStat>
+        <catStat type="other" otherType="effectif_2022">291</catStat>
+        <catStat type="other" otherType="effectif_2025">227</catStat>
       </catgry>
       <catgry missing="Y">
         <catValu />
         <labl>Non-réponse ou question non posée</labl>
-        <catStat type="other" otherType="effectif 2022">0</catStat>
-        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+        <catStat type="other" otherType="effectif_2022">0</catStat>
+        <catStat type="other" otherType="effectif_2025">&lt; 10</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = Rs_violence ; 2025 = VL4e. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
@@ -1202,20 +1202,20 @@
       <catgry>
         <catValu>false</catValu>
         <labl>Non</labl>
-        <catStat type="other" otherType="effectif 2022">1575</catStat>
-        <catStat type="other" otherType="effectif 2025">1550</catStat>
+        <catStat type="other" otherType="effectif_2022">1575</catStat>
+        <catStat type="other" otherType="effectif_2025">1550</catStat>
       </catgry>
       <catgry>
         <catValu>true</catValu>
         <labl>Oui</labl>
-        <catStat type="other" otherType="effectif 2022">906</catStat>
-        <catStat type="other" otherType="effectif 2025">856</catStat>
+        <catStat type="other" otherType="effectif_2022">906</catStat>
+        <catStat type="other" otherType="effectif_2025">856</catStat>
       </catgry>
       <catgry missing="Y">
         <catValu />
         <labl>Non-réponse ou question non posée</labl>
-        <catStat type="other" otherType="effectif 2022">0</catStat>
-        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+        <catStat type="other" otherType="effectif_2022">0</catStat>
+        <catStat type="other" otherType="effectif_2025">&lt; 10</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = Vol ; 2025 = DL1a. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
@@ -1229,20 +1229,20 @@
       <catgry>
         <catValu>false</catValu>
         <labl>Non</labl>
-        <catStat type="other" otherType="effectif 2022">2312</catStat>
-        <catStat type="other" otherType="effectif 2025">2194</catStat>
+        <catStat type="other" otherType="effectif_2022">2312</catStat>
+        <catStat type="other" otherType="effectif_2025">2194</catStat>
       </catgry>
       <catgry>
         <catValu>true</catValu>
         <labl>Oui</labl>
-        <catStat type="other" otherType="effectif 2022">169</catStat>
-        <catStat type="other" otherType="effectif 2025">212</catStat>
+        <catStat type="other" otherType="effectif_2022">169</catStat>
+        <catStat type="other" otherType="effectif_2025">212</catStat>
       </catgry>
       <catgry missing="Y">
         <catValu />
         <labl>Non-réponse ou question non posée</labl>
-        <catStat type="other" otherType="effectif 2022">0</catStat>
-        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+        <catStat type="other" otherType="effectif_2022">0</catStat>
+        <catStat type="other" otherType="effectif_2025">&lt; 10</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = Agresse_vol ; 2025 = DL1b. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
@@ -1256,20 +1256,20 @@
       <catgry>
         <catValu>false</catValu>
         <labl>Non</labl>
-        <catStat type="other" otherType="effectif 2022">2288</catStat>
-        <catStat type="other" otherType="effectif 2025">2199</catStat>
+        <catStat type="other" otherType="effectif_2022">2288</catStat>
+        <catStat type="other" otherType="effectif_2025">2199</catStat>
       </catgry>
       <catgry>
         <catValu>true</catValu>
         <labl>Oui</labl>
-        <catStat type="other" otherType="effectif 2022">193</catStat>
-        <catStat type="other" otherType="effectif 2025">207</catStat>
+        <catStat type="other" otherType="effectif_2022">193</catStat>
+        <catStat type="other" otherType="effectif_2025">207</catStat>
       </catgry>
       <catgry missing="Y">
         <catValu />
         <labl>Non-réponse ou question non posée</labl>
-        <catStat type="other" otherType="effectif 2022">0</catStat>
-        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+        <catStat type="other" otherType="effectif_2022">0</catStat>
+        <catStat type="other" otherType="effectif_2025">&lt; 10</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = Effraction_vol ; 2025 = DL1c. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
@@ -1283,20 +1283,20 @@
       <catgry>
         <catValu>false</catValu>
         <labl>Non</labl>
-        <catStat type="other" otherType="effectif 2022">1834</catStat>
-        <catStat type="other" otherType="effectif 2025">1908</catStat>
+        <catStat type="other" otherType="effectif_2022">1834</catStat>
+        <catStat type="other" otherType="effectif_2025">1908</catStat>
       </catgry>
       <catgry>
         <catValu>true</catValu>
         <labl>Oui</labl>
-        <catStat type="other" otherType="effectif 2022">647</catStat>
-        <catStat type="other" otherType="effectif 2025">498</catStat>
+        <catStat type="other" otherType="effectif_2022">647</catStat>
+        <catStat type="other" otherType="effectif_2025">498</catStat>
       </catgry>
       <catgry missing="Y">
         <catValu />
         <labl>Non-réponse ou question non posée</labl>
-        <catStat type="other" otherType="effectif 2022">0</catStat>
-        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+        <catStat type="other" otherType="effectif_2022">0</catStat>
+        <catStat type="other" otherType="effectif_2025">&lt; 10</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = Vandalisme ; 2025 = DL1d. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
@@ -1310,32 +1310,32 @@
       <catgry>
         <catValu>1 à 3 fois</catValu>
         <labl>1 à 3 fois</labl>
-        <catStat type="other" otherType="effectif 2022">929</catStat>
-        <catStat type="other" otherType="effectif 2025">922</catStat>
+        <catStat type="other" otherType="effectif_2022">929</catStat>
+        <catStat type="other" otherType="effectif_2025">922</catStat>
       </catgry>
       <catgry>
         <catValu>4 à 6 fois</catValu>
         <labl>4 à 6 fois</labl>
-        <catStat type="other" otherType="effectif 2022">331</catStat>
-        <catStat type="other" otherType="effectif 2025">327</catStat>
+        <catStat type="other" otherType="effectif_2022">331</catStat>
+        <catStat type="other" otherType="effectif_2025">327</catStat>
       </catgry>
       <catgry>
         <catValu>Jamais</catValu>
         <labl>Jamais</labl>
-        <catStat type="other" otherType="effectif 2022">1109</catStat>
-        <catStat type="other" otherType="effectif 2025">1014</catStat>
+        <catStat type="other" otherType="effectif_2022">1109</catStat>
+        <catStat type="other" otherType="effectif_2025">1014</catStat>
       </catgry>
       <catgry>
         <catValu>Tous les soirs</catValu>
         <labl>Tous les soirs</labl>
-        <catStat type="other" otherType="effectif 2022">112</catStat>
-        <catStat type="other" otherType="effectif 2025">137</catStat>
+        <catStat type="other" otherType="effectif_2022">112</catStat>
+        <catStat type="other" otherType="effectif_2025">137</catStat>
       </catgry>
       <catgry missing="Y">
         <catValu />
         <labl>Non-réponse ou question non posée</labl>
-        <catStat type="other" otherType="effectif 2022">0</catStat>
-        <catStat type="other" otherType="effectif 2025">11</catStat>
+        <catStat type="other" otherType="effectif_2022">0</catStat>
+        <catStat type="other" otherType="effectif_2025">11</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = Surveil_sem ; 2025 = VF13a. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="character" schema="other" otherCategory="VARCHAR" />
@@ -1349,32 +1349,32 @@
       <catgry>
         <catValu>1 à 3 fois</catValu>
         <labl>1 à 3 fois</labl>
-        <catStat type="other" otherType="effectif 2022">591</catStat>
-        <catStat type="other" otherType="effectif 2025">460</catStat>
+        <catStat type="other" otherType="effectif_2022">591</catStat>
+        <catStat type="other" otherType="effectif_2025">460</catStat>
       </catgry>
       <catgry>
         <catValu>4 à 6 fois</catValu>
         <labl>4 à 6 fois</labl>
-        <catStat type="other" otherType="effectif 2022">266</catStat>
-        <catStat type="other" otherType="effectif 2025">212</catStat>
+        <catStat type="other" otherType="effectif_2022">266</catStat>
+        <catStat type="other" otherType="effectif_2025">212</catStat>
       </catgry>
       <catgry>
         <catValu>Jamais</catValu>
         <labl>Jamais</labl>
-        <catStat type="other" otherType="effectif 2022">1463</catStat>
-        <catStat type="other" otherType="effectif 2025">1563</catStat>
+        <catStat type="other" otherType="effectif_2022">1463</catStat>
+        <catStat type="other" otherType="effectif_2025">1563</catStat>
       </catgry>
       <catgry>
         <catValu>Tous les soirs</catValu>
         <labl>Tous les soirs</labl>
-        <catStat type="other" otherType="effectif 2022">161</catStat>
-        <catStat type="other" otherType="effectif 2025">165</catStat>
+        <catStat type="other" otherType="effectif_2022">161</catStat>
+        <catStat type="other" otherType="effectif_2025">165</catStat>
       </catgry>
       <catgry missing="Y">
         <catValu />
         <labl>Non-réponse ou question non posée</labl>
-        <catStat type="other" otherType="effectif 2022">0</catStat>
-        <catStat type="other" otherType="effectif 2025">11</catStat>
+        <catStat type="other" otherType="effectif_2022">0</catStat>
+        <catStat type="other" otherType="effectif_2025">11</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = Sortie_sem ; 2025 = VF13b. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="character" schema="other" otherCategory="VARCHAR" />
@@ -1388,32 +1388,32 @@
       <catgry>
         <catValu>1 à 3 fois</catValu>
         <labl>1 à 3 fois</labl>
-        <catStat type="other" otherType="effectif 2022">444</catStat>
-        <catStat type="other" otherType="effectif 2025">358</catStat>
+        <catStat type="other" otherType="effectif_2022">444</catStat>
+        <catStat type="other" otherType="effectif_2025">358</catStat>
       </catgry>
       <catgry>
         <catValu>4 à 6 fois</catValu>
         <labl>4 à 6 fois</labl>
-        <catStat type="other" otherType="effectif 2022">187</catStat>
-        <catStat type="other" otherType="effectif 2025">199</catStat>
+        <catStat type="other" otherType="effectif_2022">187</catStat>
+        <catStat type="other" otherType="effectif_2025">199</catStat>
       </catgry>
       <catgry>
         <catValu>Jamais</catValu>
         <labl>Jamais</labl>
-        <catStat type="other" otherType="effectif 2022">1723</catStat>
-        <catStat type="other" otherType="effectif 2025">1695</catStat>
+        <catStat type="other" otherType="effectif_2022">1723</catStat>
+        <catStat type="other" otherType="effectif_2025">1695</catStat>
       </catgry>
       <catgry>
         <catValu>Tous les soirs</catValu>
         <labl>Tous les soirs</labl>
-        <catStat type="other" otherType="effectif 2022">127</catStat>
-        <catStat type="other" otherType="effectif 2025">148</catStat>
+        <catStat type="other" otherType="effectif_2022">127</catStat>
+        <catStat type="other" otherType="effectif_2025">148</catStat>
       </catgry>
       <catgry missing="Y">
         <catValu />
         <labl>Non-réponse ou question non posée</labl>
-        <catStat type="other" otherType="effectif 2022">0</catStat>
-        <catStat type="other" otherType="effectif 2025">11</catStat>
+        <catStat type="other" otherType="effectif_2022">0</catStat>
+        <catStat type="other" otherType="effectif_2025">11</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = Retour_sortie_sem ; 2025 = VF13c. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="character" schema="other" otherCategory="VARCHAR" />
@@ -1427,20 +1427,20 @@
       <catgry>
         <catValu>false</catValu>
         <labl>Non</labl>
-        <catStat type="other" otherType="effectif 2022">755</catStat>
-        <catStat type="other" otherType="effectif 2025">678</catStat>
+        <catStat type="other" otherType="effectif_2022">755</catStat>
+        <catStat type="other" otherType="effectif_2025">678</catStat>
       </catgry>
       <catgry>
         <catValu>true</catValu>
         <labl>Oui</labl>
-        <catStat type="other" otherType="effectif 2022">1726</catStat>
-        <catStat type="other" otherType="effectif 2025">1722</catStat>
+        <catStat type="other" otherType="effectif_2022">1726</catStat>
+        <catStat type="other" otherType="effectif_2025">1722</catStat>
       </catgry>
       <catgry missing="Y">
         <catValu />
         <labl>Non-réponse ou question non posée</labl>
-        <catStat type="other" otherType="effectif 2022">0</catStat>
-        <catStat type="other" otherType="effectif 2025">11</catStat>
+        <catStat type="other" otherType="effectif_2022">0</catStat>
+        <catStat type="other" otherType="effectif_2025">11</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = VF12__Augm_temps_parental ; 2025 = VF11. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
@@ -1454,20 +1454,20 @@
       <catgry>
         <catValu>false</catValu>
         <labl>Non</labl>
-        <catStat type="other" otherType="effectif 2022">1824</catStat>
-        <catStat type="other" otherType="effectif 2025">1657</catStat>
+        <catStat type="other" otherType="effectif_2022">1824</catStat>
+        <catStat type="other" otherType="effectif_2025">1657</catStat>
       </catgry>
       <catgry>
         <catValu>true</catValu>
         <labl>Oui</labl>
-        <catStat type="other" otherType="effectif 2022">657</catStat>
-        <catStat type="other" otherType="effectif 2025">741</catStat>
+        <catStat type="other" otherType="effectif_2022">657</catStat>
+        <catStat type="other" otherType="effectif_2025">741</catStat>
       </catgry>
       <catgry missing="Y">
         <catValu />
         <labl>Non-réponse ou question non posée</labl>
-        <catStat type="other" otherType="effectif 2022">0</catStat>
-        <catStat type="other" otherType="effectif 2025">13</catStat>
+        <catStat type="other" otherType="effectif_2022">0</catStat>
+        <catStat type="other" otherType="effectif_2025">13</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = SD4__Control_parental ; 2025 = SD4. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
@@ -1481,20 +1481,20 @@
       <catgry>
         <catValu>false</catValu>
         <labl>Non</labl>
-        <catStat type="other" otherType="effectif 2022">214</catStat>
-        <catStat type="other" otherType="effectif 2025">305</catStat>
+        <catStat type="other" otherType="effectif_2022">214</catStat>
+        <catStat type="other" otherType="effectif_2025">305</catStat>
       </catgry>
       <catgry>
         <catValu>true</catValu>
         <labl>Oui</labl>
-        <catStat type="other" otherType="effectif 2022">2267</catStat>
-        <catStat type="other" otherType="effectif 2025">2093</catStat>
+        <catStat type="other" otherType="effectif_2022">2267</catStat>
+        <catStat type="other" otherType="effectif_2025">2093</catStat>
       </catgry>
       <catgry missing="Y">
         <catValu />
         <labl>Non-réponse ou question non posée</labl>
-        <catStat type="other" otherType="effectif 2022">0</catStat>
-        <catStat type="other" otherType="effectif 2025">13</catStat>
+        <catStat type="other" otherType="effectif_2022">0</catStat>
+        <catStat type="other" otherType="effectif_2025">13</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = sd3_rs ; 2025 = SD3. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
@@ -1508,20 +1508,20 @@
       <catgry>
         <catValu>false</catValu>
         <labl>Non</labl>
-        <catStat type="other" otherType="effectif 2022">969</catStat>
-        <catStat type="other" otherType="effectif 2025">1131</catStat>
+        <catStat type="other" otherType="effectif_2022">969</catStat>
+        <catStat type="other" otherType="effectif_2025">1131</catStat>
       </catgry>
       <catgry>
         <catValu>true</catValu>
         <labl>Oui</labl>
-        <catStat type="other" otherType="effectif 2022">1512</catStat>
-        <catStat type="other" otherType="effectif 2025">1267</catStat>
+        <catStat type="other" otherType="effectif_2022">1512</catStat>
+        <catStat type="other" otherType="effectif_2025">1267</catStat>
       </catgry>
       <catgry missing="Y">
         <catValu />
         <labl>Non-réponse ou question non posée</labl>
-        <catStat type="other" otherType="effectif 2022">0</catStat>
-        <catStat type="other" otherType="effectif 2025">13</catStat>
+        <catStat type="other" otherType="effectif_2022">0</catStat>
+        <catStat type="other" otherType="effectif_2025">13</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = sd3_stream ; 2025 = SD3. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
@@ -1535,20 +1535,20 @@
       <catgry>
         <catValu>false</catValu>
         <labl>Non</labl>
-        <catStat type="other" otherType="effectif 2022">1004</catStat>
-        <catStat type="other" otherType="effectif 2025">1037</catStat>
+        <catStat type="other" otherType="effectif_2022">1004</catStat>
+        <catStat type="other" otherType="effectif_2025">1037</catStat>
       </catgry>
       <catgry>
         <catValu>true</catValu>
         <labl>Oui</labl>
-        <catStat type="other" otherType="effectif 2022">1477</catStat>
-        <catStat type="other" otherType="effectif 2025">1361</catStat>
+        <catStat type="other" otherType="effectif_2022">1477</catStat>
+        <catStat type="other" otherType="effectif_2025">1361</catStat>
       </catgry>
       <catgry missing="Y">
         <catValu />
         <labl>Non-réponse ou question non posée</labl>
-        <catStat type="other" otherType="effectif 2022">0</catStat>
-        <catStat type="other" otherType="effectif 2025">13</catStat>
+        <catStat type="other" otherType="effectif_2022">0</catStat>
+        <catStat type="other" otherType="effectif_2025">13</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = sd3_musique ; 2025 = SD3. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
@@ -1562,20 +1562,20 @@
       <catgry>
         <catValu>false</catValu>
         <labl>Non</labl>
-        <catStat type="other" otherType="effectif 2022">1469</catStat>
-        <catStat type="other" otherType="effectif 2025">1309</catStat>
+        <catStat type="other" otherType="effectif_2022">1469</catStat>
+        <catStat type="other" otherType="effectif_2025">1309</catStat>
       </catgry>
       <catgry>
         <catValu>true</catValu>
         <labl>Oui</labl>
-        <catStat type="other" otherType="effectif 2022">1012</catStat>
-        <catStat type="other" otherType="effectif 2025">1089</catStat>
+        <catStat type="other" otherType="effectif_2022">1012</catStat>
+        <catStat type="other" otherType="effectif_2025">1089</catStat>
       </catgry>
       <catgry missing="Y">
         <catValu />
         <labl>Non-réponse ou question non posée</labl>
-        <catStat type="other" otherType="effectif 2022">0</catStat>
-        <catStat type="other" otherType="effectif 2025">13</catStat>
+        <catStat type="other" otherType="effectif_2022">0</catStat>
+        <catStat type="other" otherType="effectif_2025">13</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = sd3_gaming ; 2025 = SD3. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="numeric" schema="other" otherCategory="BOOLEAN" />
@@ -1589,32 +1589,32 @@
       <catgry>
         <catValu>Après 6h</catValu>
         <labl>Après 6h</labl>
-        <catStat type="other" otherType="effectif 2022">501</catStat>
-        <catStat type="other" otherType="effectif 2025">428</catStat>
+        <catStat type="other" otherType="effectif_2022">501</catStat>
+        <catStat type="other" otherType="effectif_2025">428</catStat>
       </catgry>
       <catgry>
         <catValu>Avant 4h</catValu>
         <labl>Avant 4h</labl>
-        <catStat type="other" otherType="effectif 2022">116</catStat>
-        <catStat type="other" otherType="effectif 2025">93</catStat>
+        <catStat type="other" otherType="effectif_2022">116</catStat>
+        <catStat type="other" otherType="effectif_2025">93</catStat>
       </catgry>
       <catgry>
         <catValu>Entre 4h et 5h</catValu>
         <labl>Entre 4h et 5h</labl>
-        <catStat type="other" otherType="effectif 2022">509</catStat>
-        <catStat type="other" otherType="effectif 2025">503</catStat>
+        <catStat type="other" otherType="effectif_2022">509</catStat>
+        <catStat type="other" otherType="effectif_2025">503</catStat>
       </catgry>
       <catgry>
         <catValu>Entre 5h et 6h</catValu>
         <labl>Entre 5h et 6h</labl>
-        <catStat type="other" otherType="effectif 2022">1355</catStat>
-        <catStat type="other" otherType="effectif 2025">1381</catStat>
+        <catStat type="other" otherType="effectif_2022">1355</catStat>
+        <catStat type="other" otherType="effectif_2025">1381</catStat>
       </catgry>
       <catgry missing="Y">
         <catValu />
         <labl>Non-réponse ou question non posée</labl>
-        <catStat type="other" otherType="effectif 2022">0</catStat>
-        <catStat type="other" otherType="effectif 2025">&lt; 10</catStat>
+        <catStat type="other" otherType="effectif_2022">0</catStat>
+        <catStat type="other" otherType="effectif_2025">&lt; 10</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = RS1__Heure_reveil ; 2025 = RS1. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="character" schema="other" otherCategory="VARCHAR" />
@@ -1628,32 +1628,32 @@
       <catgry>
         <catValu>Après minuit</catValu>
         <labl>Après minuit</labl>
-        <catStat type="other" otherType="effectif 2022">140</catStat>
-        <catStat type="other" otherType="effectif 2025">80</catStat>
+        <catStat type="other" otherType="effectif_2022">140</catStat>
+        <catStat type="other" otherType="effectif_2025">80</catStat>
       </catgry>
       <catgry>
         <catValu>Avant 19h</catValu>
         <labl>Avant 19h</labl>
-        <catStat type="other" otherType="effectif 2022">97</catStat>
-        <catStat type="other" otherType="effectif 2025">50</catStat>
+        <catStat type="other" otherType="effectif_2022">97</catStat>
+        <catStat type="other" otherType="effectif_2025">50</catStat>
       </catgry>
       <catgry>
         <catValu>Entre 19h et 22h</catValu>
         <labl>Entre 19h et 22h</labl>
-        <catStat type="other" otherType="effectif 2022">1610</catStat>
-        <catStat type="other" otherType="effectif 2025">1716</catStat>
+        <catStat type="other" otherType="effectif_2022">1610</catStat>
+        <catStat type="other" otherType="effectif_2025">1716</catStat>
       </catgry>
       <catgry>
         <catValu>Entre 22h et minuit</catValu>
         <labl>Entre 22h et minuit</labl>
-        <catStat type="other" otherType="effectif 2022">634</catStat>
-        <catStat type="other" otherType="effectif 2025">438</catStat>
+        <catStat type="other" otherType="effectif_2022">634</catStat>
+        <catStat type="other" otherType="effectif_2025">438</catStat>
       </catgry>
       <catgry missing="Y">
         <catValu />
         <labl>Non-réponse ou question non posée</labl>
-        <catStat type="other" otherType="effectif 2022">0</catStat>
-        <catStat type="other" otherType="effectif 2025">127</catStat>
+        <catStat type="other" otherType="effectif_2022">0</catStat>
+        <catStat type="other" otherType="effectif_2025">127</catStat>
       </catgry>
       <codInstr>Colonnes sources : 2022 = RS2__Heure_couche ; 2025 = RS3. Recodage dans scripts/build_bdmc.py.</codInstr>
       <varFormat type="character" schema="other" otherCategory="VARCHAR" />
