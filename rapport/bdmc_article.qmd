@@ -453,8 +453,9 @@ subies (16.1.3) n'y a été repérée pour ce territoire.
 
 **Les baromètres de la donnée ouverte couvrent peu le Pacifique.** Le Global Data Barometer [11] (109 pays,
 enquête de 2021) et l'Open Data Barometer [12] (92 pays, 2016) évaluent l'ouverture des données publiques pays par
-pays. Aucun État ni territoire insulaire du Pacifique n'y figure : l'Océanie n'y est représentée que par l'Australie
-et la Nouvelle-Zélande. Aucun des deux n'a examiné BDMC. Selon notre lecture des critères du Global Data Barometer,
+pays. Hors Australie et Nouvelle-Zélande, seule la Nouvelle-Calédonie y figure, dans la première édition du Global
+Data Barometer : score global 30,7 sur 100 (moyenne des 109 pays : 34,38), politique de données ouvertes 80 sur 100.
+Aucun des deux n'a examiné BDMC. Selon notre lecture des critères du Global Data Barometer,
 BDMC est une donnée ouverte au sens strict : gratuite, téléchargeable en entier, lisible par une machine et sous
 licence ouverte. Seuls 10,63 % des jeux de données examinés par ce baromètre remplissent ces quatre critères. Ces
 baromètres traitent des données publiques en général, sans s'intéresser à la santé des jeunes, et leurs

@@ -11,7 +11,8 @@ abstract: |
   difficiles à comparer : sur 17
   comparaisons explorées, deux seulement sont solides. Le rapport décrit la démarche, menée par une cheffe de projet
   avec Claude Code et ses agents, relie ce constat aux travaux existants et au cadre européen d'interopérabilité,
-  puis formule sept recommandations pour un partage de données anonymisées et comparables.
+  puis formule huit recommandations pour un partage de données anonymisées et comparables, dont une charte
+  calédonienne de l'open data.
 odd: ["03", "04", "05", "16"]
 date: today
 date-format: "D MMMM YYYY"
@@ -558,8 +559,17 @@ sont dans la même situation que la Nouvelle-Calédonie. Les sources consultées
 hypothèse est que les collectivités françaises tombent entre le système statistique national et celui de l'ONU. Le
 manque est aussi régional : en 2019, la Commission économique et sociale de l'ONU pour l'Asie et le Pacifique
 estimait que le Pacifique avait la plus faible part d'indicateurs ODD suffisamment renseignés de toute la région,
-22 %, et que 75 % des indicateurs y manquaient de données \[[12](#src-12)\]. Enfin, hors Australie et Nouvelle-Zélande, aucun
-État ni territoire insulaire du Pacifique ne figure dans les baromètres internationaux de la donnée ouverte \[[13](#src-13), [14](#src-14)\].
+22 %, et que 75 % des indicateurs y manquaient de données \[[12](#src-12)\]. La Nouvelle-Calédonie a pourtant fait un pas vers ces
+évaluations internationales : elle a participé à la première édition du Global Data Barometer, qui mesure
+l'ouverture et l'usage des données publiques dans 109 pays (données de mai 2019 à mai 2021), où elle est rangée dans
+la région « Asie du Sud et de l'Est ». À notre lecture du rapport, c'est le seul territoire insulaire du Pacifique
+évalué, hors Australie et Nouvelle-Zélande. Son score global est de 30,7 sur 100, pour une moyenne de 34,38 sur
+l'ensemble des pays ; sa politique de données ouvertes obtient 80 sur 100, et le pilier « utilisation et impact »,
+qui recense les cas d'usage documentés et que le baromètre invite à comparer avec prudence, 13 sur 100
+\[[13](#src-13)\]. D'après la liste des pays publiée sur son site, la deuxième édition ne porte que sur des pays
+d'Afrique, d'Amérique latine et des Caraïbes \[[20](#src-20)\] ; nous n'avons pas établi la raison de ce changement
+de périmètre. L'Open Data Barometer de 2016, lui, ne couvrait aucun État ni territoire insulaire du Pacifique
+\[[14](#src-14)\].
 
 ::: {.callout-note}
 ## Que voient les Nations unies de nos adolescents ?
@@ -829,8 +839,8 @@ de regrouper aussi une seconde cellule.
 
 ## Une architecture cible
 
-La @fig-architecture montre comment les sept recommandations s'articuleraient : produire, harmoniser, documenter et
-ouvrir, puis réutiliser. Les trois dernières étapes correspondent chacune à un niveau du cadre européen ; la
+La @fig-architecture montre comment les recommandations 1 à 7 s'articuleraient ; la huitième, une charte commune,
+encadre l'ensemble : produire, harmoniser, documenter et ouvrir, puis réutiliser. Les trois dernières étapes correspondent chacune à un niveau du cadre européen ; la
 première relève de l'organisation des enquêtes elles-mêmes. Chaque pastille renvoie au numéro d'une recommandation
 ([Recommandations](#sec-recos)).
 
@@ -926,7 +936,7 @@ d'autres agents et une décision humaine finale ont permis de rattraper chaque e
 # Recommandations {#sec-recos}
 
 Pour que les données ouvertes sur les adolescents calédoniens permettent des études spontanées comme celle-ci,
-voici sept mesures. Chacune est rattachée au niveau d'interopérabilité qu'elle améliore ([Une lecture par l'interopérabilité](#sec-interop)).
+voici huit mesures. Chacune est rattachée au niveau d'interopérabilité qu'elle améliore ([Une lecture par l'interopérabilité](#sec-interop)).
 
 ```{=typst}
 #let teinte = (
@@ -954,6 +964,7 @@ voici sept mesures. Chacune est rattachée au niveau d'interopérabilité qu'ell
   (5, "organisationnel", [La même enquête dans les trois provinces], [ou l'ouverture par province des données qui existent déjà.]),
   (6, "organisationnel", [Rejoindre les dispositifs régionaux et nationaux], [enquêtes de l'OMS dans le Pacifique, EnCLASS de l'OFDT, et transmission des indicateurs, par exemple via la Communauté du Pacifique, vers la base ODD.]),
   (7, "juridique", [Un partage responsable], [anonymiser, regrouper les petits effectifs, publier sous licence ouverte, pour protéger les élèves tout en ouvrant les données.]),
+  (8, "organisationnel", [Une charte calédonienne de l'open data], [des méthodes, une documentation et des formats de restitution communs, adoptés ensemble par les producteurs (ASS-NC, provinces, Isee, Communauté du Pacifique), en s'appuyant sur ce qui existe déjà dans chaque cercle.]),
 )
 #context {
   let largeur = (page.width - 4cm - 0.35cm) / 2
@@ -962,7 +973,7 @@ voici sept mesures. Chacune est rattachée au niveau d'interopérabilité qu'ell
     ..recos.map(r => reco(..r, hauteur: h)),
     block(width: 100%, inset: 9pt)[
       #set par(justify: false)
-      #text(size: 9pt, fill: rgb("#52514e"))[*Lecture.* Les deux premières mesures lèvent le verrou principal, sémantique : sans questions communes, aucune comparaison n'est possible. Les autres rendent les données plus faciles à documenter, à rapprocher et à partager.]
+      #text(size: 9pt, fill: rgb("#52514e"))[*Lecture.* Les deux premières mesures lèvent le verrou principal, sémantique : sans questions communes, aucune comparaison n'est possible. Les cinq suivantes rendent les données plus faciles à documenter, à rapprocher et à partager. La huitième les réunit dans un cadre commun.]
     ],
   )
 }
@@ -970,8 +981,8 @@ voici sept mesures. Chacune est rattachée au niveau d'interopérabilité qu'ell
 
 # Conclusion
 
-La Nouvelle-Calédonie mène des enquêtes auprès de tous les élèves d'une classe d'âge et les publie en données
-ouvertes, ce qui est précieux. Cet exercice le prouve, puisqu'il a été possible sans aucun accès privilégié. Mais
+La Nouvelle-Calédonie invite tous les élèves de 3ᵉ de la province Sud à répondre à ses enquêtes et publie leurs
+réponses en données ouvertes, ce qui est précieux. Cet exercice le prouve, puisqu'il a été possible sans aucun accès privilégié. Mais
 ces données restent parcellaires. Ce n'est pas la distance qui empêche de comparer, mais l'absence de questions
 communes : nos voisins immédiats, le reste du pays et le Pacifique, n'offrent aucune comparaison solide, alors que
 la métropole et deux outre-mer, qui posent les mêmes questions en 3ᵉ, offrent les deux seules comparaisons solides.
@@ -981,8 +992,15 @@ consommation nettement plus élevés qu'en métropole, sauf pour l'alcool, et un
 subies et mal-être, observée sans que son sens soit établi. Pour l'ensemble de la Nouvelle-Calédonie, le Baromètre
 Santé Jeune situe l'usage problématique des réseaux sociaux dans l'ordre de grandeur international. Surtout, à
 notre connaissance, aucune autre publication ne délimite aussi précisément l'endroit où la comparaison s'arrête.
-C'est un message pour les décideurs : des données anonymisées et comparables, une fois partagées, rendent possibles
-des études que personne n'a commandées.
+
+Ce message ne s'adresse pas qu'aux décideurs. L'open data sert aussi celles et ceux qui, hors des institutions,
+veulent éclairer une question de société, d'économie ou de technologie et porter un regard complémentaire sur le
+pays. Pour que ces regards se rencontrent, il faut des règles communes : une charte calédonienne de l'open data
+(recommandation 8) fixerait des méthodes et des formats partagés, à partir de ce qui existe déjà dans chaque cercle.
+L'interopérabilité n'est pas qu'une affaire de fichiers : c'est une réflexion commune, au service d'une vision
+partagée. Plus les sources ouvertes et fiables se multiplieront, plus l'IA deviendra l'outil naturel pour les
+croiser ; ce projet montre qu'elle ne dispense pas de vérifier. Des données anonymisées et comparables, une fois
+partagées, rendent possibles des études que personne n'a commandées.
 
 ```{=typst}
 #v(0.3cm)
@@ -1140,7 +1158,8 @@ Pacific SDG Progress Report 2019*. Bangkok : Nations unies, 2019, p. 39 et 41.
 <https://www.unescap.org/sites/default/files/publications/ESCAP_Asia_and_the_Pacific_SDG_Progress_Report_2019.pdf>
 
 [**[13]**]{#src-13} Davies T., Fumega S., avec des contributions de Gray J. *Global Data Barometer. First Edition Report*.
-Iniciativa Latinoamericana por los Datos Abiertos (ILDA), 2022. <https://doi.org/10.5281/zenodo.6488349>
+Iniciativa Latinoamericana por los Datos Abiertos (ILDA), 2022. <https://doi.org/10.5281/zenodo.6488349>. Version
+française : *Rapport de première édition. Baromètre mondial des données*, p. 7 (moyenne) et 106 (Nouvelle-Calédonie).
 
 [**[14]**]{#src-14} World Wide Web Foundation. *Open Data Barometer. Global Report, Third Edition*. Avril 2016.
 <https://opendatabarometer.org>
@@ -1162,6 +1181,9 @@ d'interopérabilité, version 2.0*. Approuvé par l'arrêté du 20 avril 2016.
 
 [**[19]**]{#src-19} Wilkinson M. D. *et al.* « The FAIR Guiding Principles for scientific data management and
 stewardship ». *Scientific Data*, 2016, vol. 3, 160018. <https://doi.org/10.1038/sdata.2016.18>
+
+[**[20]**]{#src-20} Global Data Barometer. *Explore the Results* (deuxième édition), liste des pays couverts. Consulté le
+24 novembre 2026. <https://globaldatabarometer.org/explore-the-results/>
 
 *Icônes des Objectifs de développement durable : Nations unies, version française (Wikimedia Commons, domaine
 public). Les 17 objectifs : <https://sdgs.un.org/goals>.*

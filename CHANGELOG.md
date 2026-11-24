@@ -19,6 +19,7 @@ Versions Kaggle correspondantes (privées) : article `maudgranger/bdmc-sante-con
 - Rapport d'exercice : section sur le niveau juridique et la gouvernance de l'interopérabilité (qui publie, jusqu'où, qui fait respecter les standards), cercles numérotés dans la figure de synthèse.
 - Carrousel de 4 images carrées pour les réseaux sociaux (`rapport/carrousel.R`, `rapport/carrousel.typ`, images dans `rapport/carrousel/`).
 - Visuel de couverture : îlot et phare Amédée, carte de la Nouvelle-Calédonie sur la claquette bleue. Gabarit Typst : en-têtes de tableau en gras, liens colorés, page de garde avec résumé quand le document en a un.
+- `video/script_voix_off.md` : séquencier et voix off de la vidéo de présentation (environ 14 min, huit séquences, images à montrer pour chacune), chiffres relus par l'agent `relecteur-analyse`.
 
 ### Modifié
 
@@ -31,8 +32,12 @@ Versions Kaggle correspondantes (privées) : article `maudgranger/bdmc-sante-con
 
 - Rapport d'analyse et article Kaggle, à la suite des remarques du professeur (23 novembre 2026) : sous-titre qui nomme la Nouvelle-Calédonie, résumé et page de garde du rapport d'exercice, encadré sur la province Sud, ni table des matières ni sections numérotées, figure des consommations en barres (quatre produits, alcool compris), figure des écrans fusionnée sur deux seuils communs (2 h et 6 h), figure bien-être réduite au pourcentage « envie de me faire du mal », HBSC expliqué, section réseaux sociaux raccourcie, synthèse « En résumé », tournures « X, pas Y » reformulées.
 
+- Rapport : huitième recommandation, une charte calédonienne de l'open data (méthodes, documentation et formats de restitution communs, adoptés par les producteurs) ; conclusion élargie aux utilisateurs de l'open data hors des institutions, à l'interopérabilité comme réflexion commune et à la vérification des travaux menés avec l'IA.
+
 ### Corrigé
 
+- Global Data Barometer : la Nouvelle-Calédonie figure bien dans la première édition (p. 106 de la version française : score global 30,7 sur 100, politique de données ouvertes 80), seul territoire insulaire du Pacifique évalué hors Australie et Nouvelle-Zélande ; la deuxième édition ne couvre que l'Afrique, l'Amérique latine et les Caraïbes. Rapport, article PDF et source du notebook corrigés (l'article Kaggle, version 7, reste à republier). Chiffres relus par l'agent `relecteur-analyse`.
+- Rapport, conclusion : BDMC « invite tous les élèves de 3ᵉ de la province Sud », et non « tous les élèves d'une classe d'âge ».
 - Écrans : les écarts filles-garçons sont significatifs à 2 heures ou plus, pas à 6 heures ou plus (jour de cours comme week-end) ; l'article calcule désormais les quatre intervalles.
 - Dictionnaire DDI : attribut `otherType` sans espace (`effectif_2022`), qui provoquait 732 erreurs de validation XSD.
 - Fiche DCAT alignée sur DCAT-AP 3.0 : vocabulaires d'autorité de l'UE (pays, langue, thèmes, types de fichiers), période datée, standard DDI identifié par son adresse, identifiants `urn:bdmc:`, mention de l'adresse d'accès Kaggle privée.
