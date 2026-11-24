@@ -69,7 +69,7 @@
       #text(size: 17pt, weight: "bold", fill: orange-texte)[LA SOURCE]
       #v(0.2cm)
       L'enquête « Bien dans mes Claquettes » de l'Agence sanitaire et sociale (ASS-NC) : les élèves de 3ᵉ de la
-      province Sud, en 2022 et en 2025. Publiée sur data.gouv.nc, sous Licence Ouverte.
+      province Sud, en 2022 et en 2025. Publiée sur data.gouv.nc, sous Licence Ouverte v2.0.
     ],
     [
       #text(size: 17pt, weight: "bold", fill: orange-texte)[TROIS THÈMES]
