@@ -33,3 +33,6 @@ rapport/*.typ
 !rapport/carrousel.typ
 rapport/bdmc_article_files/
 rapport/bdmc_rapport_files/
+
+# Diapositives de la vidéo en PNG (régénérées depuis video/diapos.typ)
+video/diapos/

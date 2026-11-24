@@ -6,7 +6,7 @@ Toutes les versions du projet, de la plus récente à la plus ancienne. Règles 
 
 Refonte visuelle de l'article final, rapport d'exercice et premiers fichiers d'interopérabilité. Aucun chiffre de `harmonise` ne change.
 
-Versions Kaggle correspondantes (privées) : article `maudgranger/bdmc-sante-consommations-et-ecrans` **version 5** (bulles imbriquées), **version 6** (page de titre, triangle, références numérotées), **version 7** (remarques du professeur).
+Versions Kaggle correspondantes (privées) : article `maudgranger/bdmc-sante-consommations-et-ecrans` **version 5** (bulles imbriquées), **version 6** (page de titre, triangle, références numérotées), **version 7** (remarques du professeur), **version 8** (correction sur le Global Data Barometer).
 
 ### Ajouté
 
@@ -19,6 +19,7 @@ Versions Kaggle correspondantes (privées) : article `maudgranger/bdmc-sante-con
 - Rapport d'exercice : section sur le niveau juridique et la gouvernance de l'interopérabilité (qui publie, jusqu'où, qui fait respecter les standards), cercles numérotés dans la figure de synthèse.
 - Carrousel de 4 images carrées pour les réseaux sociaux (`rapport/carrousel.R`, `rapport/carrousel.typ`, images dans `rapport/carrousel/`).
 - Visuel de couverture : îlot et phare Amédée, carte de la Nouvelle-Calédonie sur la claquette bleue. Gabarit Typst : en-têtes de tableau en gras, liens colorés, page de garde avec résumé quand le document en a un.
+- `video/diapos.typ` : 19 diapositives 16:9 de la vidéo, une par temps fort de la voix off, avec les figures du rapport (`video/figures/`) ; export PDF `video/diapos.pdf` et PNG 1920 x 1080 (`video/diapos/`, non versionné).
 - `video/script_voix_off.md` : séquencier et voix off de la vidéo de présentation (environ 14 min, huit séquences, images à montrer pour chacune), chiffres relus par l'agent `relecteur-analyse`.
 
 ### Modifié
@@ -36,7 +37,7 @@ Versions Kaggle correspondantes (privées) : article `maudgranger/bdmc-sante-con
 
 ### Corrigé
 
-- Global Data Barometer : la Nouvelle-Calédonie figure bien dans la première édition (p. 106 de la version française : score global 30,7 sur 100, politique de données ouvertes 80), seul territoire insulaire du Pacifique évalué hors Australie et Nouvelle-Zélande ; la deuxième édition ne couvre que l'Afrique, l'Amérique latine et les Caraïbes. Rapport, article PDF et source du notebook corrigés (l'article Kaggle, version 7, reste à republier). Chiffres relus par l'agent `relecteur-analyse`.
+- Global Data Barometer : la Nouvelle-Calédonie figure bien dans la première édition (p. 106 de la version française : score global 30,7 sur 100, politique de données ouvertes 80), seul territoire insulaire du Pacifique évalué hors Australie et Nouvelle-Zélande ; la deuxième édition ne couvre que l'Afrique, l'Amérique latine et les Caraïbes. Rapport, article PDF et source du notebook corrigés (article Kaggle republié en privé, version 8). Chiffres relus par l'agent `relecteur-analyse`.
 - Rapport, conclusion : BDMC « invite tous les élèves de 3ᵉ de la province Sud », et non « tous les élèves d'une classe d'âge ».
 - Écrans : les écarts filles-garçons sont significatifs à 2 heures ou plus, pas à 6 heures ou plus (jour de cours comme week-end) ; l'article calcule désormais les quatre intervalles.
 - Dictionnaire DDI : attribut `otherType` sans espace (`effectif_2022`), qui provoquait 732 erreurs de validation XSD.
