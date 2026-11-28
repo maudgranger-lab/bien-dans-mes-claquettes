@@ -78,3 +78,15 @@ Et pour tenir tout cela ensemble : une charte calédonienne de l'open data, avec
 Car l'open data ne sert pas que les institutions. Il permet à chacun d'éclairer une question de société, d'économie ou de technologie, et de porter un regard complémentaire sur notre pays. L'interopérabilité, ce n'est pas seulement faire parler des fichiers entre eux : c'est une réflexion commune, au service d'une vision partagée.
 Plus les sources ouvertes et fiables se multiplieront, plus l'IA deviendra l'outil naturel pour les croiser. Mais, je l'ai vécu dans ce projet, elle ne dispense jamais de vérifier.
 Des données comparables et partagées rendent possibles des études que personne n'a commandées. Comme celle-ci. Et, je l'espère, beaucoup d'autres.
+
+
+## S8. Séquence finale – « Et si les données permettaient d'aller plus loin ? »
+À l'origine, mon projet avait un objectif avant tout universitaire : explorer comment l'intelligence artificielle pouvait être mobilisée dans une étude sur l'interopérabilité des données en Nouvelle-Calédonie.
+
+Mais au-delà de cet exercice, les résultats soulèvent une question beaucoup plus large : comment mieux utiliser les données dont nous disposons pour comprendre les difficultés rencontrées par nos jeunes et agir ?
+
+Prévenir plutôt que culpabiliser, renforcer l'information dans les établissements scolaires, faciliter l'accès à l'accompagnement, donner davantage la parole aux jeunes et associer les institutions à des actions concrètes…
+
+Ce ne sont que des pistes, qui mériteraient d'être approfondies avec les professionnels et les acteurs concernés.
+
+Mais si ce projet permet, au-delà de son objectif initial, de susciter une réflexion et de contribuer à faire émerger des solutions pour mieux accompagner notre jeunesse face aux consommations, alors ce sera déjà une vraie victoire.
