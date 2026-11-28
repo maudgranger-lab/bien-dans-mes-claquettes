@@ -135,7 +135,7 @@ b <- bind_rows(
                     "sources externes,\nlecture des PDF", "avis d'un\nnon-spécialiste\nsur le rapport",
                     "évaluation du\ntravail (M2)")),
   tibble(x = c(1.7, 4.85, 8, 11.15, 14.3), y = 0.75, w = 2.95, h = 1.15, fond = outil,
-         titre = c("data.gouv.nc", "bdmc.duckdb", "GitHub", "Kaggle (privé)", "PDF Quarto"),
+         titre = c("data.gouv.nc", "bdmc.duckdb", "GitHub", "Kaggle", "PDF Quarto"),
          detail = c("sources ouvertes", "base, 49 indicateurs", "versions, issues", "notebook, article",
                     "rapports"))
 )
@@ -167,11 +167,12 @@ Le cadre de travail est écrit et versionné : des règles (style de code, conve
 livraison, versionnage, suivi des issues), deux procédures automatisées (publication sur Kaggle, publication d'une
 version), et une règle de fond : **chaque chiffre cité est vérifié par une requête, jamais estimé**.
 
-Du 27 octobre au 17 novembre 2026, le projet compte 23 commits, 7 issues GitHub et 5 versions publiées (v0.1.0 à
+Du 27 octobre au 17 novembre 2026, le projet compte 24 commits, 7 issues GitHub et 5 versions publiées (v0.1.0 à
 v0.5.0, @fig-chronologie). Il produit :
 
 - `bdmc.duckdb`, une base qui réunit les deux éditions de l'enquête et 49 indicateurs harmonisés ;
-- un notebook d'exploration et un article d'analyse publiés en privé sur Kaggle (Python, Plotly) ;
+- un notebook d'exploration et un article d'analyse sur Kaggle (Python, Plotly), privés à ce jour ;
+  l'article est appelé à devenir public ;
 - un rapport d'analyse en PDF (R, ggplot2, Quarto) aux mêmes chiffres que l'article \[[3](#src-3)\].
 
 Tout est reproductible : le dépôt GitHub du projet (privé, accessible sur demande) contient les scripts qui
@@ -356,7 +357,7 @@ des deux dernières (p. 16 et 20). Selon l'ASS-NC, les écarts entre provinces e
 
 ```{r}
 #| label: fig-provinces
-#| fig-cap: "Jeunes de 10-18 ans passant au moins 2 heures par jour devant un écran sur leur temps libre, par province (Baromètre Santé Jeune)"
+#| fig-cap: "Jeunes de 10-18 ans passant au moins 2 heures par jour devant un écran sur leur temps libre, par province (Baromètre Santé Jeune ; évolutions 2019-2025 non testées)"
 #| fig-height: 1.9
 pv <- tribble(~province, ~a2019, ~a2025,
               "Province Sud", 72, 78, "Province Nord", 53, 63, "Îles Loyauté", 45, 56) |>
@@ -1085,14 +1086,14 @@ l'interopérabilité « démontre brillamment un manque, mais propose peu ».
 Ce que cette relecture a fait changer :
 
 - la section sur l'interopérabilité applique désormais les standards à BDMC : dictionnaire **DDI** et fiche **DCAT** générés par un
-  script, extraits commentés, et **architecture cible** reliant les sept recommandations ;
+  script, extraits commentés, et **architecture cible** reliant les sept premières recommandations ;
 - un **test de sensibilité** du décompte « 2 sur 17 » selon la sévérité du critère ;
 - les **marges d'erreur** des chiffres BDMC clés et des rapports à la métropole ;
 - une correction sur le Baromètre Santé Jeune : ses écarts entre provinces sont bien testés et significatifs, seule
   leur évolution depuis 2019 ne l'est pas ;
 - une phrase sur la différence entre corrélation et causalité.
 
-Restent à faire avant la soutenance : chercher un comparateur international pour les consommations (enquête
+Pistes restées ouvertes : chercher un comparateur international pour les consommations (enquête
 HBSC 2022, par exemple) et élargir la recherche aux bases bibliographiques universitaires.
 
 ::: {.callout-note}
@@ -1104,7 +1105,7 @@ conduit à des corrections concrètes, mais elles ne remplacent pas un regard hu
 
 # Annexe B. Références {.unnumbered}
 
-Les numéros entre crochets renvoient à cette liste, dans l'ordre de première citation.
+Les numéros entre crochets renvoient à cette liste.
 
 [**[1]**]{#src-1} Agence sanitaire et sociale de la Nouvelle-Calédonie (ASS-NC). *Étude « Bien dans mes Claquettes 2022 »*
 [jeu de données]. data.gouv.nc, mis à jour le 6 décembre 2024. Licence Ouverte v2.0.
@@ -1114,9 +1115,9 @@ Les numéros entre crochets renvoient à cette liste, dans l'ordre de première 
 [jeu de données]. data.gouv.nc, mis à jour le 10 juillet 2026. Licence Ouverte v2.0.
 <https://data.gouv.nc/explore/dataset/bdmc25/>
 
-[**[3]**]{#src-3} Granger M., avec Claude Code (accès privé, sur demande). *Bien dans mes Claquettes. Santé, consommations et écrans des élèves de 3ᵉ
-de la province Sud, situés en France, dans le Pacifique et dans les ODD*. Rapport d'analyse (PDF) et article Kaggle
-(privé), 2026. Base `bdmc.duckdb` v0.5.0.
+[**[3]**]{#src-3} Granger M., avec Claude Code. *Bien dans mes Claquettes. Santé, consommations et écrans des élèves de 3ᵉ
+de la province Sud, situés en France, dans le Pacifique et dans les ODD*. Article d'analyse (PDF) et article Kaggle,
+2026. Base `bdmc.duckdb` v0.5.0. <https://www.kaggle.com/code/maudgranger/bdmc-sante-consommations-et-ecrans>
 
 [**[4]**]{#src-4} Magnat E., avec la collaboration de Hartmann E. *Baromètre santé jeune 2025. Enquête sur la santé des
 collégiens et lycéens de Nouvelle-Calédonie (10-18 ans). Résultats descriptifs*. Nouméa : ASS-NC, s. d., 180 p.

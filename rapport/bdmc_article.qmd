@@ -5,11 +5,11 @@ author: "Maud Granger"
 en-tete: "**Maud Granger** · avec Claude Code (Anthropic) et ses agents"
 abstract: |
   L'enquête « Bien dans mes Claquettes » (BDMC) interroge tous les élèves de 3ᵉ de la province Sud de la
-  Nouvelle-Calédonie, archipel français du Pacifique Sud : 2 481 en 2022, 2 411 en 2025. Ce rapport compare trois de
+  Nouvelle-Calédonie, archipel français du Pacifique Sud : 2 481 en 2022, 2 411 en 2025. Cet article compare trois de
   ses thèmes (consommations, écrans, bien-être et violences) à la France, au Pacifique et aux Objectifs de
   développement durable (ODD) de l'ONU. Les élèves de la province Sud consomment nettement plus de tabac, de cannabis
   et de cigarette électronique qu'en métropole, et autant d'alcool. Un sur quatre passe 6 heures ou plus devant un
-  écran un jour de cours. Le mal-être déclaré augmente fortement avec les violences subies. La base ODD de l'ONU, elle,
+  écran un jour de cours. L'envie de se faire du mal augmente fortement avec les violences subies. La base ODD de l'ONU, elle,
   ne contient presque rien sur ces thèmes pour la Nouvelle-Calédonie.
 odd: ["03", "04", "05", "16"]
 date: today
@@ -71,8 +71,8 @@ pour toute la Nouvelle-Calédonie.
 Les comparaisons avec d'autres enquêtes donnent des **ordres de grandeur** : âges, années et questions diffèrent, et
 on ne peut pas en tirer de classement. Quand l'enquête met deux réponses en relation, il s'agit d'associations
 observées, qui ne disent pas laquelle est la cause de l'autre. Les chiffres sont calculés à partir de la base du
-projet, avec les mêmes requêtes que l'article Kaggle. Les numéros entre crochets renvoient aux références en fin de
-rapport.
+projet, avec les mêmes requêtes que l'article Kaggle. Les numéros entre crochets renvoient aux références en fin
+d'article.
 
 # Consommations
 
@@ -153,7 +153,7 @@ l'alcool pourrait être au même niveau ou un peu plus haut qu'en métropole.
 Nouvelle-Calédonie et dans l'Hexagone, mais pas la même année : 2023 en Nouvelle-Calédonie (360 jeunes), 2022
 dans l'Hexagone (tableau 6).
 L'alcool au cours des 30 derniers jours y vaut 65,1 % en Nouvelle-Calédonie contre 58,6 % dans l'Hexagone, et le
-cannabis 29,2 % contre 13,9 % ; l'OFDT juge ces deux écarts significatifs. En 3ᵉ, l'alcool se situe au niveau de la métropole ; à 17 ans, il est plus élevé en Nouvelle-Calédonie. Cela suggère que l'alcool progresse plus vite entre 14 et 17 ans en
+cannabis 29,2 % contre 13,9 % ; l'OFDT juge ces deux écarts significatifs. En 3ᵉ, l'alcool se situe au niveau de la métropole ; à 17 ans, il est plus élevé en Nouvelle-Calédonie. L'écart avec l'Hexagone serait donc plus marqué à 17 ans qu'en 3ᵉ en
 Nouvelle-Calédonie, à moins que le calendrier scolaire n'explique l'écart en 3ᵉ ou que l'année d'écart entre les
 deux collectes n'explique celui à 17 ans. Ce n'est qu'une hypothèse : ce ne sont ni les mêmes
 jeunes, ni la même enquête, ni le même territoire (toute la Nouvelle-Calédonie à 17 ans).
@@ -206,7 +206,7 @@ ggplot(a, aes(annee, valeur, group = zone)) +
 ```
 
 **Lecture.** Selon ces estimations de l'OMS, les adultes de Nouvelle-Calédonie consomment moins d'alcool pur que
-ceux de France et des DROM représentés : 8,19 litres en 2024, contre 11,19 en France et 10,55 à La Réunion ; elle
+ceux de France et des DROM représentés : 8,19 litres en 2024, contre 11,19 en France et 10,55 à La Réunion ; la consommation
 était de 10,32 litres en 2010. Cela va dans le sens du constat en 3ᵉ, où l'alcool est au niveau de la métropole, mais ne dit rien des élèves : populations, mesures et années diffèrent. C'est le seul indicateur ODD de la
 base de l'ONU qui touche aux consommations pour la Nouvelle-Calédonie.
 
@@ -417,18 +417,18 @@ ggplot(dd, aes(objectif, zone, fill = observations)) +
         axis.text.y = element_text(colour = INK, face = ifelse(levels(dd$zone) == "Nouvelle-Calédonie", "bold", "plain")))
 ```
 
-**Lecture.** Plus la case est foncée, plus la base contient de valeurs. Les objectifs proches des thèmes de ce
-rapport sont la santé (3), l'éducation (4), l'égalité des genres (5) et la paix et la justice (16). La
+**Lecture.** Plus la case est foncée, plus la base contient de valeurs. Les objectifs proches des thèmes de cet
+article sont la santé (3), l'éducation (4), l'égalité des genres (5) et la paix et la justice (16). La
 Nouvelle-Calédonie y compte 95, 56, 2 et 23 observations, contre 1 413, 3 833, 288 et 1 747 pour la France. Fidji
 et Vanuatu, États indépendants du Pacifique, en comptent bien plus (1 207 et 1 236 pour la santé). Les autres
 outre-mer sont dans le même cas que la Nouvelle-Calédonie : La Réunion n'a aucune observation pour l'éducation. La
 Nouvelle-Calédonie et Wallis-et-Futuna ont toutes deux 56 observations pour l'éducation, mais ce n'est qu'une
 coïncidence : elles viennent de séries différentes (vérifié le 16 novembre 2026).
 
-## Ce qui manque : les indicateurs proches des thèmes de ce rapport
+## Ce qui manque : les indicateurs proches des thèmes de cet article
 
 Le compte ne dit pas quels indicateurs manquent. Le tableau suivant reprend, pour les indicateurs ONU les plus
-proches des thèmes de ce rapport, les années disponibles par territoire.
+proches des thèmes de cet article, les années disponibles par territoire.
 
 ```{r}
 #| label: tbl-couverture
@@ -478,7 +478,7 @@ serve au suivi des ODD, il faudrait :
   cannabis, 1,8 fois plus de cigarette électronique. L'alcool est au même niveau. C'est la seule comparaison directe
   que permettent les données publiées.
 - **Écrans.** Un élève sur quatre passe 6 heures ou plus devant un écran un jour de cours, un sur deux le week-end.
-  Pour l'usage problématique des réseaux sociaux, les 13-15 ans de toute la Nouvelle-Calédonie se situent un peu au-dessus de la moyenne des pays HBSC (14 % contre 11 à 12 %), un écart qu'on ne peut pas tester.
+  Pour l'usage problématique des réseaux sociaux, les 13-15 ans de toute la Nouvelle-Calédonie sont du même ordre que la moyenne des pays HBSC (14 % contre 11 à 12 %), un écart qu'on ne peut pas tester.
 - **Bien-être et violences.** Près de trois élèves sur dix disent avoir parfois envie de se faire du mal ; chez les
   filles exposées à trois ou quatre types de violences, c'est sept sur dix.
 - **Nations unies.** La base ODD ne dit presque rien des adolescents calédoniens. BDMC documente des sujets absents
@@ -508,8 +508,7 @@ ailleurs : c'est la condition pour comparer davantage.
 
 # Références
 
-Les numéros entre crochets du texte et des sources de figures renvoient à cette liste, dans l'ordre de première
-citation.
+Les numéros entre crochets du texte et des sources de figures renvoient à cette liste.
 
 **[1]** Agence sanitaire et sociale de la Nouvelle-Calédonie (ASS-NC). *Étude « Bien dans mes Claquettes 2022 »*
 [jeu de données]. data.gouv.nc, mis à jour le 6 décembre 2024. Licence Ouverte v2.0.
@@ -559,4 +558,4 @@ Iniciativa Latinoamericana por los Datos Abiertos (ILDA), 2022. DOI : 10.5281/ze
 CC BY 4.0. <https://opendatabarometer.org>
 
 *Détail des comparaisons et de leurs limites : `reports/Propositions article final - comparaisons et ODD.md` dans le
-dépôt du projet.*
+dépôt du projet (privé, accessible sur demande).*

@@ -6,7 +6,7 @@ Toutes les versions du projet, de la plus récente à la plus ancienne. Règles 
 
 Refonte visuelle de l'article final, rapport d'exercice et premiers fichiers d'interopérabilité. Aucun chiffre de `harmonise` ne change.
 
-Versions Kaggle correspondantes (privées) : article `maudgranger/bdmc-sante-consommations-et-ecrans` **version 5** (bulles imbriquées), **version 6** (page de titre, triangle, références numérotées), **version 7** (remarques du professeur), **version 8** (correction sur le Global Data Barometer).
+Versions Kaggle correspondantes (privées) : article `maudgranger/bdmc-sante-consommations-et-ecrans` **version 5** (bulles imbriquées), **version 6** (page de titre, triangle, références numérotées), **version 7** (remarques du professeur), **version 8** (correction sur le Global Data Barometer), **version 9** (relecture finale).
 
 ### Ajouté
 
@@ -21,6 +21,7 @@ Versions Kaggle correspondantes (privées) : article `maudgranger/bdmc-sante-con
 - Visuel de couverture : îlot et phare Amédée, carte de la Nouvelle-Calédonie sur la claquette bleue. Gabarit Typst : en-têtes de tableau en gras, liens colorés, page de garde avec résumé quand le document en a un.
 - `video/diapos.typ` : 19 diapositives 16:9 de la vidéo, une par temps fort de la voix off, avec les figures du rapport (`video/figures/`) ; export PDF `video/diapos.pdf` et PNG 1920 x 1080 (`video/diapos/`, non versionné).
 - `video/script_voix_off.md` : séquencier et voix off de la vidéo de présentation (environ 14 min, huit séquences, images à montrer pour chacune), chiffres relus par l'agent `relecteur-analyse`.
+- Vidéo d'évaluation (13 min 42, V4) : cartons et calques animés (`video/anim.typ`), cartes Natural Earth, extraits du rapport, démonstration réelle en terminal, scripts de montage calés sur les mots de la voix off (`video/montage/outils/`), plans de montage et sous-titres. Vidéo, voix et logos non versionnés.
 
 ### Modifié
 
@@ -36,6 +37,9 @@ Versions Kaggle correspondantes (privées) : article `maudgranger/bdmc-sante-con
 - Rapport : huitième recommandation, une charte calédonienne de l'open data (méthodes, documentation et formats de restitution communs, adoptés par les producteurs) ; conclusion élargie aux utilisateurs de l'open data hors des institutions, à l'interopérabilité comme réflexion commune et à la vérification des travaux menés avec l'IA.
 
 ### Corrigé
+
+- Relecture finale (agent `relecteur-analyse`, tous les chiffres recalculés, aucun écart) : formulations prudentes dans les deux articles (« l'envie de se faire du mal » au lieu de « mal-être déclaré », écart d'alcool « plus marqué à 17 ans qu'en 3ᵉ » au lieu d'une progression, réseaux sociaux « du même ordre » que la moyenne HBSC) ; l'article PDF se nomme « article » ; phrase erronée sur l'ordre des références retirée ; rapport mis à jour (24 commits au 17 novembre, pistes ouvertes, statut Kaggle, légende de la figure par province). Article Kaggle republié en privé, version 9.
+- Procédure `/publier-kaggle` : visibilité privée vérifiée dans les métadonnées avant envoi et contrôle anonyme (403 attendu) après chaque action ; l'auditeur de sécurité vérifie les quatre fichiers de métadonnées Kaggle.
 
 - Global Data Barometer : la Nouvelle-Calédonie figure bien dans la première édition (p. 106 de la version française : score global 30,7 sur 100, politique de données ouvertes 80), seul territoire insulaire du Pacifique évalué hors Australie et Nouvelle-Zélande ; la deuxième édition ne couvre que l'Afrique, l'Amérique latine et les Caraïbes. Rapport, article PDF et source du notebook corrigés (article Kaggle republié en privé, version 8). Chiffres relus par l'agent `relecteur-analyse`.
 - Rapport, conclusion : BDMC « invite tous les élèves de 3ᵉ de la province Sud », et non « tous les élèves d'une classe d'âge ».

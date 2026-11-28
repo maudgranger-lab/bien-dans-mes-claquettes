@@ -29,7 +29,7 @@ display(HTML(f"""
 # ses thèmes (consommations, écrans, bien-être et violences) à la France, au Pacifique et aux Objectifs de
 # développement durable (ODD) de l'ONU. Les élèves de la province Sud consomment nettement plus de tabac, de cannabis
 # et de cigarette électronique qu'en métropole, et autant d'alcool. Un sur quatre passe 6 heures ou plus devant un
-# écran un jour de cours. Le mal-être déclaré augmente fortement avec les violences subies. La base ODD de l'ONU,
+# écran un jour de cours. L'envie de se faire du mal augmente fortement avec les violences subies. La base ODD de l'ONU,
 # elle, ne contient presque rien sur ces thèmes pour la Nouvelle-Calédonie.
 #
 # > **La province Sud, de quoi parle-t-on ?** La Nouvelle-Calédonie est un archipel du Pacifique Sud, à l'est de
@@ -216,7 +216,7 @@ sub.assign(p=lambda d: (100 * d.p).round(1))
 # Nouvelle-Calédonie et dans l'Hexagone, mais pas la même année : 2023 en Nouvelle-Calédonie (360 jeunes), 2022
 # dans l'Hexagone (tableau 6).
 # L'alcool au cours des 30 derniers jours y vaut 65,1 % en Nouvelle-Calédonie contre 58,6 % dans l'Hexagone, et le
-# cannabis 29,2 % contre 13,9 % ; l'OFDT juge ces deux écarts significatifs. En 3ᵉ, l'alcool se situe au niveau de la métropole ; à 17 ans, il est plus élevé en Nouvelle-Calédonie. Cela suggère que l'alcool progresse plus vite entre 14 et 17 ans en
+# cannabis 29,2 % contre 13,9 % ; l'OFDT juge ces deux écarts significatifs. En 3ᵉ, l'alcool se situe au niveau de la métropole ; à 17 ans, il est plus élevé en Nouvelle-Calédonie. L'écart avec l'Hexagone serait donc plus marqué à 17 ans qu'en 3ᵉ en
 # Nouvelle-Calédonie, à moins que le calendrier scolaire n'explique l'écart en 3ᵉ ou que l'année d'écart entre les
 # deux collectes n'explique celui à 17 ans. Ce n'est qu'une hypothèse : ce ne sont ni les
 # mêmes jeunes, ni la même enquête, ni le même territoire (toute la Nouvelle-Calédonie à 17 ans).
@@ -289,7 +289,7 @@ fin[["zone", "annee", "valeur"]].sort_values("valeur", ascending=False)
 
 # %% [markdown]
 # Selon ces estimations, la Nouvelle-Calédonie compte 8,19 litres d'alcool pur par adulte en 2024, contre 11,19 en
-# France et 10,55 à La Réunion ; elle était de 10,32 litres en 2010. Cela va dans le sens du constat en 3ᵉ, où l'alcool est au niveau de la métropole, mais ne dit rien des élèves : populations, mesures et années diffèrent. C'est le seul
+# France et 10,55 à La Réunion ; la consommation était de 10,32 litres en 2010. Cela va dans le sens du constat en 3ᵉ, où l'alcool est au niveau de la métropole, mais ne dit rien des élèves : populations, mesures et années diffèrent. C'est le seul
 # indicateur ODD de la base de l'ONU qui touche aux consommations pour la Nouvelle-Calédonie (voir la partie sur les Nations unies).
 
 
@@ -669,7 +669,7 @@ couv.drop(columns="serie").set_index(["theme", "indicateur_onu", "libelle"])
 #   de cannabis, 1,8 fois plus de cigarette électronique. L'alcool est au même niveau. C'est la seule comparaison
 #   directe que permettent les données publiées.
 # - **Écrans.** Un élève sur quatre passe 6 heures ou plus devant un écran un jour de cours, un sur deux le week-end.
-#   Pour l'usage problématique des réseaux sociaux, les 13-15 ans de toute la Nouvelle-Calédonie se situent un peu au-dessus de la moyenne des pays HBSC (14 % contre 11 à 12 %), un écart qu'on ne peut pas tester.
+#   Pour l'usage problématique des réseaux sociaux, les 13-15 ans de toute la Nouvelle-Calédonie sont du même ordre que la moyenne des pays HBSC (14 % contre 11 à 12 %), un écart qu'on ne peut pas tester.
 # - **Bien-être et violences.** Près de trois élèves sur dix disent avoir parfois envie de se faire du mal ; chez les
 #   filles exposées à trois ou quatre types de violences, c'est sept sur dix.
 # - **Nations unies.** La base ODD ne dit presque rien des adolescents calédoniens. BDMC documente des sujets absents
@@ -702,8 +702,7 @@ couv.drop(columns="serie").set_index(["theme", "indicateur_onu", "libelle"])
 # %% [markdown]
 # ## Références
 #
-# Les numéros entre crochets du texte et des sources de figures renvoient à cette liste, dans l'ordre de première
-# citation.
+# Les numéros entre crochets du texte et des sources de figures renvoient à cette liste.
 #
 # **[1]** Agence sanitaire et sociale de la Nouvelle-Calédonie (ASS-NC). *Étude « Bien dans mes Claquettes 2022 »*
 # [jeu de données]. data.gouv.nc, mis à jour le 6 décembre 2024. Licence Ouverte v2.0.
@@ -753,4 +752,4 @@ couv.drop(columns="serie").set_index(["theme", "indicateur_onu", "libelle"])
 # CC BY 4.0. <https://opendatabarometer.org>
 #
 # *Détail des comparaisons et de leurs limites : `reports/Propositions article final - comparaisons et ODD.md` dans le
-# dépôt du projet.*
+# dépôt du projet (privé, accessible sur demande).*
