@@ -29,4 +29,19 @@ rapport/.pixi/
 rapport/.quarto/
 rapport/*.pdf
 rapport/*.typ
+!rapport/typst-show.typ
+!rapport/carrousel.typ
+rapport/bdmc_article_files/
 rapport/bdmc_rapport_files/
+
+# Diapositives de la vidéo en PNG (régénérées depuis video/diapos.typ)
+video/diapos/
+
+# Vidéo : enregistrements de voix et rendu (trop lourd pour Git)
+video/voix_off/
+video/montage/*.mp4
+video/montage/ecoute/
+video/montage/*.wav
+
+# Logos d'organisations : droits d'usage propres à chaque titulaire, non redistribués
+video/logos/

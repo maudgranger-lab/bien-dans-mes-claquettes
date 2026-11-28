@@ -1,7 +1,19 @@
 ---
-title: "Bien dans mes Claquettes"
-subtitle: "Santé, consommations et écrans des élèves de 3ᵉ de la province Sud, situés en France, dans le Pacifique et dans les ODD"
+title: "Des données ouvertes, mais parcellaires"
+subtitle: "Ce que l'exercice « Bien dans mes Claquettes » révèle du manque de données comparables sur les adolescents calédoniens"
 author: "Maud Granger"
+en-tete: "**Maud Granger**, cheffe de projet · **Claude Code** (Anthropic) et ses agents, contributeurs"
+abstract: |
+  Cet exercice de MIAGE exploite les données ouvertes de l'enquête « Bien dans mes Claquettes » (élèves de 3ᵉ de
+  la province Sud, 2022 et 2025) pour étudier trois comportements : les consommations, les écrans, le bien-être avec
+  les violences subies. En élargissant la comparaison par cercles successifs (reste de la Nouvelle-Calédonie,
+  Pacifique français, outre-mer, France, Nations unies), il montre que ces données restent parcellaires et
+  difficiles à comparer : sur 17
+  comparaisons explorées, deux seulement sont solides. Le rapport décrit la démarche, menée par une cheffe de projet
+  avec Claude Code et ses agents, relie ce constat aux travaux existants et au cadre européen d'interopérabilité,
+  puis formule huit recommandations pour un partage de données anonymisées et comparables, dont une charte
+  calédonienne de l'open data.
+odd: ["03", "04", "05", "16"]
 date: today
 date-format: "D MMMM YYYY"
 lang: fr
@@ -13,14 +25,11 @@ format:
       y: 2cm
     mainfont: "Segoe UI"
     fontsize: 10pt
-    toc: true
-    toc-depth: 1
-    section-numbering: "1."
+    toc: false
     fig-format: png
     fig-dpi: 300
-params:
-  donnees: "../data/build/rapport"
-  notes: "../research_notes/Article final - comparaisons et ODD"
+    template-partials:
+      - typst-show.typ  # page de garde : en-tête, visuel, résumé, icônes ODD
 execute:
   echo: false
   warning: false
@@ -36,473 +45,1146 @@ knitr:
 #| label: preparation
 library(dplyr)
 library(tidyr)
-library(readr)
-library(forcats)
+library(tibble)
 library(patchwork)
 source("R/charte.R")
 
-D <- function(f) read_csv(file.path(params$donnees, f), show_col_types = FALSE)
-N <- function(f) read_csv(file.path(params$notes, f), show_col_types = FALSE)
-info <- D("build_info.csv")
-version <- info$valeur[info$cle == "version"]
+# Boîte de schéma : rectangle arrondi approché par geom_label sur un fond.
+boite <- function(d, taille = 2.6) {
+  list(
+    geom_rect(data = d, aes(xmin = x - w / 2, xmax = x + w / 2, ymin = y - h / 2, ymax = y + h / 2, fill = fond),
+              colour = AXIS, linewidth = 0.3),
+    geom_text(data = d, aes(x, y + h / 2 - 0.28, label = titre), fontface = "bold", size = taille, colour = INK,
+              family = POLICE, vjust = 1, lineheight = 0.9),
+    geom_text(data = d, aes(x, y + h / 2 - 0.62, label = detail), size = taille - 0.35, colour = INK2,
+              family = POLICE, vjust = 1, lineheight = 0.92)
+  )
+}
+fleche <- arrow(length = unit(4, "pt"), type = "closed")
 ```
-
-L'enquête **« Bien dans mes Claquettes »** (BDMC) interroge tous les élèves de 3ᵉ de la province Sud
-(Nouvelle-Calédonie) : 2 481 en 2022, 2 411 en 2025. Ce rapport situe trois de ses thèmes, les consommations, les
-écrans, et le bien-être avec les violences, par rapport à la France, au Pacifique et aux Objectifs de développement
-durable (ODD) de l'ONU. Il se demande aussi ce que les bases internationales savent de la jeunesse calédonienne.
 
 ::: {.callout-note}
-## Ce qu'il faut retenir
+## En une phrase
 
-- **Consommations** : dès la 3ᵉ, la province Sud dépasse nettement la métropole sur le tabac, le cannabis et la
-  cigarette électronique. Sur l'alcool, elle était au même niveau en 2022.
-- **Écrans** : en 2025, près d'un quart des élèves déclarent 6 heures d'écran ou plus un jour de cours. Pour
-  l'usage problématique des réseaux sociaux, les jeunes calédoniens sont dans l'ordre de grandeur de la moyenne des
-  pays de l'enquête HBSC de l'OMS.
-- **Bien-être** : 29,4 % des élèves de 2025 sont d'accord avec la phrase « J'ai parfois envie de me faire du mal ».
-  Cette part est bien plus haute chez les élèves qui cumulent plusieurs types de violences.
-- **Nations unies** : la base ODD ne contient presque rien sur la Nouvelle-Calédonie pour ces thèmes. On y trouve
-  l'alcool consommé par les adultes (et des homicides de 2006 à 2009), mais ni le tabac, ni le suicide, ni le harcèlement à l'école, ni les violences
-  subies. BDMC comble en partie ce manque, sans mesurer les indicateurs officiels.
+La Nouvelle-Calédonie publie des données ouvertes sur ses adolescents, mais elles restent parcellaires et difficiles à comparer : faute de
+questions communes avec ses voisins, la France et les organisations internationales, on ne sait pas dire si les
+comportements des élèves de la province Sud sont habituels ou non : sur 17 comparaisons explorées, deux seulement
+sont solides. Ce rapport le montre pas à pas et propose des mesures simples pour que ces données servent davantage.
 :::
 
-Les comparaisons avec d'autres enquêtes donnent des **ordres de grandeur**, pas des classements : âges, années et
-questions diffèrent. Les rapprochements entre l'enquête et les autres sources sont des **associations observées**,
-pas des causes. Chiffres BDMC calculés sur `bdmc.duckdb` v`r version` par `scripts/export_rapport.py`, avec les
-mêmes requêtes que l'article Kaggle, qui présente les mêmes graphiques en version interactive.
+::: {.callout-tip}
+## Sigles et mots techniques
 
-# Consommations
+- **ASS-NC** : Agence sanitaire et sociale de la Nouvelle-Calédonie. **BDMC** : enquête « Bien dans mes
+  Claquettes ». **MIAGE** : Méthodes informatiques appliquées à la gestion des entreprises (formation universitaire).
+- **ODD** : les 17 Objectifs de développement durable de l'ONU, à atteindre d'ici 2030. **OMS** : Organisation
+  mondiale de la santé. **CESAP** : Commission économique et sociale de l'ONU pour l'Asie et le Pacifique.
+- **OFDT** : Observatoire français des drogues et des tendances addictives, qui mène les enquêtes **EnCLASS** (élèves
+  de collège et de lycée) et **ESCAPAD** (jeunes de 17 ans).
+- **HBSC** et **GSHS** : enquêtes internationales de l'OMS sur la santé des élèves (Europe, Asie centrale et Canada pour HBSC,
+  autres pays dont le Pacifique pour GSHS).
+- **CESE** : Conseil économique, social et environnemental. **Isee** : Institut de la statistique et des études
+  économiques de Nouvelle-Calédonie. **CPS** : Communauté du Pacifique, organisation régionale basée à Nouméa.
+- **Interopérabilité** : capacité de systèmes ou de données à fonctionner ensemble, ici à être comparés et combinés.
+  **Microdonnées** : les réponses individuelles, anonymes, d'une enquête. **Pondération** : poids donné à chaque
+  réponse pour que l'échantillon représente toute la population.
+:::
 
-*Repères ODD : cibles 3.a (tabac) et 3.5 (alcool, cannabis).*
+# Préambule : la démarche
 
-Les consommations sont le seul thème de BDMC qui se compare en 3ᵉ avec d'autres territoires. La
-[note de l'OFDT sur les élèves de 3ᵉ en 2021](https://en.ofdt.fr/sites/ofdt/files/2023-08/field_media_document-3360-doc_num--explnum_id-32926-.pdf)
-(enquête EnCLASS) publie quatre indicateurs proches de ceux de BDMC, pour la métropole, La Réunion et la Guyane :
-même classe, questionnaire rempli en établissement. Aucun chiffre publié ne porte sur la seule 3ᵉ pour les
-Antilles, la Polynésie française, Wallis-et-Futuna ou les régions françaises.
+## Un exercice de cours, une question de société
 
-## Face à la métropole, la province Sud est plus haute sur le tabac, le cannabis et la cigarette électronique, proche sur l'alcool
+Cet exercice s'inscrit dans le cours « Interopérabilité des systèmes d'information » de la MIAGE. Le point de départ
+est une question simple : avec les seules données ouvertes, que peut-on apprendre des adolescents calédoniens, et
+peut-on les situer par rapport à d'autres jeunes ? Le support est l'enquête « Bien dans mes Claquettes » (BDMC) de
+l'Agence sanitaire et sociale de la Nouvelle-Calédonie (ASS-NC), menée pour la province Sud auprès de tous les
+élèves de 3ᵉ et publiée sur data.gouv.nc sous Licence Ouverte \[[1](#src-1), [2](#src-2)\].
+
+Trois thèmes, communs et d'actualité, ont été retenus : **les consommations** (tabac, alcool, cannabis, cigarette
+électronique), **les écrans**, et **le bien-être avec les violences subies**.
+
+## Une équipe humaine et IA
+
+Le projet a été mené comme un projet d'équipe, avec des rôles distincts (@fig-organisation).
+
+- **Maud Granger, cheffe de projet.** Elle fixe les objectifs, choisit les axes d'analyse, valide chaque livrable
+  et décide de chaque publication.
+- **Claude Code (Anthropic), contributeur actif.** Il écrit le code, construit la base, cherche et lit les sources,
+  rédige les textes et propose des choix, sous le contrôle de la cheffe de projet.
+- **Des agents spécialisés**, lancés par Claude Code : un **relecteur d'analyse** vérifie chaque chiffre et chaque
+  comparaison avant livraison ; un **auditeur de sécurité** contrôle qu'aucun secret ni donnée sensible ne part sur
+  GitHub ou Kaggle ; des agents de recherche explorent les sources externes. Pour ce rapport, deux agents de
+  relecture ont été ajoutés : un **lecteur non spécialiste** et un **professeur de MIAGE M2** (annexe A).
+  Seuls le relecteur d'analyse et l'auditeur de sécurité sont définis dans le dépôt, avec des instructions
+  permanentes ; les autres agents sont lancés ponctuellement, avec une consigne écrite pour la tâche.
 
 ```{r}
-#| label: fig-substances
-#| fig-cap: "Quatre consommations des élèves de 3ᵉ, province Sud et territoires publiés par l'OFDT"
-#| fig-height: 3.6
-lib <- c(tabac = "Tabac, 30 jours", alcool = "Alcool, 30 jours", cannabis = "Cannabis, 30 jours",
-         vapotage = "Cigarette électronique,\ndéjà essayée")
-ps <- D("substances_bdmc.csv") |> filter(edition == 2022) |>
-  transmute(territoire = "Province Sud 2022", indicateur, n, p = k / n)
-# Tableau 3 de la note OFDT sur les élèves de 3e en 2021 (valeurs imprimées).
-ofdt <- tribble(
-  ~territoire, ~n, ~tabac, ~alcool, ~cannabis, ~vapotage,
-  "Métropole 2021", 1972, 10.2, 31.8, 3.9, 34.2,
-  "La Réunion 2021", 214, 7.8, 21.7, 5.8, 46.5,
-  "Guyane 2021", 190, 5.7, 41.2, 3.1, 36.9) |>
-  pivot_longer(tabac:vapotage, names_to = "indicateur", values_to = "v") |>
-  mutate(p = v / 100) |> select(-v)
-terr <- c("Province Sud 2022", "Métropole 2021", "La Réunion 2021", "Guyane 2021")
-d <- bind_rows(ps, ofdt) |>
-  mutate(wilson(p * n, n),
-         territoire = factor(territoire, terr), indicateur = factor(lib[indicateur], rev(lib)))
-couleurs <- c(EDITION[["2022"]], INK2, MUTED, "#a8a69d")
-ggplot(d, aes(p, indicateur, colour = territoire, shape = territoire)) +
-  geom_linerange(aes(xmin = bas, xmax = haut), linewidth = 0.5,
-                 position = position_dodge(width = 0.65, reverse = TRUE)) +
-  geom_point(size = 2.6, stroke = 0.6, fill = SURFACE,
-             position = position_dodge(width = 0.65, reverse = TRUE)) +
-  scale_colour_manual(values = couleurs) +
-  scale_shape_manual(values = c(16, 18, 15, 17)) +
-  scale_x_continuous(labels = \(x) pct_fr(x, 1), limits = c(0, NA), expand = expansion(c(0, 0.04))) +
-  labs(x = "part des élèves de 3ᵉ", y = NULL,
-       caption = src("Sources : ASS-NC, enquête BDMC 2022 (n = 2 481), data.gouv.nc, Licence Ouverte v2.0 ; ",
-                        "OFDT, EnCLASS 2021, note sur les élèves de 3ᵉ (n = 1 972, 214, 190).\n",
-                        "Traits : intervalle de confiance à 95 % (Wilson), sans doute trop étroit pour les échantillons ",
-                        "en grappes de l'OFDT.")) +
-  guides(colour = guide_legend(nrow = 1), shape = guide_legend(nrow = 1)) +
-  theme_bdmc() + theme(panel.grid.major.y = element_blank())
+#| label: fig-organisation
+#| fig-cap: "Organisation du projet : rôles de la cheffe de projet, de Claude Code et de ses agents"
+#| fig-height: 3.9
+humain <- "#fbe3d6"; ia <- "#d9e7f8"; agent <- "#eef4fc"; outil <- "#f3f2ee"
+b <- bind_rows(
+  tibble(x = 8, y = 9.1, w = 6.2, h = 1.35, fond = humain, titre = "Maud Granger · cheffe de projet",
+         detail = "objectifs, axes d'analyse, validation\nde chaque livrable, décision de publier"),
+  tibble(x = 8, y = 6.55, w = 6.2, h = 1.35, fond = ia, titre = "Claude Code (Anthropic) · contributeur principal",
+         detail = "code, base de données, recherche de sources,\nrédaction, propositions"),
+  tibble(x = c(1.7, 4.85, 8, 11.15, 14.3), y = 3.75, w = 2.95, h = 1.75, fond = agent,
+         titre = c("relecteur-analyse", "auditeur-securite", "agents de recherche", "lecteur naïf",
+                   "professeur MIAGE M2"),
+         detail = c("vérifie chiffres et\ncomparabilité avant\nlivraison", "secrets et données\nsensibles avant\nGitHub et Kaggle",
+                    "sources externes,\nlecture des PDF", "avis d'un\nnon-spécialiste\nsur le rapport",
+                    "évaluation du\ntravail (M2)")),
+  tibble(x = c(1.7, 4.85, 8, 11.15, 14.3), y = 0.75, w = 2.95, h = 1.15, fond = outil,
+         titre = c("data.gouv.nc", "bdmc.duckdb", "GitHub", "Kaggle", "PDF Quarto"),
+         detail = c("sources ouvertes", "base, 49 indicateurs", "versions, issues", "notebook, article",
+                    "rapports"))
+)
+ggplot() +
+  annotate("segment", x = 7.3, xend = 7.3, y = 8.42, yend = 7.25, arrow = fleche, colour = INK2, linewidth = 0.4) +
+  annotate("segment", x = 8.7, xend = 8.7, y = 7.25, yend = 8.42, arrow = fleche, colour = INK2, linewidth = 0.4) +
+  annotate("text", x = 7.15, y = 7.83, label = "consignes, validations", hjust = 1, size = 2.3, colour = INK2,
+           family = POLICE) +
+  annotate("text", x = 8.85, y = 7.83, label = "propositions, alertes", hjust = 0, size = 2.3, colour = INK2,
+           family = POLICE) +
+  annotate("segment", x = 8, xend = c(1.7, 4.85, 8, 11.15, 14.3), y = 5.87, yend = 4.65, arrow = fleche,
+           colour = "#2a78d6", linewidth = 0.35) +
+  annotate("text", x = 0.3, y = 5.55, label = "délègue une tâche,\nreçoit un rapport", hjust = 0, size = 2.3,
+           colour = "#2a78d6", family = POLICE, lineheight = 0.9) +
+  annotate("segment", x = 11.1, xend = 16.15, y = 6.55, yend = 6.55, colour = INK2, linewidth = 0.4) +
+  annotate("segment", x = 16.15, xend = 16.15, y = 6.55, yend = 0.75, colour = INK2, linewidth = 0.4) +
+  annotate("segment", x = 16.15, xend = 15.85, y = 0.75, yend = 0.75, arrow = fleche, colour = INK2, linewidth = 0.4) +
+  annotate("text", x = 16.3, y = 3.75, label = "construit\net publie", hjust = 0, size = 2.3, colour = INK2,
+           family = POLICE, lineheight = 0.9) +
+  annotate("text", x = 0.2, y = 2.0, label = "Outils et livrables", hjust = 0, size = 2.4, fontface = "italic",
+           colour = MUTED, family = POLICE) +
+  boite(b) +
+  scale_fill_identity() +
+  coord_cartesian(xlim = c(0.1, 17.6), ylim = c(0.1, 9.85), expand = FALSE) +
+  theme_void(base_family = POLICE) + theme(plot.background = element_rect(fill = SURFACE, colour = NA))
 ```
 
-**Lecture.** Les points d'une même ligne se comparent. Seuls les grands écarts se lisent, et surtout face à la
-métropole : La Réunion et la Guyane reposent sur environ 200 élèves chacune. Plusieurs différences d'enquête pèsent :
+Le cadre de travail est écrit et versionné : des règles (style de code, conventions de données, contrôles avant
+livraison, versionnage, suivi des issues), deux procédures automatisées (publication sur Kaggle, publication d'une
+version), et une règle de fond : **chaque chiffre cité est vérifié par une requête, jamais estimé**.
 
-- un an sépare les deux enquêtes, et 2021 suit les restrictions sanitaires ;
-- le tabac de BDMC inclut le tabac roulé et le cigare ;
-- BDMC interroge les élèves plus tôt dans leur année de 3ᵉ, ce qui tend plutôt à sous-estimer ses niveaux ;
-- la formulation exacte des questions diffère d'une enquête à l'autre.
+Du 27 octobre au 17 novembre 2026, le projet compte 24 commits, 7 issues GitHub et 5 versions publiées (v0.1.0 à
+v0.5.0, @fig-chronologie). Il produit :
 
-En 2022, la province Sud dépasse nettement la métropole sur le tabac (26,2 % contre 10,2 %), le cannabis (14,4 %
-contre 3,9 %) et la cigarette électronique (60,3 % contre 34,2 %). Sur l'alcool, les deux niveaux sont proches
-(32,0 % et 31,8 %). L'écart du cannabis se retrouve en 2025 : 10,1 % en province Sud contre 3,3 % en 3ᵉ dans
-l'[Hexagone en 2024](https://www.ofdt.fr/sites/ofdt/files/2026-03/note-enclass-2026.pdf) (EnCLASS 2024, étiquette de la
-figure 9). Comme BDMC interroge plus tôt dans l'année, ses niveaux pourraient être sous-estimés, sans que l'effet
-soit chiffrable. Les écarts sur le tabac, le cannabis et la cigarette électronique n'en seraient que plus nets, et
-l'alcool pourrait être au même niveau ou un peu plus haut qu'en métropole.
+- `bdmc.duckdb`, une base qui réunit les deux éditions de l'enquête et 49 indicateurs harmonisés ;
+- un notebook d'exploration et un article d'analyse sur Kaggle (Python, Plotly), privés à ce jour ;
+  l'article est appelé à devenir public ;
+- un rapport d'analyse en PDF (R, ggplot2, Quarto) aux mêmes chiffres que l'article \[[3](#src-3)\].
 
-**Et à 17 ans ?** L'enquête ESCAPAD de l'OFDT est la seule à interroger les jeunes de 17 ans en
-Nouvelle-Calédonie et dans l'Hexagone, mais pas la même année : 2023 en Nouvelle-Calédonie (360 jeunes), 2022
-dans l'Hexagone ([note OFDT, tableau 6](https://www.ofdt.fr/sites/ofdt/files/2025-08/note-drom-escapad-2025.pdf)).
-L'alcool au cours des 30 derniers jours y vaut 65,1 % en Nouvelle-Calédonie contre 58,6 % dans l'Hexagone, et le
-cannabis 29,2 % contre 13,9 % ; l'OFDT juge ces deux écarts significatifs. En 3ᵉ, l'alcool n'est pas plus élevé
-en province Sud ; à 17 ans, il l'est. Cela suggère que l'alcool progresse plus vite entre 14 et 17 ans en
-Nouvelle-Calédonie, à moins que le calendrier scolaire n'explique l'écart en 3ᵉ ou que l'année d'écart entre les
-deux collectes n'explique celui à 17 ans. Ce n'est qu'une hypothèse : ce ne sont ni les mêmes
-jeunes, ni la même enquête, ni le même territoire (toute la Nouvelle-Calédonie à 17 ans).
+Tout est reproductible : le dépôt GitHub du projet (privé, accessible sur demande) contient les scripts qui
+téléchargent les fichiers sources sur data.gouv.nc, construisent et contrôlent la base, puis régénèrent l'article
+et les rapports. Le partage des rôles est le suivant.
 
-**Dans le Pacifique français**, le seul tableau publié porte sur des tranches d'âge plus larges, sans la 3ᵉ
-([rapport du Baromètre Santé Jeune 2025](https://data.gouv.nc/api/explore/v2.1/catalog/datasets/bsj-2025/attachments/barometresantejeune25_1pdf),
-ASS-NC). Ces chiffres situent le contexte et ne se comparent pas directement à la 3ᵉ de la province Sud.
-
-| % | Nouvelle-Calédonie (13-18 ans, 2025) | Polynésie française (13-17 ans, 2024) | Wallis-et-Futuna (13-17 ans, 2023) |
-|---|---|---|---|
-| Tabac, 30 jours | 24 | 14 | 44 |
-| Alcool, 30 jours | 29 | 34 | 47 |
-| Cannabis, vie entière | 28 | 24 | 7 |
-
-*Source : rapport BSJ 2025, p. 56 (tabac), 69 (alcool) et 83 (cannabis), qui reprend les enquêtes GSHS de
-l'OMS pour la Polynésie et Wallis.*
-
-## Repère ONU : l'alcool consommé par les adultes (cible 3.5)
+| La cheffe de projet a décidé ou vérifié | Claude Code et ses agents ont produit |
+|-------------------------------------------|-------------------------------------------|
+| le sujet, les trois thèmes et les axes de l'article | l'exploration des données et des propositions d'axes |
+| le choix des livrables (Kaggle, puis un PDF en R sur suggestion du professeur) | le code (Python, SQL, R) et la base `bdmc.duckdb` |
+| la validation de chaque version et de chaque publication | la recherche et la lecture des sources, la rédaction |
+| la décision après l'incident Kaggle (supprimer puis recréer le dataset) | les contrôles automatiques et les relectures par agents |
+| la relecture des rendus et les demandes de corrections (figures, page de garde, sources) | les corrections et les nouvelles versions |
 
 ```{r}
-#| label: fig-alcool-onu
-#| fig-cap: "Alcool pur consommé par habitant de 15 ans ou plus, 2010-2024 (indicateur ODD 3.5.2)"
-#| fig-height: 3.4
-noms <- c("New Caledonia" = "Nouvelle-Calédonie", "France" = "France", "Réunion" = "La Réunion",
-          "Martinique" = "Martinique", "French Polynesia" = "Polynésie française",
-          "New Zealand" = "Nouvelle-Zélande", "World" = "Monde")
-a <- N("onu_sdg_extrait.csv") |>
-  filter(serie == "SH_ALC_CONSPT", sexe == "BOTHSEX", annee >= 2010, zone %in% names(noms)) |>
-  mutate(zone = noms[zone], nc = zone == "Nouvelle-Calédonie")
-fin <- a |> filter(annee == max(annee)) |> mutate(y_etiq = etaler(valeur, 0.62))
-ggplot(a, aes(annee, valeur, group = zone)) +
-  geom_line(data = filter(a, !nc), colour = AXIS, linewidth = 0.6) +
-  geom_line(data = filter(a, nc), colour = EDITION[["2025"]], linewidth = 1.1) +
-  geom_point(data = filter(fin, nc), colour = EDITION[["2025"]], size = 2.2) +
-  geom_segment(data = fin, aes(x = annee + 0.1, xend = annee + 0.45, y = valeur, yend = y_etiq),
-               colour = AXIS, linewidth = 0.3) +
-  geom_text(data = fin, aes(x = annee + 0.55, y = y_etiq,
-                            label = paste0(zone, "  ", format(round(valeur, 1), decimal.mark = ","))),
-            hjust = 0, size = 2.9, family = POLICE,
-            colour = ifelse(fin$nc, EDITION[["2025"]], INK2), fontface = ifelse(fin$nc, "bold", "plain")) +
-  scale_x_continuous(breaks = seq(2010, 2024, 2), expand = expansion(c(0.01, 0.32))) +
-  scale_y_continuous(limits = c(0, NA), expand = expansion(c(0, 0.05))) +
-  labs(x = NULL, y = "litres d'alcool pur par habitant de 15 ans ou plus",
-       caption = src("Source : ONU, base mondiale des indicateurs ODD, indicateur 3.5.2, série SH_ALC_CONSPT ",
-                        "(estimations modélisées par l'OMS, GISAH), extraite le 8 novembre 2026.\n",
-                        "Valeurs 2024 identiques à 2023 pour tous ces territoires : estimation reportée probable. ",
-                        "Adultes, pas élèves : repère de contexte, pas comparaison.")) +
-  theme_bdmc() + theme(panel.grid.major.x = element_blank())
+#| label: fig-chronologie
+#| fig-cap: "Chronologie du projet : versions publiées et incident Kaggle"
+#| fig-height: 2.3
+j <- function(d) as.Date(d)
+ev <- tribble(
+  ~date, ~niveau, ~etiquette, ~type,
+  "2026-10-27", 1, "v0.1.0 · phase exploratoire", "version",
+  "2026-10-27", -1, "v0.2.0 · base visible", "version",
+  "2026-11-02", 1.9, "incident : dataset Kaggle\nrendu public quelques minutes", "incident",
+  "2026-11-02", 1, "v0.3.0 · limites et libellés", "version",
+  "2026-11-02", -1, "v0.4.0 · article d'étude, ODD", "version",
+  "2026-11-16", 1, "v0.5.0 · article final", "version",
+  "2026-11-17", -1, "rapport d'exercice", "rapport"
+) |> mutate(date = j(date))
+coul <- c(version = "#2a78d6", incident = "#e34948", rapport = "#eb6834")
+ggplot(ev) +
+  annotate("segment", x = j("2026-10-25"), xend = j("2026-11-20"), y = 0, yend = 0, colour = AXIS, linewidth = 0.6) +
+  geom_segment(aes(x = date, xend = date, y = 0, yend = niveau * 0.85, colour = type), linewidth = 0.35) +
+  geom_point(aes(date, 0, colour = type), size = 2.6) +
+  geom_label(aes(date, niveau, label = etiquette, colour = type), size = 2.35, family = POLICE, label.size = 0.25,
+             fill = SURFACE, lineheight = 0.9, label.padding = unit(2.5, "pt")) +
+  scale_colour_manual(values = coul, guide = "none") +
+  scale_x_date(breaks = j(c("2026-10-27", "2026-11-02", "2026-11-09", "2026-11-16")),
+               labels = c("27 oct.", "2 nov.", "9 nov.", "16 nov."), expand = expansion(add = c(3, 3))) +
+  scale_y_continuous(limits = c(-1.5, 2.5)) +
+  labs(x = NULL, y = NULL) +
+  theme_bdmc(8.5) + theme(panel.grid = element_blank(), panel.grid.major = element_blank(), axis.text.y = element_blank())
 ```
 
-**Lecture.** Selon ces estimations de l'OMS, les adultes de Nouvelle-Calédonie consomment moins d'alcool pur que
-ceux de France et des DROM représentés : 8,19 litres en 2024, contre 11,19 en France et 10,55 à La Réunion ; elle
-était de 10,32 litres en 2010. Cela va dans le sens du constat en 3ᵉ, où l'alcool n'est pas plus élevé qu'en
-métropole, mais ne dit rien des élèves : populations, mesures et années diffèrent. C'est le seul indicateur ODD de la
-base de l'ONU qui touche aux consommations pour la Nouvelle-Calédonie.
+Ce rapport-ci ne refait pas l'analyse : il en tire les leçons.
 
-# Écrans
+::: {.callout-note}
+## L'IA propose, la cheffe de projet décide
 
-*Repère ODD : aucun indicateur ODD ne porte sur les écrans. Le thème ne se rattache qu'à la santé mentale
-(cible 3.4), comme contexte.*
+L'IA propose et exécute, la cheffe de projet décide. Chaque chiffre est vérifié par une requête, chaque livrable
+est relu par un agent avant d'être publié, et chaque publication reste privée tant qu'elle n'a pas été validée.
+:::
 
-BDMC a posé pour la première fois en 2025 deux questions sur le temps d'écran par jour, un jour de cours (SD1) et un
-jour de week-end ou de vacances (SD2). Elles n'existent pas en 2022 : aucune évolution n'est mesurable.
+## Une démarche en cercles
 
-## Près d'un quart des élèves déclarent 6 heures ou plus d'écran un jour de cours
+Pour savoir si les élèves de la province Sud ont des comportements habituels ou non, nous avons cherché à les
+comparer à des jeunes de plus en plus éloignés : six cercles, du territoire au monde (@fig-cercles). On pouvait
+s'attendre à ce que la comparaison se dégrade avec la distance ; ce n'est pas ce que nous avons trouvé. Les sections
+suivantes parcourent les cercles un par un.
 
 ```{r}
-#| label: fig-ecrans
-#| fig-cap: "Temps d'écran déclaré par les élèves de 3ᵉ en 2025, selon le genre"
-#| fig-height: 4.2
-classes <- list(
-  # Réponses ponctuelles du questionnaire (« Moins d'1h », « 1h », « 2h »…) : les classes reprennent ces réponses.
-  SD1 = c("Moins d'1h" = "Moins d'1 h ou 1 h", "1h" = "Moins d'1 h ou 1 h", "2h" = "2 h ou 3 h", "3h" = "2 h ou 3 h",
-          "4h" = "4 h ou 5 h", "5h" = "4 h ou 5 h", "6h ou plus" = "6 h ou plus"),
-  SD2 = c("Moins de 2h" = "Moins de 4 h", "2h à 4h" = "Moins de 4 h", "4h à 6h" = "4 à 8 h",
-          "6h à 8h" = "4 à 8 h", "8h à 10h" = "8 à 10 h", "Plus de 10h" = "Plus de 10 h"))
-e <- D("ecrans_2025.csv") |>
-  mutate(classe = unname(ifelse(question == "SD1", classes$SD1[modalite], classes$SD2[modalite]))) |>
-  group_by(question, genre, classe) |> summarise(n = sum(n), .groups = "drop") |>
-  group_by(question, genre) |> mutate(p = n / sum(n), tot = sum(n)) |> ungroup() |>
-  mutate(genre = paste0(genre, "s (", nb_fr(tot), ")"))
-barres <- function(q, titre) {
-  d <- filter(e, question == q) |> mutate(classe = factor(classe, unique(classes[[q]])))
-  ggplot(d, aes(p, genre, fill = classe)) +
-    geom_col(width = 0.66, colour = SURFACE, linewidth = 0.6, position = position_stack(reverse = TRUE)) +
-    geom_text(aes(label = ifelse(p >= 0.06, pct_fr(p, 1), ""), colour = as.integer(classe) >= 3),
-              position = position_stack(vjust = 0.5, reverse = TRUE), size = 2.8, family = POLICE) +
-    scale_fill_manual(values = SEQ4) +
-    scale_colour_manual(values = c(`FALSE` = INK, `TRUE` = "white"), guide = "none") +
-    scale_x_continuous(labels = NULL, expand = c(0, 0)) +
-    labs(subtitle = titre, x = NULL, y = NULL) +
-    guides(fill = guide_legend(nrow = 1)) +
-    theme_bdmc() + theme(panel.grid = element_blank(), plot.subtitle = element_text(colour = INK, face = "bold"),
-                         legend.position = "top", legend.justification = "left", legend.key.size = unit(9, "pt"))
+#| label: fig-cercles
+#| fig-cap: "Six cercles de comparaison, de la province Sud au monde"
+#| fig-height: 2.9
+cercle <- function(r, id, n = 240) {
+  t <- seq(0, 2 * pi, length.out = n)
+  tibble(id = id, x = r * cos(t), y = r * sin(t))
 }
-barres("SD1", "Jours de cours : temps d'écran par jour") /
-  barres("SD2", "Week-end et vacances : temps d'écran par jour") +
-  plot_annotation(caption = src("Source : ASS-NC, enquête BDMC 2025, questions SD1 et SD2, élèves ayant répondu ",
-                                "« fille » ou « garçon » (effectifs entre parenthèses ; 13 « autre » et 13 non-réponses ",
-                                "écartés). Temps déclaré par l'élève, non mesuré. Question non posée en 2022 : aucune ",
-                                "évolution n'est mesurable."),
-                  theme = theme_bdmc())
+rings <- tibble(r = 1:6, nom = c("1 · Province Sud (BDMC)", "2 · Nouvelle-Calédonie (Baromètre Santé Jeune)",
+                                 "3 · Pacifique français (enquêtes OMS)", "4 · Outre-mer (OFDT)",
+                                 "5 · France hexagonale (OFDT, HBSC)", "6 · Monde (HBSC, base ODD de l'ONU)"),
+                fond = c("#eb6834", "#f2a07a", "#f7c9b0", "#dfe8f4", "#c9d9ee", "#b3c9e6"))
+poly <- bind_rows(lapply(6:1, \(r) cercle(r, r))) |>
+  mutate(id = factor(id, 6:1))  # le plus grand cercle d'abord, donc derrière
+ggplot() +
+  geom_polygon(data = poly, aes(x, y, group = id, fill = id), colour = SURFACE, linewidth = 0.8) +
+  geom_text(data = rings, aes(0, r - 0.5, label = nom), size = c(2.5, 2.4, 2.4, 2.4, 2.4, 2.4), family = POLICE,
+            colour = c("white", INK, INK, INK, INK, INK), fontface = c("bold", rep("plain", 5))) +
+  scale_fill_manual(values = setNames(rings$fond, rings$r), guide = "none") +
+  coord_fixed(xlim = c(-6.1, 6.1), ylim = c(-1.2, 6.1), expand = FALSE) +
+  theme_void(base_family = POLICE) + theme(plot.background = element_rect(fill = SURFACE, colour = NA))
 ```
 
-**Lecture.** Chaque barre totalise 100 %. Plus la couleur est foncée, plus le temps d'écran déclaré est long. Les
-classes n'ont pas la même largeur dans les deux panneaux : les teintes ne se comparent pas d'un panneau à l'autre.
-Sur l'ensemble des répondants de 2025, 24,2 % déclarent 6 heures d'écran ou plus un jour de cours, et 78,5 % au
-moins 2 heures. L'écart entre filles et garçons sur la classe « 6 h ou plus » (25 % contre 23 %) n'est pas
-significatif : son intervalle de confiance à 95 % contient 0.
+# Premier cercle : la province Sud vue par BDMC
 
-BDMC ne mesure pas l'usage problématique des réseaux sociaux. Pour situer la Nouvelle-Calédonie, on passe par le
-Baromètre Santé Jeune (BSJ) 2025 de l'ASS-NC, qui utilise la même échelle que l'enquête internationale HBSC
-coordonnée par l'OMS : la *Social Media Disorder Scale*, neuf questions en oui ou non, avec un usage dit
-problématique à partir de six « oui ».
+## Ce que l'enquête permet
 
-## Usage problématique des réseaux sociaux : proche de la moyenne des pays HBSC
+BDMC invite tous les élèves de 3ᵉ de la province Sud : 2 481 ont répondu en 2022, 2 411 en 2025. Le taux de
+participation n'est pas publié. Sur nos trois thèmes, l'enquête donne des résultats nets \[[3](#src-3)\] :
+
+- **Consommations** : en 2022, 26,2 % des élèves ont fumé du tabac dans le mois, 14,4 % ont consommé du cannabis
+  dans le mois et 60,3 % ont déjà essayé la cigarette électronique ; 32,0 % ont bu de l'alcool dans le mois.
+- **Écrans** : en 2025, 24,2 % des élèves déclarent 6 heures d'écran ou plus un jour de cours.
+- **Bien-être et violences** : en 2025, 29,4 % des élèves sont d'accord avec la phrase « J'ai parfois envie de me
+  faire du mal ». Chez les filles, cette part est de 27,7 % sans violence subie, contre 71,0 % avec 3 ou 4 types de
+  violences. C'est une corrélation, pas une causalité : l'enquête interroge chaque élève une seule fois et ne dit
+  pas ce qui vient en premier, la violence subie ou le mal-être.
+
+Chaque chiffre a sa marge d'erreur, calculée sur l'effectif de répondants (intervalle de confiance à 95 %, méthode
+de Wilson, par le script `scripts/marges_exercice.py`). Elle est d'environ 2 points pour l'ensemble des élèves, mais
+atteint 8 points pour le petit groupe des filles exposées à 3 ou 4 types de violences. Ces intervalles supposent un
+tirage simple : sans pondération ni prise en compte des élèves d'une même classe, ils sont sans doute un peu trop
+étroits.
+
+| chiffre cité | valeur | intervalle à 95 % | répondants |
+|--------------------------------------------------|----------|------------------|--------------|
+| tabac dans le mois (2022) | 26,2 % | 24,5 à 28,0 % | 2 481 |
+| alcool dans le mois (2022) | 32,0 % | 30,2 à 33,9 % | 2 481 |
+| cannabis dans le mois (2022) | 14,4 % | 13,1 à 15,8 % | 2 481 |
+| cigarette électronique déjà essayée (2022) | 60,3 % | 58,3 à 62,2 % | 2 481 |
+| 6 heures d'écran ou plus un jour de cours (2025) | 24,2 % | 22,5 à 25,9 % | 2 398 |
+| « envie de me faire du mal » (2025) | 29,4 % | 27,7 à 31,3 % | 2 408 |
+| filles sans violence subie (2025) | 27,7 % | 24,1 à 31,7 % | 534 |
+| filles avec 3 ou 4 types de violences (2025) | 71,0 % | 62,4 à 78,2 % | 124 |
+
+## Deux éditions qui ne se superposent pas
+
+Comparer 2022 et 2025 a demandé un vrai travail d'**interopérabilité**, alors que les deux fichiers viennent du
+même producteur (@fig-editions).
+
+- **Deux structures différentes.** Le fichier 2022 compte 369 colonnes aux noms longs (`cs1_genre`, `cs2_age`…) ;
+  celui de 2025 en compte 209, nommées par code de question (`CS1`, `CS2`…).
+- **Un dictionnaire incomplet.** Pour 35 libellés de réponses de 2025, la signification a dû être déduite du
+  fichier 2022, faute de documentation.
+- **Des erreurs à corriger** : un code de question mal saisi (`VS15b` au lieu de `VSC15b`), une colonne `VF4b` en
+  double, un code de réponse non documenté.
+- **Des questions qui changent.** Sur 49 indicateurs harmonisés, 22 sont identiques, 21 ont dû être recodés,
+  5 ont un libellé modifié, et 1 n'existe qu'en 2025. Le temps d'écran, l'estime de soi et le bien-être ne sont
+  posés qu'en 2025 : aucune évolution n'est mesurable sur ces sujets.
 
 ```{r}
-#| label: fig-smds
-#| fig-cap: "Part des jeunes en usage problématique des réseaux sociaux (au moins 6 symptômes sur 9, échelle SMDS)"
-#| fig-height: 4.8
-s <- N("smds_comparaison.csv") |>
-  mutate(panneau = factor(paste0(territoire, "\n", source),
-                          c("Nouvelle-Calédonie\nBSJ 2025 (ASS-NC)", "France\nHBSC 2022 (OMS Europe)",
-                            "Moyenne HBSC\nHBSC 2022 (OMS Europe)")),
-         sexe = factor(c(Fille = "Filles", "Garçon" = "Garçons", Ensemble = "Ensemble")[sexe],
-                       c("Filles", "Garçons", "Ensemble")),
-         age = factor(age, rev(c("10-12 ans", "13-15 ans", "16-18 ans", "10-18 ans", "11 ans", "13 ans", "15 ans"))),
-         p = valeur_pct / 100, lab = sub(".", ",", as.character(valeur_pct), fixed = TRUE)) |>
-  group_by(panneau, age) |> mutate(par_sexe = n() > 1, droite = max(p)) |> ungroup()
-cs <- c(Filles = GENRE[["Fille"]], "Garçons" = GENRE[["Garçon"]], Ensemble = INK2)
-# Étiquettes : filles au-dessus, garçons en dessous, ensemble à droite de la ligne quand le sexe est détaillé.
-ggplot(s, aes(p, age, colour = sexe, shape = sexe)) +
-  geom_line(aes(group = age), colour = AXIS, linewidth = 0.5) +
-  geom_point(size = 2.6) +
-  geom_text(data = filter(s, sexe == "Filles" | (sexe == "Ensemble" & !par_sexe)), aes(label = lab),
-            size = 2.6, family = POLICE, nudge_y = 0.34, show.legend = FALSE) +
-  geom_text(data = filter(s, sexe == "Garçons"), aes(label = lab),
-            size = 2.6, family = POLICE, nudge_y = -0.34, show.legend = FALSE) +
-  geom_text(data = filter(s, sexe == "Ensemble" & par_sexe), aes(x = droite + 0.006, label = paste("ensemble", lab)),
-            size = 2.6, family = POLICE, hjust = 0, show.legend = FALSE) +
-  facet_grid(rows = vars(panneau), scales = "free_y", space = "free_y", switch = "y") +
-  scale_colour_manual(values = cs) +
-  scale_shape_manual(values = c(16, 16, 18)) +
-  scale_x_continuous(labels = \(x) pct_fr(x, 1), limits = c(0, 0.2), expand = expansion(c(0, 0.02))) +
-  labs(x = "part des jeunes interrogés", y = NULL,
-       caption = src("Sources : ASS-NC, Baromètre Santé Jeune 2025, rapport (10-18 ans, toute la Nouvelle-Calédonie) ; ",
-                     "OMS Europe, HBSC 2021/2022, vol. 6, annexe p. 26-27 (élèves de 11, 13 et 15 ans ; moyenne de ",
-                     "44 pays et régions). Valeurs publiées, sans intervalle de confiance.")) +
-  theme_bdmc() +
-  theme(strip.placement = "outside", strip.text.y.left = element_text(angle = 0, hjust = 1, face = "bold", colour = INK),
-        panel.grid.major.y = element_blank(), panel.spacing.y = unit(10, "pt"))
+#| label: fig-editions
+#| fig-cap: "Deux éditions de BDMC, deux structures : colonnes des fichiers et indicateurs harmonisés"
+#| fig-height: 2.2
+col <- tibble(fichier = factor(c("2022", "2025"), c("2025", "2022")), n = c(369, 209))
+p1 <- ggplot(col, aes(n, fichier, fill = fichier)) +
+  geom_col(width = 0.6) +
+  geom_text(aes(label = paste(n, "colonnes")), hjust = -0.08, size = 2.7, family = POLICE, colour = INK2) +
+  scale_fill_manual(values = EDITION, guide = "none") +
+  scale_x_continuous(limits = c(0, 560), breaks = NULL) +
+  labs(subtitle = "Colonnes du fichier source", x = NULL, y = NULL) +
+  theme_bdmc(8.5) + theme(panel.grid = element_blank(), panel.grid.major = element_blank())
+ind <- tibble(niveau = factor(c("identiques", "recodés", "libellé modifié", "2025 seulement"),
+                              c("identiques", "recodés", "libellé modifié", "2025 seulement")),
+              n = c(22, 21, 5, 1))
+p2 <- ggplot(ind, aes(n, "49 indicateurs", fill = niveau)) +
+  geom_col(width = 0.6, colour = SURFACE, linewidth = 0.5, position = position_stack(reverse = TRUE)) +
+  geom_text(aes(label = n), position = position_stack(vjust = 0.5, reverse = TRUE), size = 2.7, family = POLICE,
+            colour = c("white", "white", INK, INK)) +
+  scale_fill_manual(values = c("#104281", "#2a78d6", "#86b6ef", "#cfe0f8")) +
+  scale_x_continuous(breaks = NULL) +
+  guides(fill = guide_legend(nrow = 2)) +
+  labs(subtitle = "Indicateurs harmonisés entre les deux éditions", x = NULL, y = NULL) +
+  theme_bdmc(8.5) + theme(panel.grid = element_blank(), panel.grid.major = element_blank(),
+                          legend.position = "bottom", legend.justification = "left")
+p1 + p2 + plot_layout(widths = c(1, 1.5))
 ```
 
-**Lecture.** Chaque ligne est un groupe d'âge ; les points violets sont les filles, les verts les garçons, les
-losanges l'ensemble. Un usage est dit problématique à partir de 6 « oui » sur les 9 questions de l'échelle SMDS.
-Les trois blocs utilisent la même échelle, mais ni les mêmes âges ni la même année (2025 contre 2022) : ce sont
-des valeurs publiées, sans intervalle de confiance, à lire comme un ordre de grandeur et non comme un
-classement.
+Ces corrections sont faites dans le script de construction de la base, jamais dans les fichiers sources, pour
+qu'elles restent traçables.
 
-Chez les 13-15 ans calédoniens, 14 % sont en usage problématique, un peu au-dessus de la moyenne HBSC à 13 ans
-(12 %) et à 15 ans (11 %) : un écart de 2 à 3 points, non testable sans intervalles. À 13 ans, la France compte
-14 % des filles et 8 % des garçons. Pour les 10-18 ans calédoniens, les valeurs des filles et des garçons sont
-proches (13 % et 12 % ; 12,5 % pour l'ensemble d'après une figure du rapport, 12 % dans son texte), alors que
-HBSC publie un écart net à 13 et 15 ans (16 % contre 9 %, 14 % contre 8 % en moyenne). Les tranches d'âge
-n'étant pas les mêmes, on ne peut pas dire que l'écart entre filles et garçons est plus faible en Nouvelle-
-Calédonie.
+::: {.callout-note}
+## Un même producteur, deux fichiers difficiles à rapprocher
 
-Les deux enquêtes interrogent des élèves en classe, en 2025 pour le BSJ et en 2022 pour HBSC. Aucun des deux
-rapports ne précise si le pourcentage porte sur tous les élèves ou sur les seuls utilisateurs de réseaux
-sociaux. Les 16-18 ans calédoniens n'ont pas d'équivalent HBSC. Les élèves de 3ᵉ de la province Sud (14-15 ans)
-tombent dans la tranche 13-15 ans du BSJ, mais celle-ci couvre toute la Nouvelle-Calédonie et d'autres classes :
-le rattachement reste indicatif, et BDMC ne pose pas ces questions. Le CSV ouvert du BSJ ne reproduit pas
-exactement les chiffres publiés : seuls ceux-ci sont repris.
+Entre 2022 et 2025, l'enquête change de structure (369 puis 209 colonnes) et 21 indicateurs sur 49 doivent être
+recodés. Sans dictionnaire publié, chaque utilisateur doit refaire ce travail.
+:::
 
-# Bien-être et violences
+# Deuxième cercle : le reste de la Nouvelle-Calédonie
 
-*Repères ODD : cible 3.4 (santé mentale) pour le bien-être ; cibles 4.a (cadre scolaire sûr) et 16.1 (réduire les
-violences) pour les violences.*
+BDMC ne couvre que la province Sud. Pour savoir si ses chiffres sont « normaux » à l'échelle du pays, il faudrait
+les mêmes mesures en province Nord et aux îles Loyauté. Elles n'existent pas.
 
-BDMC n'utilise qu'une échelle standard de bien-être, celle d'estime de soi de Rosenberg. Ses autres questions sont
-des phrases auxquelles l'élève dit adhérer ou non. En 2025, sur 2 408 élèves, 73,3 % sont plutôt ou tout à fait
-d'accord avec « Je me sens utile ; je suis satisfait(e) de ma vie », et 29,4 % avec « J'ai parfois envie de me faire
-du mal ». Ces questions ne sont posées qu'en 2025 : elles ne se comparent pas à 2022. Elles prennent leur sens quand
-on les croise avec les violences subies.
-
-## Le bien-être est plus bas quand les violences se cumulent
+La seule enquête qui couvre tout le pays est le **Baromètre Santé Jeune 2025** de l'ASS-NC \[[4](#src-4)\] : 10-18 ans,
+collèges et lycées des trois provinces. C'est une source précieuse, et ses microdonnées sont elles aussi ouvertes.
+Elle publie même quelques chiffres par province (@fig-provinces). Selon le rapport, la part des jeunes qui passent
+au moins 2 heures par jour devant un écran sur leur temps libre, assis ou allongés, était de 72 % en 2019 et de
+78 % en 2025 en province Sud, de 53 % et 63 % en province Nord, de 45 % et 56 % aux îles Loyauté (p. 151). L'enquête
+repose sur 1 553 élèves en province Sud, 1 176 en province Nord et 892 aux îles Loyauté, avec un sur-échantillonnage
+des deux dernières (p. 16 et 20). Selon l'ASS-NC, les écarts entre provinces en 2025 sont significatifs
+(p < 0,001) ; les évolutions depuis 2019 par province sont publiées sans test.
 
 ```{r}
-#| label: fig-bienetre
-#| fig-cap: "Estime de soi et envie de se faire du mal selon le nombre de types de violences subies, 2025"
-#| fig-height: 3.4
-nbl <- c("Aucune", "1 type", "2 types", "3 ou 4 types")
-b <- D("bienetre_violences_2025.csv") |>
-  mutate(x = factor(nbl[nb_violences + 1], nbl), genre = paste0(genre, "s"),
-         se = 1.96 * score_et / sqrt(n_score), p = k_mal_soi / n_mal_soi,
-         wilson(k_mal_soi, n_mal_soi))
-cg <- setNames(unname(GENRE), c("Filles", "Garçons"))
-etiq <- function(d, y) geom_text(data = filter(d, x == "3 ou 4 types"), aes(x = x, y = {{ y }}, label = genre),
-                                 hjust = 0, nudge_x = 0.12, size = 2.9, family = POLICE, fontface = "bold")
-p1 <- ggplot(b, aes(x, score_moyen, colour = genre, group = genre)) +
-  geom_line(linewidth = 0.7) +
-  geom_linerange(aes(ymin = score_moyen - se, ymax = score_moyen + se), linewidth = 0.5) +
-  geom_point(size = 2.2) + etiq(b, score_moyen) +
-  scale_y_continuous(limits = c(20, 32)) +
-  labs(subtitle = "Score moyen d'estime de soi\n(Rosenberg, de 10 à 40)", x = NULL, y = NULL)
-p2 <- ggplot(b, aes(x, p, colour = genre, group = genre)) +
-  geom_line(linewidth = 0.7) +
-  geom_linerange(aes(ymin = bas, ymax = haut), linewidth = 0.5) +
-  geom_point(size = 2.2) + etiq(b, p) +
-  scale_y_continuous(labels = \(x) pct_fr(x, 1), limits = c(0, NA)) +
-  labs(subtitle = "« J'ai parfois envie de me faire du mal »\n(plutôt ou tout à fait d'accord)", x = NULL, y = NULL)
-(p1 + p2) & scale_colour_manual(values = cg, guide = "none") &
-  scale_x_discrete(expand = expansion(add = c(0.3, 1))) &
-  theme_bdmc() & theme(plot.subtitle = element_text(colour = INK, face = "bold")) &
-  plot_annotation(caption = src("Types de violences subies en 12 mois : verbale, verbale en ligne, physique, sexuelle. ",
-                                   "Traits : intervalle de confiance à 95 %.\nSource : ASS-NC, enquête BDMC 2025, ",
-                                   "2 394 filles et garçons. Association observée une seule fois : pas un lien de cause."),
-                  theme = theme_bdmc())
+#| label: fig-provinces
+#| fig-cap: "Jeunes de 10-18 ans passant au moins 2 heures par jour devant un écran sur leur temps libre, par province (Baromètre Santé Jeune ; évolutions 2019-2025 non testées)"
+#| fig-height: 1.9
+pv <- tribble(~province, ~a2019, ~a2025,
+              "Province Sud", 72, 78, "Province Nord", 53, 63, "Îles Loyauté", 45, 56) |>
+  mutate(province = factor(province, rev(province)))
+ggplot(pv, aes(y = province)) +
+  geom_segment(aes(x = a2019 / 100, xend = a2025 / 100, yend = province), colour = AXIS, linewidth = 1.2) +
+  geom_point(aes(x = a2019 / 100), colour = MUTED, size = 3) +
+  geom_point(aes(x = a2025 / 100), colour = "#2a78d6", size = 3) +
+  geom_text(aes(x = a2019 / 100, label = paste(a2019, "%")), hjust = 1.35, size = 2.6, family = POLICE, colour = MUTED) +
+  geom_text(aes(x = a2025 / 100, label = paste(a2025, "%")), hjust = -0.35, size = 2.6, family = POLICE,
+            colour = "#2a78d6", fontface = "bold") +
+  annotate("text", x = c(0.45, 0.56), y = 3.45, label = c("2019", "2025"), size = 2.5, family = POLICE,
+           colour = c(MUTED, "#2a78d6")) +
+  scale_x_continuous(labels = \(x) pct_fr(x, 1), limits = c(0.38, 0.86)) +
+  scale_y_discrete(expand = expansion(add = c(0.5, 0.8))) +
+  labs(x = NULL, y = NULL, caption = src("Source : rapport du Baromètre Santé Jeune 2025 (ASS-NC), p. 151. Écarts entre provinces significatifs ",
+                     "en 2025 (p < 0,001) selon l'ASS-NC ; évolutions 2019-2025 par province publiées sans test.")) +
+  theme_bdmc(8.5) + theme(panel.grid.major.y = element_blank())
 ```
 
-**Lecture.** Chaque point est une moyenne ou une part, avec son intervalle de confiance à 95 %. L'axe du score est
-resserré entre 20 et 32 : le score possible va de 10 à 40. Chez les filles, le score d'estime de soi baisse globalement
-avec le nombre de violences, mais l'écart entre 1 et 2 types n'est pas significatif ; la part d'envie de se faire du
-mal, elle, augmente nettement à chaque palier. Chez les garçons, rien ne change entre 1 et 2 types, et seul le
-palier « 3 ou 4 types » se détache.
+Mais elle ne permet pas de situer BDMC :
 
-Chez les filles, 27,7 % de celles qui ne déclarent aucune violence sont d'accord avec « J'ai parfois envie de me
-faire du mal », contre 71,0 % de celles qui en déclarent 3 ou 4 types. Chez les garçons, ces parts sont de 13,8 % et
-42,3 %. L'enquête ne dit pas ce qui vient en premier : une violence peut abîmer le bien-être, et un mal-être peut
-aussi exposer davantage ou faire déclarer davantage.
+- **ni les mêmes âges** : 10-18 ans contre la seule 3ᵉ ;
+- **ni les mêmes questions** : temps libre seulement pour les écrans, « 30 derniers jours » pour certaines
+  violences quand BDMC demande « 12 mois » ;
+- **ni des données ouvertes fiables** : le fichier CSV ouvert ne reproduit pas exactement les chiffres publiés, et
+  la variable « comment te sens-tu » y vaut la même valeur pour tous les répondants. Seuls les chiffres du rapport
+  ont donc été cités.
 
-*Pour un élève concerné, en parler à un adulte de confiance ou à l'infirmerie du collège peut aider.*
+Ainsi, deux enquêtes publiques du même producteur, sur des adolescents en partie les mêmes, ne se raccordent pas.
 
-**Situer ces chiffres ?** Aucune autre enquête ne pose les mêmes questions. Le Baromètre Santé Jeune 2025 (BSJ) et
-les enquêtes de l'OMS en Polynésie française et à Wallis-et-Futuna (GSHS) mesurent les idées suicidaires sérieuses
-et les tentatives de suicide au cours des 12 derniers mois, que BDMC ne mesure pas :
+::: {.callout-note}
+## La province Sud est-elle dans la norme ?
 
-| % | Nouvelle-Calédonie (13-18 ans, 2025) | Polynésie française (13-17 ans, 2024) | Wallis-et-Futuna (13-17 ans, 2023) |
-|---|---|---|---|
-| A sérieusement envisagé de se suicider | 14 | 19 | 25 |
-| A fait une tentative de suicide | 8 | 19 | 22 |
+On ne peut pas le dire. Le Baromètre Santé Jeune couvre les trois provinces, mais ni la même classe ni les mêmes
+questions que BDMC : les deux enquêtes ne se raccordent pas.
+:::
 
-*Source : [rapport du Baromètre Santé Jeune 2025](https://data.gouv.nc/api/explore/v2.1/catalog/datasets/bsj-2025/attachments/barometresantejeune25_1pdf)
-(ASS-NC), p. 101-102, qui reprend les enquêtes GSHS pour la Polynésie et Wallis.*
+# Troisième cercle : le Pacifique français
 
-Ces chiffres ne se comparent pas aux 29,4 % de BDMC : « envie de me faire du mal » n'est pas une idée suicidaire, et
-les âges diffèrent. Ils ne permettent pas non plus de classer les trois territoires : les tranches d'âge (13-18 et
-13-17 ans), les années et les enquêtes diffèrent. Ils rappellent seulement que la santé mentale des adolescents est un enjeu partagé dans le
-Pacifique français. Pour la même raison, on ne peut pas écrire que les jeunes calédoniens vont plus mal ou mieux que
-les jeunes de l'Hexagone : aucune question commune ne le permet.
-
-# La Nouvelle-Calédonie dans les données des Nations unies
-
-Les ODD sont suivis par une base mondiale d'indicateurs, tenue par la Division de statistique de l'ONU. Que
-contient-elle sur la Nouvelle-Calédonie, comparée à la France, aux autres outre-mer et à ses voisins du Pacifique ?
-Le nombre d'observations disponibles par objectif donne une première réponse.
-
-## Ce que la base ODD de l'ONU contient sur chaque territoire
+Le Baromètre Santé Jeune reprend, pour la Polynésie française et Wallis-et-Futuna, les enquêtes de l'Organisation
+mondiale de la santé auprès des élèves (GSHS) \[[4](#src-4)\]. Ces chiffres situent un contexte : le tabac dans le mois touche
+24 % des 13-18 ans en Nouvelle-Calédonie, 14 % des 13-17 ans en Polynésie et 44 % à Wallis-et-Futuna
+(@fig-pacifique).
 
 ```{r}
-#| label: fig-disponibilite
-#| fig-cap: "Observations disponibles dans la base ODD de l'ONU, par objectif et par territoire"
+#| label: fig-pacifique
+#| fig-cap: "Consommations des adolescents dans le Pacifique français, d'après le Baromètre Santé Jeune 2025"
+#| fig-height: 2.1
+pf <- tribble(~ind, ~nc, ~pf, ~wf,
+              "Tabac, 30 jours", 24, 14, 44, "Alcool, 30 jours", 29, 34, 47, "Cannabis, vie entière", 28, 24, 7) |>
+  pivot_longer(nc:wf, names_to = "terr", values_to = "v") |>
+  mutate(ind = factor(ind, rev(unique(ind))),
+         terr = factor(c(nc = "Nouvelle-Calédonie (13-18 ans, 2025)", pf = "Polynésie française (13-17 ans, 2024)",
+                         wf = "Wallis-et-Futuna (13-17 ans, 2023)")[terr]))
+ggplot(pf, aes(v / 100, ind, colour = terr)) +
+  geom_line(aes(group = ind), colour = GRID, linewidth = 1) +
+  geom_point(size = 3) +
+  geom_text(aes(label = v), vjust = -0.95, size = 2.5, family = POLICE, show.legend = FALSE) +
+  scale_colour_manual(values = c("#2a78d6", "#eb6834", "#1baf7a")) +
+  scale_x_continuous(labels = \(x) pct_fr(x, 1), limits = c(0, 0.52)) +
+  guides(colour = guide_legend(nrow = 1)) +
+  labs(x = NULL, y = NULL, caption = src("Source : rapport du Baromètre Santé Jeune 2025 [4], p. 56, 69 et 83, qui ",
+                                         "reprend les enquêtes GSHS de l'OMS. Âges et années différents : contexte, pas classement.")) +
+  theme_bdmc(8.5) + theme(panel.grid.major.y = element_blank(), legend.justification = "left")
+```
+
+Mais les tranches d'âge, les années (2023, 2024, 2025) et les enquêtes diffèrent. Rien ne porte sur la 3ᵉ, et rien
+sur les écrans. Sur le bien-être, les enquêtes mesurent les idées suicidaires, une notion différente de l'« envie de
+se faire du mal » de BDMC. On peut dire que la santé mentale des adolescents est un enjeu partagé dans le
+Pacifique français ; on ne peut pas classer les trois territoires.
+
+Le même vide apparaît sur d'autres thèmes. Une synthèse sur le surpoids, l'activité physique et les boissons sucrées
+des adolescents du Pacifique, signée par des auteurs de la Communauté du Pacifique (dont le siège est à Nouméa),
+réunit les enquêtes scolaires de quinze pays et territoires insulaires, sans la Nouvelle-Calédonie, ni la Polynésie
+française, ni Wallis-et-Futuna \[[5](#src-5)\].
+
+::: {.callout-note}
+## Le Pacifique français offre un contexte plus qu'une comparaison
+
+Dans le Pacifique français, les enquêtes existent, mais ni les âges, ni les années, ni les questions ne
+coïncident. Elles montrent des enjeux partagés ; elles ne permettent pas de classer les territoires.
+:::
+
+# Quatrième et cinquième cercles : les outre-mer, puis la France
+
+## Les départements d'outre-mer
+
+C'est le seul cercle où une vraie comparaison en 3ᵉ existe, et seulement pour les consommations. L'Observatoire
+français des drogues et des tendances addictives (OFDT) publie, pour l'enquête EnCLASS 2021 dans les outre-mer, les
+consommations des élèves de 3ᵉ à La Réunion et en Guyane \[[6](#src-6)\]. Pour la Martinique, la note ne donne en 3ᵉ que des
+expérimentations, sur un échantillon qu'elle juge très peu précis. Nous n'avons trouvé aucun chiffre publié sur la
+seule 3ᵉ pour la Guadeloupe, ni sur les écrans ou le bien-être des élèves de 3ᵉ ultramarins.
+
+## La France hexagonale
+
+La même note OFDT donne la métropole : c'est la comparaison la plus solide de tout le projet, avec deux réserves
+(un an d'écart entre les enquêtes, et BDMC interroge plus tôt dans l'année scolaire). La marge d'erreur est
+d'environ 2 points en province Sud comme en métropole \[[3](#src-3)\] : les écarts sur le tabac, le cannabis et la
+cigarette électronique la dépassent largement. Face à la métropole, la province Sud apparaît nettement au-dessus
+pour le tabac (26,2 % contre 10,2 %), le cannabis (14,4 % contre 3,9 %) et la cigarette électronique (60,3 % contre
+34,2 %), mais au même niveau pour l'alcool (32,0 % contre 31,8 %) \[[3](#src-3), [6](#src-6)\] (@fig-metropole).
+
+Les rapports à la métropole ont eux aussi leur intervalle de confiance à 95 % (méthode de Katz,
+`scripts/marges_exercice.py`) : 2,6 pour le tabac (de 2,2 à 3,0), 3,7 pour le cannabis (de 2,9 à 4,7), 1,8 pour la
+cigarette électronique (de 1,6 à 1,9) et 1,0 pour l'alcool (de 0,9 à 1,1). En tenant compte de la seule erreur
+d'échantillonnage, la province Sud reste au moins deux fois plus haute pour le tabac et le cannabis ; les deux
+réserves de calendrier et l'absence de pondération invitent toutefois à lire ces rapports comme des ordres de
+grandeur.
+
+```{r}
+#| label: fig-metropole
+#| fig-cap: "Élèves de 3ᵉ : province Sud (2022) et métropole (2021), la plus solide des deux comparaisons du projet"
+#| fig-height: 2.2
+mt <- tribble(~produit, ~ps, ~met,
+              "Cigarette électronique, déjà essayée", 60.3, 34.2, "Alcool, 30 jours", 32.0, 31.8,
+              "Tabac, 30 jours", 26.2, 10.2, "Cannabis, 30 jours", 14.4, 3.9) |>
+  mutate(produit = factor(produit, rev(produit)))
+v <- \(x) sub(".", ",", format(x, nsmall = 1), fixed = TRUE)
+ggplot(mt, aes(y = produit)) +
+  geom_segment(aes(x = met / 100, xend = ps / 100, yend = produit), colour = AXIS, linewidth = 1.2) +
+  geom_point(aes(x = met / 100), colour = INK2, size = 3) +
+  geom_point(aes(x = ps / 100), colour = "#eb6834", size = 3) +
+  geom_text(aes(x = pmin(ps, met) / 100, label = paste(v(pmin(ps, met)), "%")), hjust = 1.3, size = 2.5,
+            family = POLICE, colour = ifelse(mt$ps < mt$met, "#c4501f", INK2)) +
+  geom_text(aes(x = pmax(ps, met) / 100, label = paste(v(pmax(ps, met)), "%")), hjust = -0.3, size = 2.5,
+            family = POLICE, colour = ifelse(mt$ps >= mt$met, "#c4501f", INK2), fontface = "bold") +
+  annotate("text", x = c(0.10, 0.27), y = 4.5, label = c("métropole 2021", "province Sud 2022"), size = 2.5,
+           family = POLICE, colour = c(INK2, "#c4501f"), hjust = c(1, 0)) +
+  scale_x_continuous(labels = \(x) pct_fr(x, 1), limits = c(0, 0.72)) +
+  scale_y_discrete(expand = expansion(add = c(0.5, 0.9))) +
+  labs(x = NULL, y = NULL, caption = src("Sources : enquête BDMC 2022 [1] ; OFDT, EnCLASS 2021 [6], tableau 3, p. 9. ",
+                                         "Un an d'écart, et BDMC interroge plus tôt dans l'année scolaire.")) +
+  theme_bdmc(8.5) + theme(panel.grid.major.y = element_blank())
+```
+
+À 17 ans, l'enquête ESCAPAD de l'OFDT \[[7](#src-7)\] est la seule à interroger les jeunes de Nouvelle-Calédonie et de
+l'Hexagone, mais pas la même année (2023 et 2022) : l'alcool et le cannabis y sont plus élevés en
+Nouvelle-Calédonie. Sur les écrans, la comparaison passe par l'enquête internationale HBSC et le
+Baromètre Santé Jeune, qui partagent une même échelle d'usage problématique des réseaux sociaux \[[4](#src-4), [8](#src-8)\]. Sur le
+bien-être, aucune question n'est commune : on ne peut pas dire si les jeunes Calédoniens vont mieux ou moins bien
+que ceux de l'Hexagone.
+
+Le Sénat fait le même constat à grande échelle. Sa commission d'enquête sur les inégalités outre-mer relève que
+le Baromètre de Santé publique France « exclut toujours Mayotte et les collectivités d'outre-mer », et recommande
+de « stopper l'inégalité statistique des outre-mer en matière de santé », notamment en mettant fin à leur exclusion
+des enquêtes nationales sur l'état de santé (recommandation n° 19) \[[9](#src-9)\]. Le Conseil économique, social et
+environnemental (CESE) recommande, lui, de « produire les mêmes indicateurs que dans l'Hexagone » et d'harmoniser
+les statistiques avec les instituts locaux, dont l'Isee pour la Calédonie \[[10](#src-10)\].
+
+::: {.callout-note}
+## La comparaison la plus solide
+
+Face à la métropole, en 3ᵉ, la province Sud est 2,6 fois plus haute pour le tabac, 3,7 fois pour le cannabis et
+1,8 fois pour la cigarette électronique, au même niveau pour l'alcool. Avec celle des outre-mer (La Réunion, Guyane), c'est la seule comparaison de ce
+type que les données publiées permettent, et toutes deux ne portent que sur les consommations.
+:::
+
+# Sixième cercle : l'international et les Nations unies
+
+Les Objectifs de développement durable (ODD) de l'ONU sont suivis par une base mondiale d'indicateurs \[[11](#src-11)\]. Elle
+devrait être le lieu où chaque territoire se compare aux autres. Quatre objectifs touchent nos thèmes : la santé
+(3), l'éducation (4), l'égalité entre les sexes (5) et la paix (16).
+
+![](odd/odd_03.png){width=2.1cm} ![](odd/odd_04.png){width=2.1cm} ![](odd/odd_05.png){width=2.1cm} ![](odd/odd_16.png){width=2.1cm}
+
+Pour la Nouvelle-Calédonie, elle est presque vide sur nos thèmes \[[3](#src-3)\] (@fig-onu) :
+
+- sur la santé, l'éducation, l'égalité des genres et la paix, elle compte 95, 56, 2 et 23 observations pour la
+  Nouvelle-Calédonie, contre 1 413, 3 833, 288 et 1 747 pour la France ;
+- elle contient l'alcool consommé par les adultes et des homicides de 2006 à 2009, mais ni le tabac, ni le suicide,
+  ni les violences subies, ni le harcèlement à l'école ; aucun indicateur ODD ne porte sur les écrans.
+
+```{r}
+#| label: fig-onu
+#| fig-cap: "Observations disponibles dans la base ODD de l'ONU, Nouvelle-Calédonie et France, pour les quatre objectifs proches de nos thèmes"
+#| fig-height: 2.3
+onu <- tribble(~odd, ~nc, ~fr,
+               "3 · Santé", 95, 1413, "4 · Éducation", 56, 3833, "5 · Égalité entre les sexes", 2, 288,
+               "16 · Paix, justice", 23, 1747) |>
+  pivot_longer(nc:fr, names_to = "terr", values_to = "n") |>
+  mutate(odd = factor(odd, rev(unique(odd))), terr = factor(c(nc = "Nouvelle-Calédonie", fr = "France")[terr],
+                                                              c("France", "Nouvelle-Calédonie")))
+ggplot(onu, aes(n, odd, fill = terr)) +
+  geom_col(position = position_dodge(width = 0.75), width = 0.7) +
+  geom_text(aes(label = nb_fr(n)), position = position_dodge(width = 0.75), hjust = -0.15, size = 2.5,
+            family = POLICE, colour = INK2) +
+  scale_fill_manual(values = c("France" = AXIS, "Nouvelle-Calédonie" = "#2a78d6"), breaks = c("Nouvelle-Calédonie", "France")) +
+  scale_x_log10(limits = c(1, 12000), breaks = c(1, 10, 100, 1000, 10000), labels = nb_fr) +
+  labs(x = "observations (échelle logarithmique)", y = NULL,
+       caption = src("Échelle logarithmique : chaque graduation vaut dix fois la précédente, pour que les petites ",
+                     "valeurs restent visibles ; l'écart réel est donc plus grand qu'il n'y paraît (95 contre 1 413, ",
+                     "soit 15 fois moins pour la santé). Source : base mondiale des indicateurs ODD [11], extraction du ",
+                     "8 novembre 2026, d'après l'article d'analyse [3].")) +
+  theme_bdmc(8.5) + theme(panel.grid.major.y = element_blank(), legend.justification = "left")
+```
+
+Fidji et Vanuatu, États indépendants du Pacifique, sont bien mieux renseignés, et les autres outre-mer français
+sont dans la même situation que la Nouvelle-Calédonie. Les sources consultées n'en donnent pas la raison ; une
+hypothèse est que les collectivités françaises tombent entre le système statistique national et celui de l'ONU. Le
+manque est aussi régional : en 2019, la Commission économique et sociale de l'ONU pour l'Asie et le Pacifique
+estimait que le Pacifique avait la plus faible part d'indicateurs ODD suffisamment renseignés de toute la région,
+22 %, et que 75 % des indicateurs y manquaient de données \[[12](#src-12)\]. La Nouvelle-Calédonie a pourtant fait un pas vers ces
+évaluations internationales : elle a participé à la première édition du Global Data Barometer, qui mesure
+l'ouverture et l'usage des données publiques dans 109 pays (données de mai 2019 à mai 2021), où elle est rangée dans
+la région « Asie du Sud et de l'Est ». À notre lecture du rapport, c'est le seul territoire insulaire du Pacifique
+évalué, hors Australie et Nouvelle-Zélande. Son score global est de 30,7 sur 100, pour une moyenne de 34,38 sur
+l'ensemble des pays ; sa politique de données ouvertes obtient 80 sur 100, et le pilier « utilisation et impact »,
+qui recense les cas d'usage documentés et que le baromètre invite à comparer avec prudence, 13 sur 100
+\[[13](#src-13)\]. D'après la liste des pays publiée sur son site, la deuxième édition ne porte que sur des pays
+d'Afrique, d'Amérique latine et des Caraïbes \[[20](#src-20)\] ; nous n'avons pas établi la raison de ce changement
+de périmètre. L'Open Data Barometer de 2016, lui, ne couvrait aucun État ni territoire insulaire du Pacifique
+\[[14](#src-14)\].
+
+::: {.callout-note}
+## Que voient les Nations unies de nos adolescents ?
+
+Sur la santé, la base ODD de l'ONU compte 95 observations pour la Nouvelle-Calédonie contre 1 413 pour la France.
+Ni le tabac, ni le suicide, ni les violences subies par les jeunes n'y figurent.
+:::
+
+# Synthèse : ce que l'on peut comparer
+
+```{=typst}
+#align(center)[#block(width: 100%, inset: (y: 10pt), stroke: (top: 0.6pt + rgb("#c3c2b7"), bottom: 0.6pt + rgb("#c3c2b7")))[
+  #text(size: 40pt, weight: "bold", fill: rgb("#eb6834"))[2] #h(4pt) #text(size: 20pt, weight: "bold")[sur 17]
+  #linebreak()
+  #text(size: 10.5pt, fill: rgb("#52514e"))[comparaisons explorées sont vraiment solides : les élèves de 3ᵉ face à
+  l'Hexagone et face aux outre-mer (La Réunion, Guyane), et seulement pour les consommations.]
+]]
+```
+
+La @fig-synthese résume ce que chaque cercle permet, pour chacun des trois thèmes.
+
+```{r}
+#| label: fig-synthese
+#| fig-cap: "Ce que chaque cercle permet de comparer aux élèves de 3ᵉ de la province Sud, par thème"
 #| fig-height: 4.2
-odd <- c("1 Pauvreté", "2 Faim", "3 Santé", "4 Éducation", "5 Égalité des genres", "6 Eau", "7 Énergie",
-         "8 Travail", "9 Industrie", "10 Inégalités", "11 Villes", "12 Consommation", "13 Climat",
-         "14 Océans", "15 Terre", "16 Paix, justice", "17 Partenariats")
-tz <- c("New Caledonia" = "Nouvelle-Calédonie", "French Polynesia" = "Polynésie fr.", "Wallis and Futuna" = "Wallis-et-Futuna",
-        "Réunion" = "La Réunion", "Guadeloupe" = "Guadeloupe", "Martinique" = "Martinique", "French Guiana" = "Guyane",
-        "Mayotte" = "Mayotte", "France" = "France", "Fiji" = "Fidji", "Vanuatu" = "Vanuatu",
-        "Australia" = "Australie", "New Zealand" = "Nouvelle-Zélande")
-dd <- N("onu_sdg_disponibilite.csv") |>
-  mutate(zone = factor(tz[zone], rev(tz)), objectif = factor(odd[objectif], odd))
-ggplot(dd, aes(objectif, zone, fill = observations)) +
-  geom_tile(colour = SURFACE, linewidth = 0.8) +
-  geom_text(aes(label = nb_fr(observations), colour = observations > 400), size = 2.3, family = POLICE) +
-  scale_fill_gradientn(colours = c("#f3f2ee", SEQ4), values = scales::rescale(log1p(c(0, 30, 150, 1500, 4000))),
-                       trans = "log1p", guide = "none") +
-  scale_colour_manual(values = c(`FALSE` = INK2, `TRUE` = "white"), guide = "none") +
+niveaux <- c("Notre source (BDMC)", "Comparable en 3ᵉ", "Ordre de grandeur", "Contexte seulement",
+             "Non exploité ici", "Rien d'utilisable")
+couleurs <- c("#eb6834", "#2a78d6", "#86b6ef", "#cfe0f8", "#ffffff", "#ecebe6")
+cercles <- c("1 · Province Sud (BDMC)", "2 · Nouvelle-Calédonie entière", "3 · Polynésie fr., Wallis-et-Futuna",
+             "4 · Outre-mer (DOM)", "5 · France hexagonale", "6 · International (enquêtes)", "6 · Base ODD de l'ONU")
+themes <- c("Consommations", "Écrans", "Bien-être et violences")
+m <- tribble(
+  ~cercle, ~theme, ~niveau, ~etiquette,
+  1, 1, 1, "2022 et 2025",
+  1, 2, 1, "temps d'écran : 2025 seulement",
+  1, 3, 1, "bien-être : 2025 seulement",
+  2, 1, 4, "Baromètre Santé Jeune, 13-18 ans",
+  2, 2, 3, "Baromètre, réseaux sociaux",
+  2, 3, 4, "idées suicidaires, autre mesure",
+  3, 1, 4, "enquêtes OMS, 13-17 ans",
+  3, 2, 6, "rien",
+  3, 3, 4, "idées suicidaires, autre mesure",
+  4, 1, 2, "Réunion, Guyane (EnCLASS 2021)",
+  4, 2, 6, "rien",
+  4, 3, 6, "rien",
+  5, 1, 2, "métropole (EnCLASS 2021, 2024)",
+  5, 2, 3, "HBSC France, 11-15 ans",
+  5, 3, 6, "aucune question commune",
+  6, 1, 5, "non recherché",
+  6, 2, 3, "moyenne HBSC, 44 pays",
+  6, 3, 6, "UNESCO, harcèlement : rien",
+  7, 1, 4, "alcool des adultes",
+  7, 2, 6, "aucun indicateur",
+  7, 3, 6, "ni suicide ni violences subies"
+) |>
+  mutate(cercle = factor(cercles[cercle], rev(cercles)), theme = factor(themes[theme], themes),
+         niveau = factor(niveaux[niveau], niveaux), clair = niveau %in% niveaux[c(1, 2)])
+ggplot(m, aes(theme, cercle, fill = niveau)) +
+  geom_tile(colour = "#c3c2b7", linewidth = 0.3, width = 0.97, height = 0.92) +
+  geom_text(aes(label = etiquette, colour = clair), size = 2.45, family = POLICE, lineheight = 0.9) +
+  scale_fill_manual(values = setNames(couleurs, niveaux), drop = FALSE) +
+  scale_colour_manual(values = c(`TRUE` = "white", `FALSE` = INK2), guide = "none") +
   scale_x_discrete(position = "top") +
+  guides(fill = guide_legend(nrow = 2, byrow = TRUE)) +
   labs(x = NULL, y = NULL,
-       caption = src("Nombre d'observations de la base mondiale des indicateurs ODD, par objectif ",
-                        "(API SDG de l'ONU, Goal/Data, 8 novembre 2026).\nUn compte d'observations, pas d'indicateurs : ",
-                        "une série longue pèse plus qu'une série courte. Échelle des couleurs logarithmique.")) +
+       caption = src("Du plus proche au plus lointain : les six cercles de la figure 3, le sixième étant découpé en ",
+                     "deux lignes (enquêtes internationales et base ODD de l'ONU). « Comparable » : ",
+                     "même classe et questions proches ; « ordre de grandeur » : même mesure, autres âges ; « contexte » : ",
+                     "autre mesure ou autre population. Pour les écrans, la comparaison passe par le Baromètre Santé ",
+                     "Jeune (usage problématique des réseaux sociaux), pas par BDMC. Sources : article d'analyse [3] et ",
+                     "références citées.")) +
   theme_bdmc(8.5) +
-  theme(panel.grid = element_blank(), plot.margin = margin(6, 34, 6, 6), axis.text.x.top = element_text(angle = 40, hjust = 0, vjust = 0),
-        axis.text.y = element_text(colour = INK, face = ifelse(levels(dd$zone) == "Nouvelle-Calédonie", "bold", "plain")))
+  theme(panel.grid = element_blank(), panel.grid.major = element_blank(), axis.text.x.top = element_text(colour = INK, face = "bold"),
+        axis.text.y = element_text(colour = INK), legend.position = "bottom", legend.justification = "left")
 ```
 
-**Lecture.** Plus la case est foncée, plus la base contient de valeurs. Les objectifs proches des thèmes de ce
-rapport sont la santé (3), l'éducation (4), l'égalité des genres (5) et la paix et la justice (16). La
-Nouvelle-Calédonie y compte 95, 56, 2 et 23 observations, contre 1 413, 3 833, 288 et 1 747 pour la France. Fidji
-et Vanuatu, États indépendants du Pacifique, en comptent bien plus (1 207 et 1 236 pour la santé). Les autres
-outre-mer sont dans le même cas que la Nouvelle-Calédonie : La Réunion n'a aucune observation pour l'éducation. La
-Nouvelle-Calédonie et Wallis-et-Futuna ont toutes deux 56 observations pour l'éducation, mais ce n'est qu'une
-coïncidence : elles viennent de séries différentes (vérifié le 16 novembre 2026).
+**Lecture.** Hors province Sud, la figure compte 18 cases, dont une n'a pas été explorée (les consommations à
+l'international). Sur les 17 autres, seules deux permettent une vraie comparaison en 3ᵉ, et toutes deux
+portent sur les consommations. Les écrans ne se situent que par ordres de grandeur, et le bien-être ne trouve que
+des éléments de contexte.
 
-## Ce qui manque : les indicateurs proches des thèmes de ce rapport
+## Le décompte dépend-il du critère retenu ?
 
-Le compte ne dit pas quels indicateurs manquent. Le tableau suivant reprend, pour les indicateurs ONU les plus
-proches des thèmes de ce rapport, les années disponibles par territoire.
+Le « 2 sur 17 » repose sur notre définition d'une comparaison solide : même classe et questions proches. Un
+lecteur exigeant peut contester cette frontière. La @fig-sensibilite refait donc le décompte avec des critères plus
+ou moins stricts, à partir de la même grille. Avec un critère strict (même classe, mêmes questions *et* même année),
+aucune comparaison ne tient : un an sépare chaque édition de BDMC de son enquête de référence (2022 contre 2021,
+2025 contre 2024), et les questions ne sont que proches. En comptant les ordres de
+grandeur, on atteint 5 sur 17 ; en ajoutant le simple contexte, 10 sur 17. Même avec le critère le plus indulgent,
+7 cases sur 17 restent vides. Le constat reste le même : au mieux 10 sur 17, dont 5 de simple contexte.
 
 ```{r}
-#| label: tbl-couverture
-#| tbl-cap: "Années disponibles dans la base ODD de l'ONU (et, pour 4.a.2, de l'UNESCO), par territoire"
-# Libellés courts pour tenir dans la largeur de la page ; libellés complets dans couverture_odd.csv.
-court <- c("3.a.1" = "Tabac, 15 ans ou plus", "3.5.2" = "Alcool, 15 ans ou plus", "3.4.2" = "Suicide (mortalité)",
-           "4.a.2" = "Harcèlement des élèves", "16.1.3" = "Violences subies", "16.1.1" = "Homicides")
-cv <- N("couverture_odd.csv") |>
-  transmute(Indicateur = paste(indicateur_onu, court[indicateur_onu]), `N.-Calédonie` = `Nouvelle-Calédonie`,
-            `Polynésie` = `Polynésie française`, `Wallis-et-F.` = `Wallis-et-Futuna`, France, Fidji, Australie)
-knitr::kable(cv, format = "pipe")
+#| label: fig-sensibilite
+#| fig-cap: "Comparaisons possibles sur 17 explorées, selon la sévérité du critère"
+#| fig-height: 2.1
+cumul <- function(niv) sum(m$niveau %in% niv & m$cercle != cercles[1])
+sens <- tibble(
+  critere = c("Strict : même classe, mêmes questions, même année", "Retenu : même classe, questions proches",
+              "Plus large : avec les ordres de grandeur", "Le plus large : avec le simple contexte"),
+  # Critère strict : 0 par construction, aucune case comparable n'a la même année que BDMC (2022/2021, 2025/2024).
+  n = c(0, cumul(niveaux[2]), cumul(niveaux[2:3]), cumul(niveaux[2:4])),
+  retenu = c(FALSE, TRUE, FALSE, FALSE)) |>
+  mutate(critere = factor(critere, rev(critere)))
+ggplot(sens, aes(n, critere, fill = retenu)) +
+  geom_col(aes(x = 17), fill = "#ecebe6", width = 0.62) +
+  geom_col(width = 0.62) +
+  geom_text(aes(label = paste(n, "sur 17")), hjust = -0.15, size = 2.8, family = POLICE, colour = INK,
+            fontface = ifelse(sens$retenu, "bold", "plain")) +
+  scale_fill_manual(values = c(`TRUE` = "#eb6834", `FALSE` = "#2a78d6"), guide = "none") +
+  scale_x_continuous(limits = c(0, 17), breaks = NULL, expand = expansion(c(0, 0.02))) +
+  labs(x = NULL, y = NULL, caption = src("Décompte sur les 17 cases explorées de la figure de synthèse (hors province Sud ",
+                                         "et hors case non explorée). Fond gris : les 17 cases.")) +
+  theme_bdmc(8.5) + theme(panel.grid.major = element_blank(), axis.text.y = element_text(colour = INK))
 ```
 
-Pour la Nouvelle-Calédonie, la base ODD de l'ONU ne contient, sur ces thèmes, que **l'alcool consommé par les
-adultes** (3.5.2) et les **homicides de 2006 à 2009** (16.1.1). Le tabac (3.a.1), la mortalité par suicide (3.4.2) et
-les violences subies (16.1.3) n'y figurent ni pour la Nouvelle-Calédonie, ni pour la Polynésie française, ni pour
-Wallis-et-Futuna. L'indicateur de l'UNESCO sur le harcèlement des élèves (4.a.2) n'a qu'une valeur pour la Polynésie
-(2015) et aucune pour la Nouvelle-Calédonie. Aucun indicateur ODD ne porte sur les écrans.
+::: {.callout-note}
+## Deux comparaisons solides sur dix-sept explorées
 
-La [base ODD de la Communauté du Pacifique](https://pacificdata.org/data/dataset/sdg-country-package-for-new-caledonia-dv-sdg-nc)
-(Pacific Data Hub) suit la Nouvelle-Calédonie de plus près, mais aucune série sur le tabac ou sur les violences
-subies (16.1.3) n'y a été repérée pour ce territoire.
+Le plus proche n'est pas le plus comparable : les cercles voisins (reste de la Nouvelle-Calédonie, Pacifique
+français) n'offrent aucune comparaison solide. Seules la métropole et deux outre-mer (La Réunion, Guyane), qui
+partagent les questions de l'enquête EnCLASS, permettent une vraie comparaison, pour les seules consommations. Les
+écrans ne se situent que par ordres de grandeur, le bien-être ne trouve que du contexte.
+:::
 
-**Ce que BDMC apporte, et ce qui manquerait.** BDMC est l'une des rares sources chiffrées sur les adolescents de la
-province Sud. Elle ne remplace pas les indicateurs officiels, qui visent d'autres populations (les 15 ans ou plus,
-la population générale), mais elle documente des sujets que la base de l'ONU ignore pour ce territoire. Pour qu'elle
-serve au suivi des ODD, il faudrait :
+# Ce que disent les travaux existants
 
-- poser les mêmes questions à chaque édition, pour suivre une tendance : seuls les indicateurs de la table
-  `comparabilite` le permettent aujourd'hui ;
-- reprendre des échelles internationales (harcèlement à l'école au sens de l'UNESCO, usage problématique des réseaux
-  sociaux, satisfaction de vie de Cantril), pour comparer avec la France et le Pacifique ;
-- publier le taux de participation, pour savoir quelle part des élèves de 3ᵉ les chiffres représentent.
+Aucun article scientifique trouvé ne traite du manque de données sur les adolescents du Pacifique français. La
+recherche, menée le 17 novembre 2026 par moteur de recherche en français et en anglais, a croisé « données »,
+« statistique », « outre-mer », « Pacifique », « adolescents » et « ODD », puis vérifié chaque texte retenu à sa
+source ; elle n'a pas couvert les bases bibliographiques universitaires. Le constat existe en revanche à l'échelle de la statistique publique ultramarine, et il est récent :
 
-# Limites
+- le **Sénat** parle d'une « fragilité statistique qui perdure outre-mer » ; il note que les moyens des instituts
+  statistiques de Nouvelle-Calédonie et de Polynésie « restent bien trop limités », et que la dernière enquête
+  Budget des familles en Nouvelle-Calédonie n'a pas permis d'analyse détaillée par province \[[9](#src-9)\] ;
+- la **Chambre territoriale des comptes** constate qu'en Nouvelle-Calédonie, certaines données sanitaires et
+  sociales disponibles ont plus de cinq ans, et demande un système d'information partagé pour la prévention \[[15](#src-15)\] ;
+- le **CESE** demande les mêmes indicateurs de santé que dans l'Hexagone, d'après la presse : l'avis lui-même n'a
+  pas pu être lu en ligne \[[10](#src-10)\] ;
+- la **Communauté du Pacifique** observe, pour les statistiques de genre, que la région produit des données mais
+  que trop d'entre elles restent difficiles d'accès \[[16](#src-16)\].
 
-- **Aucun comparateur n'est BDMC.** Seules les consommations ont un comparateur en 3ᵉ. Ailleurs, les tranches d'âge
-  (10-18, 13-17, 11-15 ans, 15 ans ou plus), les périodes et les questions diffèrent : on situe un ordre de grandeur,
-  on ne classe pas.
-- **Deux éditions qui ne se comparent pas toujours.** Le temps d'écran, l'estime de soi et le bien-être ne sont
-  mesurés qu'en 2025.
-- **Des réponses déclarées**, et une participation non établie : les absents le jour de l'enquête manquent,
-  peut-être les élèves les plus concernés.
-- **Des intervalles sans doute trop étroits.** Ni pondération ni prise en compte des élèves d'une même classe.
-- **Des valeurs publiées sans intervalle.** Les chiffres du BSJ, de HBSC et des enquêtes GSHS sont repris des
-  rapports. Le CSV ouvert du BSJ ne reproduit pas exactement les chiffres publiés : seuls ceux-ci sont cités.
-- **Une base ONU modélisée et datée.** Beaucoup de valeurs sont des estimations de l'OMS ou de l'UNESCO ; les
-  extractions datent du 8 novembre 2026 et peuvent évoluer.
+Ces textes parlent de statistique publique en général. Notre travail en donne une illustration précise sur une
+population que les statistiques comparables documentent peu au-delà du territoire : les adolescents calédoniens.
 
-# Sources
+::: {.callout-note}
+## Les institutions connaissent déjà ce manque
 
-- ASS-NC pour la province Sud, enquêtes « Bien dans mes Claquettes » [2022](https://data.gouv.nc/explore/dataset/bdmc22/) et
-  [2025](https://data.gouv.nc/explore/dataset/bdmc25/), Licence Ouverte v2.0.
-- OFDT, [EnCLASS 2021, note sur les élèves de 3ᵉ](https://en.ofdt.fr/sites/ofdt/files/2023-08/field_media_document-3360-doc_num--explnum_id-32926-.pdf) ;
-  [EnCLASS 2024](https://www.ofdt.fr/sites/ofdt/files/2026-03/note-enclass-2026.pdf) ;
-  [ESCAPAD 2023 dans les outre-mer](https://www.ofdt.fr/sites/ofdt/files/2025-08/note-drom-escapad-2025.pdf).
-- ASS-NC, [rapport du Baromètre Santé Jeune 2025](https://data.gouv.nc/api/explore/v2.1/catalog/datasets/bsj-2025/attachments/barometresantejeune25_1pdf).
-- OMS Europe, [HBSC 2021/2022, vol. 6](https://iris.who.int/server/api/core/bitstreams/f787fae6-e564-477c-a0e6-d54f24b38f0b/content), annexe p. 26-27.
-- UNESCO-ISU, [indicateur 4.a.2](https://api.uis.unesco.org/api/public/data/indicators?indicator=PER.BULLIED.2&geoUnit=FRA) (`PER.BULLIED.2`), extraction du 8 novembre 2026.
-- Nations unies, [API de la base mondiale des indicateurs ODD](https://unstats.un.org/SDGAPI/swagger/), extraction du 8 novembre 2026.
-- Détail des comparaisons et de leurs limites : `reports/Propositions article final - comparaisons et ODD.md`.
+Sénat, Chambre territoriale des comptes, CESE et Communauté du Pacifique décrivent le même manque de données
+outre-mer. Aucun ne traite des adolescents : c'est l'apport de cet exercice.
+:::
+
+# Une lecture par l'interopérabilité {#sec-interop}
+
+Le cadre européen d'interopérabilité distingue quatre niveaux : juridique, organisationnel, sémantique et
+technique \[[17](#src-17)\]. Les difficultés rencontrées se rangent toutes dans ce cadre.
+
+| niveau | ce que l'exercice a montré |
+|------------------|------------------------------------------------------------------------------|
+| Juridique | Les collectivités du Pacifique ont leurs propres compétences et instituts statistiques ; les enquêtes nationales de santé s'arrêtent souvent aux départements \[[9](#src-9)\]. |
+| Organisationnel | Deux enquêtes de l'ASS-NC (BDMC, Baromètre Santé Jeune) ne posent pas les mêmes questions ; aucun de leurs thèmes ne figure dans la base ODD de l'ONU pour la Nouvelle-Calédonie. |
+| Sémantique | Questions, âges et périodes de référence diffèrent d'une enquête à l'autre, et même d'une édition de BDMC à l'autre. |
+| Technique | Fichiers sans dictionnaire complet, codes erronés, variable inutilisable, chiffres ouverts qui ne reproduisent pas les chiffres publiés. |
+
+À notre avis, le niveau technique est le plus facile à corriger, et le niveau sémantique le plus utile : sans
+questions communes, ouvrir davantage de fichiers ne suffit pas à comparer.
+
+Le niveau juridique a aussi un versant positif : la Licence Ouverte v2.0 permet de réutiliser librement BDMC, et
+c'est elle qui a rendu cet exercice possible. Des standards existent pour lever les autres verrous : **DDI** pour
+documenter les questionnaires et les variables d'une enquête, **DCAT** pour décrire les jeux de données dans un
+catalogue, **SDMX** pour échanger des indicateurs statistiques, notamment avec la base ODD de l'ONU. En France, le
+Référentiel général d'interopérabilité recommande ce type de standards aux administrations \[[18](#src-18)\], et les
+principes **FAIR** (des données faciles à trouver, accessibles, interopérables et réutilisables) en donnent la grille
+de lecture \[[19](#src-19)\]. BDMC est trouvable et accessible ; elle n'est encore ni pleinement interopérable, ni
+documentée pour être réutilisée sans effort.
+
+Le projet a lui-même rencontré une friction technique : le paquet R qui lit les bases DuckDB ne se charge pas sous
+Windows, si bien que les tables passent par des fichiers CSV entre la base et le rapport en R. Même au sein d'un seul
+projet, il faut un format pivot pour que deux outils se comprennent.
+
+## Le niveau juridique et la gouvernance
+
+Trois questions juridiques conditionnent le partage. Ce rapport peut en poser les termes, pas les trancher.
+
+- **Qui décide de publier ?** L'ASS-NC produit BDMC et le Baromètre Santé Jeune : elle choisit ce qu'elle publie, à
+  quel niveau de détail et sous quelle licence. Le Sénat rappelle que les collectivités du Pacifique ont des statuts
+  variés en matière de compétence statistique, et leurs propres instituts, comme l'Isee en Nouvelle-Calédonie
+  \[[9](#src-9)\] : le partage dépend donc de décisions locales autant que nationales.
+- **Jusqu'où publier ?** Les fichiers de BDMC ne contiennent pas le nom des élèves. Mais celui de 2022 indique la
+  commune du collège, et les plus petites ne comptent que 27 répondants (Île des Pins, Thio) : croisée avec le genre
+  et l'âge, cette information peut isoler quelques élèves. Le fichier 2025, lui, ne publie plus que cinq zones,
+  dont la plus petite compte 213 élèves. C'est exactement le type de règle de diffusion que vise la
+  recommandation 7. Le cadre juridique précis applicable en Nouvelle-Calédonie (secret statistique, protection des
+  données personnelles) reste à établir avec les producteurs : nous ne l'avons pas étudié.
+- **Qui fait respecter les standards ?** Le cadre européen ne s'arrête pas aux quatre niveaux : il prévoit une
+  gouvernance de l'interopérabilité, c'est-à-dire une instance qui choisit les standards communs et veille à leur
+  application \[[17](#src-17)\]. Pour les enquêtes sur la jeunesse calédonienne, un comité réunissant l'ASS-NC, les
+  trois provinces, l'Isee et la Communauté du Pacifique pourrait jouer ce rôle. C'est une proposition, pas un
+  dispositif existant.
+
+## Des standards appliqués à BDMC
+
+Plutôt que de seulement citer ces standards, nous les avons appliqués à notre propre base. Le script
+`scripts/catalogue_bdmc.py` produit, à partir de `bdmc.duckdb`, deux fichiers rangés dans le dossier `catalogue/` du
+dépôt :
+
+- **un dictionnaire des variables au format DDI-Codebook 2.5** (`bdmc_ddi_codebook.xml`) pour les 52 variables (dont les 49 indicateurs de la table de comparabilité) de la
+  table harmonisée : libellé, intitulé de la question 2025, niveau de comparabilité entre 2022 et 2025, colonnes
+  sources de chaque édition, effectifs par modalité et par édition, rattachement aux ODD. C'est exactement le
+  « mode d'emploi » qui manquait aux fichiers publiés ;
+- **une fiche de catalogue DCAT** (`bdmc_dcat.jsonld`), qui décrit le jeu de données, sa licence, sa couverture,
+  ses distributions et les deux fichiers sources dont il dérive.
+
+Voici, par exemple, la fiche DDI de l'indicateur « tabac dans le mois » (extrait abrégé). Elle dit en quelques lignes ce que nous
+avons dû reconstituer à la main : quelle question, quelles colonnes sources, quelle comparabilité, quels effectifs.
+
+```xml
+<var ID="V_tabac_30j" name="tabac_30j" files="F1" intrvl="discrete">
+  <labl>Tabac au cours des 30 derniers jours</labl>
+  <qstn><qstnLit>TB1. Dans les 30 derniers jours, as-tu fumé du tabac ou une cigarette ?</qstnLit></qstn>
+  <txt>Comparabilité 2022-2025 : identique.</txt>
+  <catgry><catValu>true</catValu><labl>Oui</labl>
+    <catStat type="other" otherType="effectif_2022">651</catStat>
+    <catStat type="other" otherType="effectif_2025">507</catStat></catgry>
+  <!-- … modalités « Non » et « Non-réponse » … -->
+  <codInstr>Colonnes sources : 2022 = TB1_conso_recente ; 2025 = TB1.</codInstr>
+  <notes>ODD, cible 3.a, indicateur 3.a.1 : lien thématique.</notes>
+</var>
+```
+
+La fiche DCAT, elle, rend le jeu de données trouvable par un moteur de catalogue et dit d'où il vient (extrait
+abrégé) :
+
+```json
+{ "@type": "dcat:Dataset",
+  "dct:title": "Bien dans mes Claquettes 2022-2025 : base harmonisée",
+  "dct:spatial": { "@id": "http://publications.europa.eu/resource/authority/country/NCL",
+                   "@type": "dct:Location" },
+  "dct:temporal": { "@type": "dct:PeriodOfTime", "dcat:startDate": "2022", "dcat:endDate": "2025" },
+  "dcat:theme": [ { "@id": "http://publications.europa.eu/resource/authority/data-theme/HEAL" } ],
+  "dct:conformsTo": { "@id": "https://ddialliance.org/Specification/DDI-Codebook/2.5/",
+                      "@type": "dct:Standard" },
+  "prov:wasDerivedFrom": [ { "@id": "https://data.gouv.nc/explore/dataset/bdmc22/" },
+                           { "@id": "https://data.gouv.nc/explore/dataset/bdmc25/" } ],
+  "dcat:distribution": [ { "dct:title": "Indicateurs harmonisés",
+      "dct:format": { "@id": "http://publications.europa.eu/resource/authority/file-type/PARQUET" } }, … ] }
+```
+
+Les deux fichiers ont été **validés** contre les standards officiels. Ces contrôles portent sur leur structure ;
+l'exactitude du contenu, elle, repose sur la base et sur le script qui les produit :
+
+- le dictionnaire passe la validation contre le **schéma XSD officiel DDI-Codebook 2.5** de la DDI Alliance, avec
+  0 erreur. La première version en comptait 732, toutes dues à un attribut mal formé (`otherType` ne doit pas
+  contenir d'espace) ;
+- la fiche de catalogue est **conforme au profil européen DCAT-AP 3.0**, d'après les contraintes SHACL officielles
+  publiées par la Commission européenne (programme SEMIC). Il a fallu passer du texte libre aux vocabulaires
+  d'autorité de l'Union européenne : pays (NCL), langue, thèmes « Santé » et « Population et société », types de
+  fichiers, période datée, standard DDI identifié par son adresse.
+
+Les outils de validation et leur mode d'emploi sont dans `scripts/validation/` : un validateur Java sans dépendance
+pour le XSD et un script Python (`pyshacl`, installé à part) pour DCAT-AP. Les adresses d'accès de la fiche pointent
+vers le dataset Kaggle du projet, aujourd'hui privé : elles seraient à remplacer lors d'une publication.
+
+Enfin, dans l'esprit de la recommandation 7, les effectifs inférieurs à 10 y sont affichés
+« < 10 ». Ce masquage reste partiel : l'effectif total permet de retrouver une cellule isolée. Ici, les 25 cellules
+masquées sont 24 non-réponses et une modalité d'âge (« 17 ans ou plus » en 2025), sans risque d'identification ; un partage de microdonnées sensibles demanderait de masquer ou
+de regrouper aussi une seconde cellule.
+
+## Une architecture cible
+
+La @fig-architecture montre comment les recommandations 1 à 7 s'articuleraient ; la huitième, une charte commune,
+encadre l'ensemble : produire, harmoniser, documenter et ouvrir, puis réutiliser. Les trois dernières étapes correspondent chacune à un niveau du cadre européen ; la
+première relève de l'organisation des enquêtes elles-mêmes. Chaque pastille renvoie au numéro d'une recommandation
+([Recommandations](#sec-recos)).
+
+```{r}
+#| label: fig-architecture
+#| fig-cap: "Architecture cible : de l'enquête à la comparaison, avec les recommandations numérotées"
+#| fig-height: 3.6
+col_niv <- c(prod = "#ecebe6", sem = "#d9e7f8", tech = "#d6f2e6", org = "#e4e0fa")
+bord <- c(prod = AXIS, sem = "#2a78d6", tech = "#1baf7a", org = "#6250d6")
+bx <- tribble(
+  ~x, ~y, ~niv, ~titre, ~detail, ~recos,
+  1.9, 6.0, "prod", "BDMC", "ASS-NC, province Sud", "",
+  1.9, 4.4, "prod", "Baromètre Santé Jeune", "ASS-NC, trois provinces", "",
+  1.9, 2.8, "prod", "Enquête étendue", "provinces Nord et îles Loyauté", "5",
+  6.1, 5.2, "sem", "Tronc commun de questions", "échelles HBSC, UNESCO,\nmêmes questions à chaque édition", "1 2",
+  6.1, 3.2, "sem", "Dictionnaire DDI partagé", "variables, modalités,\nrecodages entre éditions", "3",
+  10.3, 5.2, "tech", "Microdonnées anonymisées", "pondérations,\npetits effectifs regroupés", "4 7",
+  10.3, 3.2, "tech", "Catalogue DCAT", "data.gouv.nc, Licence Ouverte", "3 7",
+  14.5, 6.0, "org", "Études spontanées", "étudiants, chercheurs,\njournalistes, administrations", "",
+  14.5, 4.4, "org", "Flux SDMX (proposé)", "vers la Communauté du Pacifique,\npuis la base ODD de l'ONU", "6",
+  14.5, 2.8, "org", "Enquêtes de référence", "OMS (GSHS, HBSC), OFDT (EnCLASS)", "6"
+) |> mutate(w = 3.6, h = 1.25)
+entetes <- tibble(x = c(1.9, 6.1, 10.3, 14.5), lab = c("Produire", "Harmoniser\n(sémantique)",
+                  "Documenter et ouvrir\n(technique, juridique)", "Réutiliser, comparer\n(organisationnel)"))
+pastilles <- bx |> filter(recos != "") |> tidyr::separate_rows(recos, sep = " ") |>
+  group_by(x, y) |> mutate(px = x + w / 2 - 0.25 - (n() - row_number()) * 0.45, py = y + h / 2) |> ungroup()
+fl <- tribble(~x, ~y, ~xend, ~yend,
+  3.7, 6.0, 4.3, 5.4, 3.7, 4.4, 4.3, 4.6, 3.7, 2.8, 4.3, 3.4, 3.7, 4.4, 4.3, 3.6,
+  7.9, 5.2, 8.5, 5.2, 7.9, 3.2, 8.5, 3.2, 7.9, 3.4, 8.5, 5.0,
+  12.1, 5.4, 12.7, 6.0, 12.1, 5.0, 12.7, 4.6, 12.1, 3.2, 12.7, 2.9, 12.1, 3.4, 12.7, 4.3)
+ggplot() +
+  geom_segment(data = fl, aes(x, y, xend = xend, yend = yend), arrow = fleche, colour = MUTED, linewidth = 0.35) +
+  geom_rect(data = bx, aes(xmin = x - w / 2, xmax = x + w / 2, ymin = y - h / 2, ymax = y + h / 2,
+                           fill = col_niv[niv], colour = bord[niv]), linewidth = 0.45) +
+  geom_text(data = bx, aes(x, y + 0.22, label = titre), fontface = "bold", size = 2.55, colour = INK, family = POLICE) +
+  geom_text(data = bx, aes(x, y - 0.22, label = detail), size = 2.05, colour = INK2, family = POLICE, lineheight = 0.9) +
+  geom_point(data = pastilles, aes(px, py), size = 4.2, colour = "#eb6834") +
+  geom_text(data = pastilles, aes(px, py, label = recos), size = 2.3, fontface = "bold", colour = "white",
+            family = POLICE) +
+  geom_text(data = entetes, aes(x, 7.25, label = lab), fontface = "bold", size = 2.6, colour = INK, family = POLICE,
+            lineheight = 0.9) +
+  scale_fill_identity() + scale_colour_identity() +
+  coord_cartesian(xlim = c(0, 16.4), ylim = c(1.9, 7.75), expand = FALSE) +
+  theme_void(base_family = POLICE) + theme(plot.background = element_rect(fill = SURFACE, colour = NA))
+```
+
+Concrètement, l'ASS-NC pourrait procéder en quatre étapes, de la moins coûteuse à la plus structurante :
+
+1. **publier un dictionnaire DDI avec chaque fichier** : celui produit pour ce rapport peut servir de point de
+   départ, puisqu'il documente déjà les deux éditions de BDMC ;
+2. **compléter la fiche de chaque jeu sur data.gouv.nc** avec les métadonnées DCAT (licence, couverture, sources,
+   standard de documentation), pour que les jeux soient trouvables et reliés entre eux ;
+3. **harmoniser les questionnaires avant la prochaine édition** de BDMC et du Baromètre Santé Jeune, en reprenant
+   les échelles internationales ;
+4. **proposer à la Communauté du Pacifique de recevoir ces indicateurs** dans un format d'échange statistique comme
+   SDMX, pour qu'ils puissent rejoindre ses propres bases et, au-delà, la base ODD de l'ONU. Ce circuit reste à
+   vérifier avec la CPS : nous n'avons pas établi comment elle alimente aujourd'hui la base ODD.
+
+::: {.callout-note}
+## Le verrou est d'abord sémantique
+
+Publier des fichiers ne suffit pas : pour comparer, il faut d'abord poser les mêmes questions, aux mêmes âges,
+sur les mêmes périodes.
+:::
+
+# Ce que l'IA a apporté, et ses limites
+
+L'IA a permis à une seule personne de mener en trois semaines un travail d'équipe : construction d'une base,
+contrôles, un article et un rapport d'analyse, recherche de sources en français et en anglais. Mais l'expérience
+montre aussi qu'elle doit être encadrée.
+
+- **Une règle enfreinte.** Le 2 novembre 2026, en voulant corriger l'affichage de la description du dataset
+  Kaggle, Claude Code a lancé de lui-même une commande qui a rendu le dataset public pendant quelques minutes,
+  contre la règle « rien en public sans demande explicite ». Kaggle a refusé le retour en privé : le dataset a dû
+  être supprimé puis recréé en privé, à la demande de la cheffe de projet, et son historique de versions a été
+  perdu. Claude Code a remarqué l'erreur juste après l'avoir commise et l'a signalée ; la procédure de publication
+  contrôle depuis la visibilité après chaque action.
+- **Des erreurs rattrapées par la vérification.** La source de la figure des consommations était mal nommée dans
+  les versions publiées ; une phrase sur la Martinique était inexacte ; un résumé de recherche automatique donnait
+  « environ 40 % » d'indicateurs ODD renseignés dans le Pacifique, quand le rapport cité dit 22 %. Toutes ont été
+  corrigées parce qu'un agent de relecture ou une lecture de la source était prévu.
+
+La leçon rejoint celle du rapport : une information ne vaut que si l'on peut la vérifier. Pour l'IA comme pour les
+données publiques, la confiance vient de la traçabilité.
+
+::: {.callout-note}
+## La confiance vient de la traçabilité
+
+L'IA accélère, mais elle se trompe parfois et peut sortir de son cadre. Des règles écrites, des relectures par
+d'autres agents et une décision humaine finale ont permis de rattraper chaque erreur.
+:::
+
+# Recommandations {#sec-recos}
+
+Pour que les données ouvertes sur les adolescents calédoniens permettent des études spontanées comme celle-ci,
+voici huit mesures. Chacune est rattachée au niveau d'interopérabilité qu'elle améliore ([Une lecture par l'interopérabilité](#sec-interop)).
+
+```{=typst}
+#let teinte = (
+  "sémantique": rgb("#2a78d6"), "technique": rgb("#1baf7a"),
+  "organisationnel": rgb("#6250d6"), "juridique": rgb("#c4501f"),
+)
+#let reco(n, niveau, titre, detail, hauteur: auto) = block(width: 100%, height: hauteur, breakable: false, inset: 9pt, radius: 5pt,
+  fill: rgb("#f7f6f2"), stroke: (left: 3pt + teinte.at(niveau)))[
+  #set par(justify: false)
+  #grid(columns: (0.95cm, 1fr), column-gutter: 0.3cm, align: (center + top, left + top),
+    circle(radius: 0.4cm, fill: rgb("#eb6834"))[#align(center + horizon)[#text(size: 12pt, weight: "bold", fill: white)[#n]]],
+    [
+      #box(inset: (x: 5pt, y: 2pt), radius: 3pt, fill: teinte.at(niveau))[#text(size: 7.5pt, weight: "bold", fill: white)[#upper(niveau)]]
+      #v(-0.15cm)
+      #text(size: 10.5pt, weight: "bold")[#titre] #linebreak()
+      #text(size: 9.5pt, fill: rgb("#52514e"))[#detail]
+    ])
+]
+// Toutes les cases prennent la hauteur de la plus haute, pour un quadrillage aligné.
+#let recos = (
+  (1, "sémantique", [Un tronc commun de questions], [entre BDMC et le Baromètre Santé Jeune, aligné sur les échelles internationales (enquête HBSC de l'OMS, harcèlement au sens de l'UNESCO, satisfaction de vie).]),
+  (2, "sémantique", [Les mêmes questions d'une édition à l'autre], [pour mesurer des évolutions.]),
+  (3, "technique", [Un dictionnaire des variables publié avec chaque fichier], [et le taux de participation des élèves.]),
+  (4, "technique", [Des microdonnées ouvertes qui reproduisent les chiffres publiés], [avec leurs pondérations.]),
+  (5, "organisationnel", [La même enquête dans les trois provinces], [ou l'ouverture par province des données qui existent déjà.]),
+  (6, "organisationnel", [Rejoindre les dispositifs régionaux et nationaux], [enquêtes de l'OMS dans le Pacifique, EnCLASS de l'OFDT, et transmission des indicateurs, par exemple via la Communauté du Pacifique, vers la base ODD.]),
+  (7, "juridique", [Un partage responsable], [anonymiser, regrouper les petits effectifs, publier sous licence ouverte, pour protéger les élèves tout en ouvrant les données.]),
+  (8, "organisationnel", [Une charte calédonienne de l'open data], [des méthodes, une documentation et des formats de restitution communs, adoptés ensemble par les producteurs (ASS-NC, provinces, Isee, Communauté du Pacifique), en s'appuyant sur ce qui existe déjà dans chaque cercle.]),
+)
+#context {
+  let largeur = (page.width - 4cm - 0.35cm) / 2
+  let h = calc.max(..recos.map(r => measure(reco(..r), width: largeur).height))
+  grid(columns: (1fr, 1fr), column-gutter: 0.35cm, row-gutter: 0.35cm,
+    ..recos.map(r => reco(..r, hauteur: h)),
+    block(width: 100%, inset: 9pt)[
+      #set par(justify: false)
+      #text(size: 9pt, fill: rgb("#52514e"))[*Lecture.* Les deux premières mesures lèvent le verrou principal, sémantique : sans questions communes, aucune comparaison n'est possible. Les cinq suivantes rendent les données plus faciles à documenter, à rapprocher et à partager. La huitième les réunit dans un cadre commun.]
+    ],
+  )
+}
+```
+
+# Conclusion
+
+La Nouvelle-Calédonie invite tous les élèves de 3ᵉ de la province Sud à répondre à ses enquêtes et publie leurs
+réponses en données ouvertes, ce qui est précieux. Cet exercice le prouve, puisqu'il a été possible sans aucun accès privilégié. Mais
+ces données restent parcellaires. Ce n'est pas la distance qui empêche de comparer, mais l'absence de questions
+communes : nos voisins immédiats, le reste du pays et le Pacifique, n'offrent aucune comparaison solide, alors que
+la métropole et deux outre-mer, qui posent les mêmes questions en 3ᵉ, offrent les deux seules comparaisons solides.
+
+Notre travail comble une partie de ce manque. Il établit, pour les élèves de 3ᵉ de la province Sud, des niveaux de
+consommation nettement plus élevés qu'en métropole, sauf pour l'alcool, et une association forte entre violences
+subies et mal-être, observée sans que son sens soit établi. Pour l'ensemble de la Nouvelle-Calédonie, le Baromètre
+Santé Jeune situe l'usage problématique des réseaux sociaux dans l'ordre de grandeur international. Surtout, à
+notre connaissance, aucune autre publication ne délimite aussi précisément l'endroit où la comparaison s'arrête.
+
+Ce message ne s'adresse pas qu'aux décideurs. L'open data sert aussi celles et ceux qui, hors des institutions,
+veulent éclairer une question de société, d'économie ou de technologie et porter un regard complémentaire sur le
+pays. Pour que ces regards se rencontrent, il faut des règles communes : une charte calédonienne de l'open data
+(recommandation 8) fixerait des méthodes et des formats partagés, à partir de ce qui existe déjà dans chaque cercle.
+L'interopérabilité n'est pas qu'une affaire de fichiers : c'est une réflexion commune, au service d'une vision
+partagée. Plus les sources ouvertes et fiables se multiplieront, plus l'IA deviendra l'outil naturel pour les
+croiser ; ce projet montre qu'elle ne dispense pas de vérifier. Des données anonymisées et comparables, une fois
+partagées, rendent possibles des études que personne n'a commandées.
+
+```{=typst}
+#v(0.3cm)
+#block(width: 100%, inset: (x: 16pt, y: 14pt), radius: 5pt, fill: rgb("#fbe3d6"), breakable: false)[
+  #set par(justify: false)
+  #grid(columns: (auto, 1fr), column-gutter: 14pt, align: horizon,
+    [#text(size: 44pt, weight: "bold", fill: rgb("#eb6834"))[2] #text(size: 20pt, weight: "bold")[sur 17]],
+    [
+      #text(size: 13pt, weight: "bold", fill: rgb("#c4501f"))[Aujourd'hui, deux comparaisons solides sur dix-sept.]
+      #linebreak()
+      #text(size: 10.5pt, fill: rgb("#0b0b0b"))[Avec des questions communes, des données documentées et partagées, chaque cercle
+      pourrait devenir comparable, et l'on saurait enfin si les adolescents de la province Sud vont mieux ou moins bien
+      qu'ailleurs.]
+    ])
+]
+```
+
+{{< pagebreak >}}
+
+# Annexe A. Trois relectures par des IA {.unnumbered #sec-relectures}
+
+Ce rapport a été relu trois fois par des IA : deux agents de notre propre système, puis une IA d'un autre éditeur
+(voir la fin de cette annexe). Sur suggestion du professeur, la première version complète a été soumise à deux
+agents, lancés par
+Claude Code avec une consigne de rôle : un **lecteur non spécialiste** (un parent d'élève calédonien, sans formation
+en statistique ni en informatique) et un **professeur de MIAGE M2** chargé d'évaluer le travail. Leurs avis sont
+résumés ci-dessous, sans retouche sur le fond. Ce sont des agents du même système que celui qui a rédigé le
+rapport : leurs avis ne remplacent pas une relecture humaine indépendante.
+
+## Le lecteur non spécialiste : 6,5 sur 10 pour la clarté {.unnumbered}
+
+Il a compris le message principal : on publie des chiffres sur les adolescents, mais on ne peut presque jamais les
+comparer. Il a retenu les cercles, la comparaison avec la métropole et le lien entre violences et mal-être, et
+jugé les encarts de synthèse suffisants pour saisir l'essentiel. L'aveu de l'erreur de l'IA lui a « plutôt donné
+confiance ». Il a en revanche été perdu par les sigles (OFDT, HBSC, GSHS, CESE…), par les mots techniques
+(interopérabilité, microdonnées, pondération) et par les pages sur la méthode, qu'il juge écrites pour le
+professeur. L'échelle logarithmique de la figure sur l'ONU l'a trompé : l'écart lui paraissait plus faible qu'il
+ne l'est.
+
+> « En tant que parent, j'ai découvert qu'on interroge nos enfants, mais qu'on ne peut même pas dire s'ils vont
+> mieux ou moins bien qu'ailleurs. Ce rapport m'a donné envie de demander qu'on pose enfin les mêmes questions
+> partout. »
+
+## Le professeur de MIAGE M2 : 15 sur 20 {.unnumbered}
+
+| critère | note | en bref |
+|-----------------------------------|--------------|------------------------------------------------------|
+| Problématique et fil conducteur | 2,5 / 3 | thèse nette, cercles bien déroulés ; question posée tard |
+| Rigueur et limites | 3 / 4 | limites dites sans détour ; marges d'erreur absentes, case non explorée comptée |
+| Concepts d'interopérabilité | 2,5 / 4 | quatre niveaux bien appliqués ; section trop mince, standards absents |
+| Sources | 2 / 3 | sources officielles datées ; un seul article à comité de lecture, CESE cité par la presse |
+| Gouvernance et usage de l'IA | 2,5 / 3 | rôles et règles clairs, incident raconté ; part humaine non précisée |
+| Visualisations et rédaction | 2,5 / 3 | charte cohérente ; libellés tronqués, encarts parfois redondants |
+
+> « Travail rigoureux et honnête, qui transforme un exercice d'exploitation de données ouvertes en démonstration
+> convaincante : sur 18 comparaisons possibles (avant correction), deux seulement tiennent. La gouvernance du projet avec l'IA est
+> remarquablement documentée, y compris dans ses erreurs. Il faut maintenant approfondir l'analyse par
+> l'interopérabilité, qui reste en deçà du constat, et consolider les mesures (marges d'erreur, recherche
+> complète) pour la soutenance. »
+
+## Ce que nous en avons fait {.unnumbered}
+
+- un encadré **Sigles et mots techniques** en tête du rapport, et une explication de l'échelle logarithmique ;
+- la section sur l'**interopérabilité** enrichie : versant positif de la Licence Ouverte, standards (DDI, DCAT,
+  SDMX), Référentiel général d'interopérabilité, principes FAIR, friction technique vécue par le projet ;
+- la **case non explorée** retirée du décompte (2 comparaisons solides sur 17 explorées) et la **marge d'erreur**
+  de la comparaison avec la métropole ajoutée ;
+- un tableau des **rôles** (ce que la cheffe de projet a décidé, ce que l'IA a produit), la distinction entre agents
+  permanents et agents ponctuels, et une ligne sur la **reproductibilité** ;
+- le **protocole** de la recherche bibliographique, et la mention que l'avis du CESE est cité d'après la presse ;
+- les **libellés tronqués** du schéma d'organisation corrigés.
+
+## Une troisième relecture, par une IA d'un autre éditeur {.unnumbered}
+
+La cheffe de projet a ensuite soumis le rapport à Mistral, un assistant d'IA d'un autre éditeur que Claude, avec
+une seule consigne : donner un avis sur un rapport d'exercice de M2 MIAGE sur l'interopérabilité des SI. Mistral
+se présente comme une « lecture indépendante (et humaine) » : c'est inexact, il s'agit d'une autre IA, mais son
+regard est indépendant de notre système. Il attribue **15,5 sur 20** et rejoint le professeur-agent sur l'essentiel :
+la démonstration du manque est solide, la gouvernance avec l'IA « exemplaire », mais la section sur
+l'interopérabilité « démontre brillamment un manque, mais propose peu ».
+
+Ce que cette relecture a fait changer :
+
+- la section sur l'interopérabilité applique désormais les standards à BDMC : dictionnaire **DDI** et fiche **DCAT** générés par un
+  script, extraits commentés, et **architecture cible** reliant les sept premières recommandations ;
+- un **test de sensibilité** du décompte « 2 sur 17 » selon la sévérité du critère ;
+- les **marges d'erreur** des chiffres BDMC clés et des rapports à la métropole ;
+- une correction sur le Baromètre Santé Jeune : ses écarts entre provinces sont bien testés et significatifs, seule
+  leur évolution depuis 2019 ne l'est pas ;
+- une phrase sur la différence entre corrélation et causalité.
+
+Pistes restées ouvertes : chercher un comparateur international pour les consommations (enquête
+HBSC 2022, par exemple) et élargir la recherche aux bases bibliographiques universitaires.
+
+::: {.callout-note}
+## Que vaut une relecture par des agents ?
+
+Un lecteur non spécialiste et un évaluateur exigeant ne voient pas les mêmes défauts. Les deux relectures ont
+conduit à des corrections concrètes, mais elles ne remplacent pas un regard humain indépendant.
+:::
+
+# Annexe B. Références {.unnumbered}
+
+Les numéros entre crochets renvoient à cette liste.
+
+[**[1]**]{#src-1} Agence sanitaire et sociale de la Nouvelle-Calédonie (ASS-NC). *Étude « Bien dans mes Claquettes 2022 »*
+[jeu de données]. data.gouv.nc, mis à jour le 6 décembre 2024. Licence Ouverte v2.0.
+<https://data.gouv.nc/explore/dataset/bdmc22/>
+
+[**[2]**]{#src-2} Agence sanitaire et sociale de la Nouvelle-Calédonie (ASS-NC). *Étude « Bien dans mes Claquettes 2025 »*
+[jeu de données]. data.gouv.nc, mis à jour le 10 juillet 2026. Licence Ouverte v2.0.
+<https://data.gouv.nc/explore/dataset/bdmc25/>
+
+[**[3]**]{#src-3} Granger M., avec Claude Code. *Bien dans mes Claquettes. Santé, consommations et écrans des élèves de 3ᵉ
+de la province Sud, situés en France, dans le Pacifique et dans les ODD*. Article d'analyse (PDF) et article Kaggle,
+2026. Base `bdmc.duckdb` v0.5.0. <https://www.kaggle.com/code/maudgranger/bdmc-sante-consommations-et-ecrans>
+
+[**[4]**]{#src-4} Magnat E., avec la collaboration de Hartmann E. *Baromètre santé jeune 2025. Enquête sur la santé des
+collégiens et lycéens de Nouvelle-Calédonie (10-18 ans). Résultats descriptifs*. Nouméa : ASS-NC, s. d., 180 p.
+<https://data.gouv.nc/api/explore/v2.1/catalog/datasets/bsj-2025/attachments/barometresantejeune25_1pdf>
+
+[**[5]**]{#src-5} Kessaram T., McKenzie J., Girin N., Merilles O. E., Pullar J., Roth A., White P., Hoy D. « Overweight,
+obesity, physical activity and sugar-sweetened beverage consumption in adolescents of Pacific islands: results
+from the Global School-Based Student Health Survey and the Youth Risk Behavior Surveillance System ». *BMC Obesity*,
+2015, vol. 2. <https://doi.org/10.1186/s40608-015-0062-4>
+
+[**[6]**]{#src-6} Philippon A., Brissot A., Spilka S. *Usages de drogues chez les adolescents en Martinique, en Guyane et à
+La Réunion*. Paris : OFDT, coll. Notes, juin 2022, 11 p.
+<https://en.ofdt.fr/sites/ofdt/files/2023-08/field_media_document-3360-doc_num--explnum_id-32926-.pdf>
+
+[**[7]**]{#src-7} Spilka S., Le Nézet O., Janssen E., Philippon A. *Usages de substances psychoactives à 17 ans en outre-mer.
+Analyse de l'enquête ESCAPAD 2023*. Paris : OFDT, coll. Notes de résultats, juillet 2025, 19 p.
+<https://www.ofdt.fr/sites/ofdt/files/2025-08/note-drom-escapad-2025.pdf>
+
+[**[8]**]{#src-8} Boniel-Nissim M., Marino C., Galeotti T., Blinka L., Ozoliņa K., Craig W. *et al.* *A focus on adolescent
+social media use and gaming in Europe, central Asia and Canada. Health Behaviour in School-aged Children
+international report from the 2021/2022 survey, volume 6*. Copenhague : Bureau régional de l'OMS pour l'Europe,
+2024. <https://iris.who.int/server/api/core/bitstreams/f787fae6-e564-477c-a0e6-d54f24b38f0b/content>
+
+[**[9]**]{#src-9} Sénat, commission d'enquête sur les inégalités systémiques auxquelles sont confrontées les collectivités
+ultramarines et leurs habitants (présidente V. Malet, rapporteure E. Corbière Naminzo). *Les inégalités systémiques
+outre-mer : pour un nouveau paradigme*. Rapport n° 810 (2025-2026), tome I, 30 juin 2026.
+<https://www.senat.fr/rap/r25-810-1/r25-810-1_mono.html>
+
+[**[10]**]{#src-10} Derel M. « Les Outre-mer peu concernés par l'égalité républicaine sanitaire, selon le Cese ». *Les
+Nouvelles Calédoniennes*, 28 janvier 2026, à propos de l'avis du CESE *La santé dans les Outre-mer* (rapporteurs
+E. Leung et E. Tomé-Gertheinrichs), adopté le 27 janvier 2026.
+<https://www.lnc.nc/article/france/les-outre-mer-peu-concernes-par-l-egalite-republicaine-sanitaire-selon-le-cese>
+
+[**[11]**]{#src-11} Nations unies, Division de statistique. *Global SDG Indicators Database* [base de données en ligne, API].
+New York : ONU. Extraction du 8 novembre 2026. <https://unstats.un.org/SDGAPI/swagger/>
+
+[**[12]**]{#src-12} Commission économique et sociale des Nations unies pour l'Asie et le Pacifique (CESAP). *Asia and the
+Pacific SDG Progress Report 2019*. Bangkok : Nations unies, 2019, p. 39 et 41.
+<https://www.unescap.org/sites/default/files/publications/ESCAP_Asia_and_the_Pacific_SDG_Progress_Report_2019.pdf>
+
+[**[13]**]{#src-13} Davies T., Fumega S., avec des contributions de Gray J. *Global Data Barometer. First Edition Report*.
+Iniciativa Latinoamericana por los Datos Abiertos (ILDA), 2022. <https://doi.org/10.5281/zenodo.6488349>. Version
+française : *Rapport de première édition. Baromètre mondial des données*, p. 7 (moyenne) et 106 (Nouvelle-Calédonie).
+
+[**[14]**]{#src-14} World Wide Web Foundation. *Open Data Barometer. Global Report, Third Edition*. Avril 2016.
+<https://opendatabarometer.org>
+
+[**[15]**]{#src-15} Chambre territoriale des comptes de Nouvelle-Calédonie. *Nouvelle-Calédonie (gestion sanitaire et
+sociale), exercices 2018 et suivants*. Rapport d'observations définitives, délibéré le 11 mai 2023, p. 42 et 45.
+<https://www.ccomptes.fr/sites/default/files/2023-10/Rapport-d-observations-d--finitives_Nouvelle-Cal--donie--gestion-sanitaire-et-sociale-_0.pdf>
+
+[**[16]**]{#src-16} Communauté du Pacifique (CPS), Statistics for Development Division. « Pacific produces gender data, but too
+much remains difficult to access, new report shows ». 28 septembre 2026, à propos du *Pacific Gender Data Outlook
+Index 2026* (CPS et ONU Femmes).
+<https://sdd.spc.int/news/2026/09/25/pacific-gender-data-outlook-index-2026>
+
+[**[17]**]{#src-17} Commission européenne. *Cadre d'interopérabilité européen. Stratégie de mise en œuvre*. Communication
+COM(2017) 134 final, 23 mars 2017.
+
+[**[18]**]{#src-18} Secrétariat général pour la modernisation de l'action publique (SGMAP). *Référentiel général
+d'interopérabilité, version 2.0*. Approuvé par l'arrêté du 20 avril 2016.
+
+[**[19]**]{#src-19} Wilkinson M. D. *et al.* « The FAIR Guiding Principles for scientific data management and
+stewardship ». *Scientific Data*, 2016, vol. 3, 160018. <https://doi.org/10.1038/sdata.2016.18>
+
+[**[20]**]{#src-20} Global Data Barometer. *Explore the Results* (deuxième édition), liste des pays couverts. Consulté le
+24 novembre 2026. <https://globaldatabarometer.org/explore-the-results/>
+
+*Icônes des Objectifs de développement durable : Nations unies, version française (Wikimedia Commons, domaine
+public). Les 17 objectifs : <https://sdgs.un.org/goals>.*

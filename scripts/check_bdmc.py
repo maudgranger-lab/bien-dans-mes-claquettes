@@ -3,6 +3,7 @@ import sys
 
 import duckdb
 
+sys.stdout.reconfigure(encoding="utf-8")  # console Windows en cp1252
 con = duckdb.connect(sys.argv[1], read_only=True)
 cols = [c for (c,) in con.execute(
     "SELECT column_name FROM duckdb_columns() WHERE table_name = 'harmonise' AND column_name NOT IN ('edition', 'id_eleve')"

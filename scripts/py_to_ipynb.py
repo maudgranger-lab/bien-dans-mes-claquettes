@@ -4,6 +4,10 @@ Marqueurs de cellule de code :
   # %% [hide-input]  code masqué, sortie visible
   # %% [hide-all]    code et sortie masqués (préparation)
 Kaggle lit `_kg_hide-input` / `_kg_hide-output`, JupyterLab `jupyter.source_hidden` / `outputs_hidden`.
+Dans une cellule de code, `@@inclure:<chemin>@@` est remplacé par le contenu du fichier (chemin relatif au script
+source) : le notebook publié embarque ainsi un fichier du dépôt, par exemple le visuel rapport/couverture.svg.
+
+Usage : python -I py_to_ipynb.py <source.py> <sortie.ipynb>
 """
 import json
 import re
@@ -26,6 +30,8 @@ def flush():
     text = "\n".join(buf).strip("\n")
     if kind == "markdown":
         text = "\n".join(re.sub(r"^# ?", "", line) for line in text.splitlines())
+    else:
+        text = re.sub(r"@@inclure:(.+?)@@", lambda m: (src.parent / m.group(1)).read_text(encoding="utf-8").strip(), text)
     if not text.strip():
         return
     lines = text.splitlines(keepends=True)
