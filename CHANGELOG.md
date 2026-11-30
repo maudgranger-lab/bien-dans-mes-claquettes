@@ -2,14 +2,16 @@
 
 Toutes les versions du projet, de la plus récente à la plus ancienne. Règles de numérotation : [`.claude/rules/versionnage.md`](.claude/rules/versionnage.md).
 
-## [Non publié]
+## [1.0.0] – 2026-11-30 – Livraison finale : article, rapport et vidéo
 
-Refonte visuelle de l'article final, rapport d'exercice et premiers fichiers d'interopérabilité. Aucun chiffre de `harmonise` ne change.
+Version rendue pour l'évaluation (MIAGE, Interopérabilité des SI) : refonte visuelle de l'article final, rapport d'exercice, vidéo et premiers fichiers d'interopérabilité. Dépôt GitHub public. Aucun chiffre de `harmonise` ne change : la base est identique à la v0.5.0, seule sa table `build_info` porte le nouveau numéro.
 
-Versions Kaggle correspondantes (privées) : article `maudgranger/bdmc-sante-consommations-et-ecrans` **version 5** (bulles imbriquées), **version 6** (page de titre, triangle, références numérotées), **version 7** (remarques du professeur), **version 8** (correction sur le Global Data Barometer), **version 9** (relecture finale), **version 10** (lien vers le dépôt public).
+Versions Kaggle correspondantes (privées) : article `maudgranger/bdmc-sante-consommations-et-ecrans` **version 5** (bulles imbriquées), **version 6** (page de titre, triangle, références numérotées), **version 7** (remarques du professeur), **version 8** (correction sur le Global Data Barometer), **version 9** (relecture finale), **version 10** (lien vers le dépôt public), **version 11** (dépôt cité en référence [13]). Dataset `maudgranger/bien-dans-mes-claquettes` republié en privé avec le message v1.0.0.
 
 ### Ajouté
 
+- Dossier `livrables/` : versions finales des PDF (article, rapport, diapositives de la vidéo) et du carrousel, lisibles directement sur GitHub ; mêmes PDF joints à la release v1.0.0.
+- Le dépôt public est cité comme source : référence [13] de l'article (PDF et Kaggle), [21] du rapport.
 - Page de titre du rapport PDF avec un visuel (`rapport/couverture.svg` : claquettes orange 2022 et bleue 2025, lagon, bulles de la figure 1) ; le même visuel sert de bandeau de titre à l'article Kaggle. Gabarit `rapport/typst-show.typ` ; `py_to_ipynb.py` accepte `@@inclure:<chemin>@@` pour embarquer le visuel dans le notebook.
 - Section 4 : paragraphe sur les baromètres de la donnée ouverte (Global Data Barometer 2022, Open Data Barometer 2016), qui ne couvrent aucun territoire insulaire du Pacifique.
 - Rapport d'exercice `rapport/bdmc_exercice.qmd` (« Des données ouvertes, mais parcellaires ») : démarche humain et IA, six cercles de comparaison (2 comparaisons solides sur 17 explorées, avec test de sensibilité), travaux existants (Sénat, Chambre territoriale des comptes, CESE, CESAP, Communauté du Pacifique), lecture par le cadre européen d'interopérabilité, architecture cible, sept recommandations, trois relectures par des IA en annexe, références cliquables. Page de garde avec résumé et icônes ODD (Wikimedia Commons, domaine public).
@@ -145,5 +147,6 @@ Versions Kaggle correspondantes (privées) : dataset `maudgranger/bien-dans-mes-
 
 - Graphiques Plotly invisibles dans la visionneuse Kaggle : plotly.js est maintenant embarqué dans le notebook (#1).
 
+[1.0.0]: https://github.com/maudgranger-lab/bien-dans-mes-claquettes/releases/tag/v1.0.0
 [0.2.0]: https://github.com/maudgranger-lab/bien-dans-mes-claquettes/releases/tag/v0.2.0
 [0.1.0]: https://github.com/maudgranger-lab/bien-dans-mes-claquettes/releases/tag/v0.1.0
