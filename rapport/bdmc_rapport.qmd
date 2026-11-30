@@ -175,7 +175,7 @@ v0.5.0, @fig-chronologie). Il produit :
   l'article est appelé à devenir public ;
 - un rapport d'analyse en PDF (R, ggplot2, Quarto) aux mêmes chiffres que l'article \[[3](#src-3)\].
 
-Tout est reproductible : le dépôt GitHub du projet (privé, accessible sur demande) contient les scripts qui
+Tout est reproductible : le dépôt GitHub public du projet (<https://github.com/maudgranger-lab/bien-dans-mes-claquettes>) contient les scripts qui
 téléchargent les fichiers sources sur data.gouv.nc, construisent et contrôlent la base, puis régénèrent l'article
 et les rapports. Le partage des rôles est le suivant.
 

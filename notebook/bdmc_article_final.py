@@ -752,4 +752,4 @@ couv.drop(columns="serie").set_index(["theme", "indicateur_onu", "libelle"])
 # CC BY 4.0. <https://opendatabarometer.org>
 #
 # *Détail des comparaisons et de leurs limites : `reports/Propositions article final - comparaisons et ODD.md` dans le
-# dépôt du projet (privé, accessible sur demande).*
+# dépôt public du projet, <https://github.com/maudgranger-lab/bien-dans-mes-claquettes>.*
