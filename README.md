@@ -4,7 +4,7 @@ Exploration des enquêtes « Bien dans mes Claquettes » auprès des élèves de
 
 ## Livrables
 
-Le rapport d'exercice et l'article d'analyse, en PDF, sont dans [`livrables/`](livrables/) (version 1.0.0).
+Le rapport d'exercice et l'article d'analyse, en PDF, sont dans [`livrables/`](livrables/) (version 1.0.0). La vidéo de présentation (13 min 42) est [sur YouTube](https://youtu.be/HzwGt8jeZyY) et dans la [release v1.0.0](https://github.com/maudgranger-lab/bien-dans-mes-claquettes/releases/tag/v1.0.0).
 
 ## Démarrer
 

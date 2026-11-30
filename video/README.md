@@ -1,6 +1,6 @@
 # Vidéo de présentation (version finale V4, 13 min 42)
 
-Vidéo d'évaluation du projet (MIAGE, Interopérabilité des SI). La vidéo elle-même n'est pas dans le dépôt : elle est transmise à part.
+Vidéo d'évaluation du projet (MIAGE, Interopérabilité des SI). La vidéo elle-même (195 Mo) n'est pas dans le code du dépôt : elle est [sur YouTube](https://youtu.be/HzwGt8jeZyY) et jointe, avec ses sous-titres, à la [release v1.0.0](https://github.com/maudgranger-lab/bien-dans-mes-claquettes/releases/tag/v1.0.0).
 
 ## Contenu du dossier
 
