@@ -2,6 +2,17 @@
 
 Toutes les versions du projet, de la plus récente à la plus ancienne. Règles de numérotation : [`.claude/rules/versionnage.md`](.claude/rules/versionnage.md).
 
+## [Non publié]
+
+### Supprimé
+
+- Montages V1 à V3 de la vidéo (sous-titres, plans de montage, scripts de `video/montage/`) : seule la V4 finale reste, les anciennes versions sont dans l'historique Git et la release v1.0.0.
+- `settings.json` à la racine : préférences d'éditeur commitées par erreur.
+
+### Ajouté
+
+- `video/README.md` : contenu du dossier vidéo et chaîne de montage finale.
+
 ## [1.0.0] – 2026-11-30 – Livraison finale : article, rapport et vidéo
 
 Version rendue pour l'évaluation (MIAGE, Interopérabilité des SI) : refonte visuelle de l'article final, rapport d'exercice, vidéo et premiers fichiers d'interopérabilité. Dépôt GitHub public. Aucun chiffre de `harmonise` ne change : la base est identique à la v0.5.0, seule sa table `build_info` porte le nouveau numéro.
