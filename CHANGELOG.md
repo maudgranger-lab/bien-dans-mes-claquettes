@@ -6,7 +6,7 @@ Toutes les versions du projet, de la plus récente à la plus ancienne. Règles 
 
 Refonte visuelle de l'article final, rapport d'exercice et premiers fichiers d'interopérabilité. Aucun chiffre de `harmonise` ne change.
 
-Versions Kaggle correspondantes (privées) : article `maudgranger/bdmc-sante-consommations-et-ecrans` **version 5** (bulles imbriquées), **version 6** (page de titre, triangle, références numérotées), **version 7** (remarques du professeur), **version 8** (correction sur le Global Data Barometer), **version 9** (relecture finale).
+Versions Kaggle correspondantes (privées) : article `maudgranger/bdmc-sante-consommations-et-ecrans` **version 5** (bulles imbriquées), **version 6** (page de titre, triangle, références numérotées), **version 7** (remarques du professeur), **version 8** (correction sur le Global Data Barometer), **version 9** (relecture finale), **version 10** (lien vers le dépôt public).
 
 ### Ajouté
 
@@ -40,6 +40,8 @@ Versions Kaggle correspondantes (privées) : article `maudgranger/bdmc-sante-con
 
 - Relecture finale (agent `relecteur-analyse`, tous les chiffres recalculés, aucun écart) : formulations prudentes dans les deux articles (« l'envie de se faire du mal » au lieu de « mal-être déclaré », écart d'alcool « plus marqué à 17 ans qu'en 3ᵉ » au lieu d'une progression, réseaux sociaux « du même ordre » que la moyenne HBSC) ; l'article PDF se nomme « article » ; phrase erronée sur l'ordre des références retirée ; rapport mis à jour (24 commits au 17 novembre, pistes ouvertes, statut Kaggle, légende de la figure par province). Article Kaggle republié en privé, version 9.
 - Procédure `/publier-kaggle` : visibilité privée vérifiée dans les métadonnées avant envoi et contrôle anonyme (403 attendu) après chaque action ; l'auditeur de sécurité vérifie les quatre fichiers de métadonnées Kaggle.
+- Hook `validate-bash.sh` réellement branché : le README le présentait comme actif, mais aucun `.claude/settings.json` ne l'appelait. Le fichier déclare désormais le hook (PreToolUse, Bash et PowerShell) et interdit la lecture de `~/.kaggle/` ainsi que `git push --force`. Testé sur 8 cas (5 refus attendus, 3 commandes autorisées) et en conditions réelles dans Claude Code.
+- Dépôt GitHub rendu public à la demande du professeur (projet sur des données ouvertes) : la mention « privé, accessible sur demande » est remplacée par l'adresse du dépôt dans les deux articles et le rapport. Historique vérifié avant ouverture : aucun secret, aucune donnée, aucun chemin personnel.
 
 - Global Data Barometer : la Nouvelle-Calédonie figure bien dans la première édition (p. 106 de la version française : score global 30,7 sur 100, politique de données ouvertes 80), seul territoire insulaire du Pacifique évalué hors Australie et Nouvelle-Zélande ; la deuxième édition ne couvre que l'Afrique, l'Amérique latine et les Caraïbes. Rapport, article PDF et source du notebook corrigés (article Kaggle republié en privé, version 8). Chiffres relus par l'agent `relecteur-analyse`.
 - Rapport, conclusion : BDMC « invite tous les élèves de 3ᵉ de la province Sud », et non « tous les élèves d'une classe d'âge ».
