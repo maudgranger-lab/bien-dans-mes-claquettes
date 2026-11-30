@@ -10,6 +10,6 @@ Versions finales remises pour l'évaluation (MIAGE, Interopérabilité des SI). 
 | Carrousel pour les réseaux sociaux (4 images) | [rapport/carrousel/](../rapport/carrousel/) |
 | Article Kaggle (même contenu que l'article PDF, en Python et Plotly) | [bdmc-sante-consommations-et-ecrans](https://www.kaggle.com/code/maudgranger/bdmc-sante-consommations-et-ecrans) (privé pour l'instant, bientôt public) |
 
-La vidéo (13 min 42) est transmise à part.
+**Vidéo de présentation (13 min 42)** : [à regarder sur YouTube](https://youtu.be/HzwGt8jeZyY), ou à télécharger avec ses sous-titres dans la [release v1.0.0](https://github.com/maudgranger-lab/bien-dans-mes-claquettes/releases/tag/v1.0.0) (`BDMC-video.mp4`, `BDMC-video.srt`).
 
 Ces PDF sont des copies des sorties de `rapport/bdmc_rapport.qmd` et `rapport/bdmc_article.qmd`. Pour les régénérer depuis les sources, voir les commandes de [AGENTS.md](../AGENTS.md).

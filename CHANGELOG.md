@@ -12,6 +12,7 @@ Toutes les versions du projet, de la plus récente à la plus ancienne. Règles 
 ### Ajouté
 
 - `video/README.md` : contenu du dossier vidéo et chaîne de montage finale.
+- Vidéo de présentation : lien YouTube dans le README, `livrables/` et `video/README.md` ; vidéo et sous-titres joints à la release v1.0.0.
 
 ## [1.0.0] – 2026-11-30 – Livraison finale : article, rapport et vidéo
 
