@@ -9,5 +9,6 @@
   "enable_internet": false,
   "dataset_sources": ["maudgranger/bien-dans-mes-claquettes"],
   "competition_sources": [],
-  "kernel_sources": []
+  "kernel_sources": [],
+  "keywords": ["public health", "education", "artificial intelligence", "data visualization", "survey analysis"]
 }

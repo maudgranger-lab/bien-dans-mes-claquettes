@@ -751,5 +751,8 @@ couv.drop(columns="serie").set_index(["theme", "indicateur_onu", "libelle"])
 # **[12]** World Wide Web Foundation. *Open Data Barometer. Global Report, Third Edition*. Avril 2016, licence
 # CC BY 4.0. <https://opendatabarometer.org>
 #
+# **[13]** Granger M., avec Claude Code. *Bien dans mes Claquettes 2022-2025* [dépôt de code : scripts, base,
+# articles et rapports]. GitHub, version 1.0.0, 2026. Licence Ouverte v2.0 pour les données. <https://github.com/maudgranger-lab/bien-dans-mes-claquettes>
+#
 # *Détail des comparaisons et de leurs limites : `reports/Propositions article final - comparaisons et ODD.md` dans le
-# dépôt public du projet, <https://github.com/maudgranger-lab/bien-dans-mes-claquettes>.*
+# dépôt public du projet [13].*

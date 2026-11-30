@@ -2,6 +2,10 @@
 
 Exploration des enquêtes « Bien dans mes Claquettes » auprès des élèves de 3ᵉ de la province Sud (Nouvelle-Calédonie) : consommations, violences, écrans, sommeil, bien-être. Les deux éditions (2022 et 2025) sont réunies dans une base DuckDB, et un notebook en présente les résultats sur Kaggle.
 
+## Livrables
+
+Le rapport d'exercice et l'article d'analyse, en PDF, sont dans [`livrables/`](livrables/) (version 1.0.0).
+
 ## Démarrer
 
 ```bash

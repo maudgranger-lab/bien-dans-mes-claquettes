@@ -86,10 +86,10 @@
         }
       },
       "dct:modified": {
-        "@value": "2026-11-16",
+        "@value": "2026-11-30",
         "@type": "xsd:date"
       },
-      "dcat:version": "0.5.0",
+      "dcat:version": "1.0.0",
       "dcat:keyword": [
         {
           "@value": "adolescents",

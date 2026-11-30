@@ -175,7 +175,7 @@ v0.5.0, @fig-chronologie). Il produit :
   l'article est appelé à devenir public ;
 - un rapport d'analyse en PDF (R, ggplot2, Quarto) aux mêmes chiffres que l'article \[[3](#src-3)\].
 
-Tout est reproductible : le dépôt GitHub public du projet (<https://github.com/maudgranger-lab/bien-dans-mes-claquettes>) contient les scripts qui
+Tout est reproductible : le dépôt GitHub public du projet \[[21](#src-21)\] contient les scripts qui
 téléchargent les fichiers sources sur data.gouv.nc, construisent et contrôlent la base, puis régénèrent l'article
 et les rapports. Le partage des rôles est le suivant.
 
@@ -1117,7 +1117,7 @@ Les numéros entre crochets renvoient à cette liste.
 
 [**[3]**]{#src-3} Granger M., avec Claude Code. *Bien dans mes Claquettes. Santé, consommations et écrans des élèves de 3ᵉ
 de la province Sud, situés en France, dans le Pacifique et dans les ODD*. Article d'analyse (PDF) et article Kaggle,
-2026. Base `bdmc.duckdb` v0.5.0. <https://www.kaggle.com/code/maudgranger/bdmc-sante-consommations-et-ecrans>
+2026. Base `bdmc.duckdb` v1.0.0. <https://www.kaggle.com/code/maudgranger/bdmc-sante-consommations-et-ecrans>
 
 [**[4]**]{#src-4} Magnat E., avec la collaboration de Hartmann E. *Baromètre santé jeune 2025. Enquête sur la santé des
 collégiens et lycéens de Nouvelle-Calédonie (10-18 ans). Résultats descriptifs*. Nouméa : ASS-NC, s. d., 180 p.
@@ -1185,6 +1185,9 @@ stewardship ». *Scientific Data*, 2016, vol. 3, 160018. <https://doi.org/10.103
 
 [**[20]**]{#src-20} Global Data Barometer. *Explore the Results* (deuxième édition), liste des pays couverts. Consulté le
 24 novembre 2026. <https://globaldatabarometer.org/explore-the-results/>
+
+[**[21]**]{#src-21} Granger M., avec Claude Code. *Bien dans mes Claquettes 2022-2025* [dépôt de code : scripts,
+base, articles et rapports]. GitHub, version 1.0.0, 2026. Licence Ouverte v2.0 pour les données. <https://github.com/maudgranger-lab/bien-dans-mes-claquettes>
 
 *Icônes des Objectifs de développement durable : Nations unies, version française (Wikimedia Commons, domaine
 public). Les 17 objectifs : <https://sdgs.un.org/goals>.*
